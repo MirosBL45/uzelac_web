@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
 import { navLinks, navLinksSR } from "../allText/navLinks";
@@ -18,10 +17,11 @@ function Navbar({ setLanguage, language }) {
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
         {/* logo with link to back home */}
-        <Link
+        <a
           className="flex items-center gap-2 w-[140px]"
-          to={"/"}
-          onClick={() => {
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
             setActive("");
             window.scrollTo(0, 0);
           }}
@@ -32,7 +32,7 @@ function Navbar({ setLanguage, language }) {
             title="Uzelac Light"
             className="object-cover"
           />
-        </Link>
+        </a>
         {/* list of links on page */}
         <ul className="list-none hidden sm:flex flex-row gap-10">
           {language === "en"

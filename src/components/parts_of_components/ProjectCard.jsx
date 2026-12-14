@@ -1,20 +1,22 @@
-import { Tilt } from "react-tilt";
 import { domain } from "../../assets/forImages";
 import { useState } from "react";
 
 import { splitContent } from "../../utils/functions";
+import useTilt from "../../hooks/useTilt";
 
 function ProjectCard({ index, name, description, tags, image, source_code_link, language }) {
   const [showFullText, setShowFullText] = useState(false);
+  const tilt = useTilt({ max: 45, scale: 1, speed: 450 });
 
   const toggleText = () => setShowFullText(!showFullText);
 
   return (
     <div id={`${index}project`} className="mx-auto">
       {/* tilting for bigger screens */}
-      <Tilt
+      <div
+        ref={tilt.ref}
+        {...tilt.handlers}
         className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full hidden mdms:block"
-        options={{ max: 45, scale: 1, speed: 450 }}
       >
         <article title={`Uzelac Light ${name}`}>
           <div className="relative w-full h-[230px]">
@@ -83,7 +85,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
             ))}
           </div>
         </article>
-      </Tilt>
+      </div>
 
       {/* no tilting for smaller screens */}
       <div className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full mdms:hidden">

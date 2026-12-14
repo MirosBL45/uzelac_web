@@ -1,5 +1,3 @@
-import { BrowserRouter } from "react-router-dom";
-
 import {
   About,
   Contact,
@@ -23,25 +21,23 @@ function App() {
   }, [language]);
 
   return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary">
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Navbar setLanguage={setLanguage} language={language} />
-          <Hero language={language} />
-        </div>
-        <About language={language} />
-        <Experience language={language} />
-        <Tech />
-        <Works language={language} />
-        <Feedbacks language={language} />
-        <div className="relative z-0">
-          <Contact language={language} />
-          <StarsCanvas />
-          <Footer language={language} />
-        </div>
-        <ButtonHidden language={language} />
+    <div className="relative z-0 bg-primary">
+      <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
+        <Navbar setLanguage={setLanguage} language={language} />
+        <Hero language={language} />
       </div>
-    </BrowserRouter>
+      <About language={language} />
+      <Experience language={language} />
+      <Tech />
+      <Works language={language} />
+      <Feedbacks language={language} />
+      <div className="relative z-0">
+        <Contact language={language} />
+        <StarsCanvas />
+        <Footer language={language} />
+      </div>
+      <ButtonHidden language={language} />
+    </div>
   );
 }
 
