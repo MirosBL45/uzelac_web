@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import HiddenPopUp from './parts_of_components/HiddenPopUp';
+import { useState } from "react";
+import HiddenPopUp from "./parts_of_components/HiddenPopUp";
 
 function ButtonHidden({ language }) {
   const [showHidden, setShowHidden] = useState(false);
@@ -14,9 +14,7 @@ function ButtonHidden({ language }) {
       >
         ButtonHidden opacity-0
       </div>
-      {showHidden && (
-        <HiddenPopUp setShowHidden={setShowHidden} language={language} />
-      )}
+      {showHidden && <HiddenPopUp setShowHidden={setShowHidden} language={language} />}
     </>
   );
 }

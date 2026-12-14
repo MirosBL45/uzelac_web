@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
-import { styles } from '../styles';
-import { ComputersCanvas } from './canvas';
-import danceArena from '../assets/images/dance_arena.webp';
+import { styles } from "../styles";
+import { ComputersCanvas } from "./canvas";
+import danceArena from "../assets/images/dance_arena.webp";
 
 function Hero({ language }) {
   return (
@@ -18,17 +18,16 @@ function Hero({ language }) {
         {/* text with description about that specific man */}
         <header>
           <h1 className={`${styles.heroHeadText} text-white`}>
-            {language === 'en' ? 'I am' : 'Ja sam'}{' '}
-            <span className="text-[#915eff]">Uzelac</span>
+            {language === "en" ? "I am" : "Ja sam"} <span className="text-[#915eff]">Uzelac</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            {language === 'en'
-              ? 'I transform MOMENTS through dynamic LIGHTING,'
-              : 'Transformišem TRENUTKE kroz dinamičko OSVETLJENJE,'}
+            {language === "en"
+              ? "I transform MOMENTS through dynamic LIGHTING,"
+              : "Transformišem TRENUTKE kroz dinamičko OSVETLJENJE,"}
             <br className="sm:block hidden" />
-            {language === 'en'
-              ? ' impressive SOUND, and VISUAL artistry'
-              : ' impresivan ZVUK i VIZUELNU umetnost'}
+            {language === "en"
+              ? " impressive SOUND, and VISUAL artistry"
+              : " impresivan ZVUK i VIZUELNU umetnost"}
           </p>
         </header>
       </div>
@@ -51,7 +50,7 @@ function Hero({ language }) {
               transition={{
                 duration: 1.5,
                 repeat: Infinity,
-                repeatType: 'loop',
+                repeatType: "loop",
               }}
             />
           </div>

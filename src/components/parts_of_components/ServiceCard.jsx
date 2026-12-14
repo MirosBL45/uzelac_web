@@ -1,4 +1,4 @@
-import { Tilt } from 'react-tilt';
+import { Tilt } from "react-tilt";
 function ServiceCard({ index, title, icon }) {
   return (
     <Tilt key={index} className="mx-auto xs:w-[250px] w-full">
@@ -13,9 +13,7 @@ function ServiceCard({ index, title, icon }) {
             title={`Uzelac Light ${title}`}
             className="w-16 h-16 object-contain"
           />
-          <h3 className="font-bold text-center text-white text-[20px]">
-            {title}
-          </h3>
+          <h3 className="font-bold text-center text-white text-[20px]">{title}</h3>
         </div>
       </div>
     </Tilt>
