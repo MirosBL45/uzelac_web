@@ -1,39 +1,49 @@
-# Current Feature: 00 — Alati i radni tok
+# Current Feature: 01 — Upgrade zavisnosti
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-1. Iz `master`-a napravljen i push-ovan `develop` (jedini put); iz `develop`-a napravljen `feature/alati-i-radni-tok`; `master` netaknut
-2. Context fajlovi, skills i PR template (`CLAUDE.md`, `AGENTS.md`, `context/`, `.claude/skills/`, `.github/PULL_REQUEST_TEMPLATE.md`) commit-ovani bez izmena
-3. Node ≥ 22.12 proveren (`node -v`, `uname -s`); ako je niži — vlasnik vođen kroz instalaciju LTS-a
-4. `"engines": { "node": ">=22.12.0" }` u `package.json`
-5. `.gitignore`: postojeći sadržaj ostaje + `.env*`, `!.env.example`, `.vercel` (pre toga provera da nijedan env fajl nije commit-ovan)
-6. `.env.example` sa tri postojeće varijable, praznim vrednostima i komentarom na engleskom
-7. Prettier kao devDependency, skripte `format` i `format:check`, `.prettierrc`, `.editorconfig`, `.prettierignore` (`context/`, `.claude/`, `public/`, `dist/`, `package-lock.json`)
-8. `.vscode/settings.json`: Peacock boje ostaju + `editor.defaultFormatter` (Prettier) i `editor.formatOnSave`
-9. README: postojeći tekst netaknut, na kraju nova sekcija „Development" na engleskom (preduslovi, komande, ime lokalnog env fajla, `.env.example`, radni tok sa branch-evima)
-10. Poseban commit `style: format codebase with prettier` bez ikakve druge izmene; komentari u kodu ostaju identični
-11. `npm run format:check` i `npm run build` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com
+1. Grana `feature/upgrade-zavisnosti` iz `develop`-a; `master` netaknut
+2. Korak 1 (poseban commit): Vite 8 + `@vitejs/plugin-react` 6 + `tailwindcss` 3.4.19 + `postcss` + `autoprefixer`; Tailwind ostaje 3 (ako Vite 8 ne radi sa njim → stati i pitati pre Tailwind-a 4)
+3. Korak 2 (poseban commit): `react` i `react-dom` 19 (`>=19 <19.4`), `@react-three/fiber` 9, `@react-three/drei` 10, `three` i `maath` aktuelni; import u `src/components/canvas/Stars.jsx` usklađen sa novim `maath`-om (npr. `maath/random`)
+4. Korak 3 (poseban commit): `framer-motion` 15 (paket i import ostaju; odluka vlasnika 14.12.2026.), `react-vertical-timeline-component` 4, `@emailjs/browser` 5, `react-tilt` → `react-parallax-tilt`, uklonjen `react-router-dom`
+5. Tilt — `ProjectCard.jsx` (blok „tilting for bigger screens"): `max 45`, `scale 1`, `speed 450`, `perspective 1000`, easing `cubic-bezier(.03,.98,.52,.99)`, `reset true`
+6. Tilt — `ServiceCard.jsx`: podrazumevane vrednosti react-tilt-a (`max 35`, `scale 1.1`, `speed 1000`, `perspective 1000`, isti easing, `reset true`); neispravan prop `options` se sklanja sa unutrašnjeg `div`-a; vidljivo ponašanje isto
+7. `react-parallax-tilt` ne dodaje ništa čega danas nema (glare, gyroscope, nagib na dodir); ako ne može da se podesi props-ima → pitati vlasnika pre sopstvenog hook-a (matematika vanilla-tilt-a, bez nove biblioteke)
+8. Router: `<BrowserRouter>` uklonjen iz `src/App.jsx` (sadržaj isti); logo u `src/components/Navbar.jsx` postaje `<a href="/">` sa istim klasama, `onClick` radi `e.preventDefault()`, `setActive('')`, `window.scrollTo(0, 0)` — bez reload-a
+9. EmailJS 5: u `src/components/Contact.jsx` poziv `emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE })`, bez promene ponašanja (README paketa proveren za instaliranu verziju)
+10. Timeline 4: proveren changelog i putanja CSS-a (`react-vertical-timeline-component/style.min.css` u `Experience.jsx` i `ExpirienceCard.jsx`); ako izgled ne može da ostane isti → ostaje 3.6.0 i javlja se vlasniku
+11. Korak 4 (poseban commit): ESLint 10 flat config — `.eslintrc.cjs` obrisan, nov `eslint.config.js` po uzoru na zvanični `create-vite` React šablon (`@eslint/js`, `globals`, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh` 0.5; bez `eslint-plugin-react`); `ignores`: `dist`, `public`, `context`, `.claude`; Node `globals` za `*.config.js`; skripta `"lint": "eslint ."`
+12. Sve stvarne lint prijave popravljene bez promene ponašanja (`rel="noopener noreferrer"` — `ProjectCard.jsx` ×2, `Footer.jsx` ×4; `"` u `FeedbackCard.jsx` ostaje isti znak na ekranu); komentari netaknuti; prijava na zakomentarisanom kodu → pitati
+13. Korak 5 (poseban commit): Vitest kao devDependency; skripte `"test": "vitest run"` i `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js` i `test: { environment: 'node' }`; prvi test `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; tekst preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") — funkcija se ne menja
+14. `@types/react` i `@types/react-dom` na 19
+15. README sekcija „Development" dopunjena sa `npm run lint`, `npm run test`, `npm run test:watch`
+16. `npm audit --omit=dev` bez nalaza (ako nešto ostane — prijaviti vlasniku paket i razlog)
+17. `npm run lint`, `npm run test`, `npm run build` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Ponašanje i izgled sajta se ne menjaju; jedina nova zavisnost je `prettier`
-2. Vitest i ESLint ne ulaze ovde (Vitest traži Vite ≥ 6.4) — oba idu u feature 01; lint se ne dira
-3. Imena env varijabli se ne menjaju; ime lokalnog env fajla proveriti sa `ls -a | grep -i env` (samo imena)
-4. Ako nešto u context fajlovima ne odgovara stanju repoa → pitati, ne ispravljati
-5. Redosled commit-ova: (1) context fajlovi, skills i PR template; (2) alati — `.gitignore`, `.env.example`, Prettier konfiguracija, `.vscode/settings.json`, `engines`, README; (3) formatiranje celog projekta. Tačne poruke predložiti vlasniku pre svakog commit-a
-6. Pre formatirajućeg commit-a: `git diff --stat`, `npm run build`, provera komentara u `src/components/canvas/Computers.jsx`, `src/components/parts_of_components/ProjectCard.jsx`, `src/index.css`
-7. Ako vlasnik nema Prettier ekstenziju u VS Code-u → voditi ga klik po klik (Extensions, „Prettier - Code formatter")
-8. Testiranje: `format:check` prolazi; `build` prolazi; `npm run dev` — vlasnik uporedi hero, meni i kontakt formu sa uzilight.com; `git ls-files | grep -i env` pokazuje samo `.env.example`; `git log --oneline develop` pokazuje tri commit-a ovog feature-a
+1. Ovo je samo zamena „ispod haube" — izgled i ponašanje sajta ostaju potpuno isti; sav kod od feature-a 02 piše se za ove verzije
+2. Posle svakog koraka: `npm run build` i `npm run dev`, vlasnik uporedi sa uzilight.com, pa poseban commit (tačnu poruku predložiti vlasniku pre svakog commit-a)
+3. Pravilo vizuelne jednakosti: svaka razlika se prijavljuje sa tačnim opisom gde da se pogleda; ako ne može da se otkloni, biblioteka ostaje na staroj verziji gde je to moguće sa React-om 19 (odluka vlasnika)
+4. Pre svake biblioteke proveriti aktuelnu dokumentaciju (Context7 / zvanični migration vodiči: Vite, R3F v9, drei v10, `react-parallax-tilt`, `@emailjs/browser`, ESLint)
+5. Vite 8 menja CommonJS interop i ukida `build.rollupOptions.output.manualChunks` — projekat ih ne koristi, ali proveriti upozorenja u build-u
+6. Audit (05.11.2026.): 30 nalaza (1 low, 10 moderate, 19 high), 10 u produkcionim paketima (`react-router-dom`, `@react-three/drei` i zavisnosti); `react-tilt` 1.0.2 dozvoljava samo React `^18.2.0`; lint je padao sa 99 problema (85 errors, 14 warnings), uglavnom `prop-types` i lažne prijave za R3F props
+7. `react-router-dom` je služio samo za klik na logo
+8. Ovaj feature NE uvodi prevode (02), font (04), izmene 3D-a (06) ni nove zaštite forme (07)
+9. Postojeći komentari u `Navbar.jsx`, `ProjectCard.jsx`, `Computers.jsx` i `Ball.jsx` ostaju na mestu
+10. Prettier: formatira se samo ono što se menja
+11. Odluke vlasnika (14.12.2026.): `framer-motion` ide na 15 (aktuelna), a ne na 14 kako je pisalo u spec-u — u skladu sa odlukom „sve na aktuelno"
+12. Testiranje: Vitest za `splitContent`; vlasnik poredi na 375, 768 i 1440 px — hero sa 3D računarom (slika na mobilnom), kartice usluga i projekata (nagib i brzina vraćanja na hover), timeline, 13 lopti (okretanje prevlačenjem), planeta, zvezde, animacije sekcija pri skrolu, mobilni meni, klik na logo vraća na vrh bez reload-a; slanje kontakt forme radi (mejl stiže vlasniku); `npm ls react-router-dom react-tilt` prazan; `npm audit --omit=dev` bez nalaza; `lint`, `test`, `build` prolaze
 
 ## History
 
