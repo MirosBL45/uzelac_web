@@ -58,7 +58,7 @@ function ComputersCanvas() {
         <Canvas
           className="cursor-pointer"
           frameloop="demand"
-          shadows
+          shadows="percentage"
           camera={{ position: [20, 3, 5], fov: 25 }}
           gl={{ preserveDrawingBuffer: true }}
           title="Uzelac Light"
