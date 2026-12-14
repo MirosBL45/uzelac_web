@@ -1,0 +1,5 @@
+context/
+.claude/
+public/
+dist/
+package-lock.json

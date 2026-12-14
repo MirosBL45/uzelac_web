@@ -62,3 +62,29 @@ colors for vsCode:
 },
 "peacock.color": "#e9fe7d"
 }
+
+## Development
+
+### Prerequisites
+
+- Node.js >=22.12.0 (see `engines` in `package.json`; Vercel uses the same value)
+- npm
+
+### Setup
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in the EmailJS values (the local env file is `.env`; all `.env*` files except `.env.example` are git-ignored)
+
+### Scripts
+
+- `npm run dev` — dev server on http://localhost:5173 (`npm run dev -- --host` to open it from a phone on the same network)
+- `npm run build` — production build into `dist/`
+- `npm run preview` — preview the production build on http://localhost:4173
+- `npm run format` — format the codebase with Prettier
+- `npm run format:check` — check formatting without changing files
+
+### Branches
+
+- `master` — production (uzilight.com on Vercel)
+- `develop` — integration branch; new work starts from here
+- `feature/*` and `fix/*` — created from `develop`; every pushed branch gets a Vercel Preview deployment

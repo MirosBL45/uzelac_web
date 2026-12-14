@@ -18,5 +18,7 @@
   "titleBar.inactiveBackground": "#e9fe7d99",
   "titleBar.inactiveForeground": "#15202b99"
   },
-  "peacock.color": "#e9fe7d"
+  "peacock.color": "#e9fe7d",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
   }

@@ -22,3 +22,6 @@ dist-ssr
 *.sw?
 
 .env
+.env*
+!.env.example
+.vercel
