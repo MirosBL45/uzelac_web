@@ -1,6 +1,6 @@
 // function for break text into parts
 export function splitContent(content) {
-  const sentences = content.split('. ');
+  const sentences = content.split(". ");
   const maxCharacters = 300;
   let currentCharacters = 0;
   let result = [];
@@ -14,7 +14,7 @@ export function splitContent(content) {
       currentCharacters = 0; // Reset the counter
     }
 
-    result.push(sentence + (index === sentences.length - 1 ? '' : '. '));
+    result.push(sentence + (index === sentences.length - 1 ? "" : ". "));
     currentCharacters += sentenceLength;
   });
 

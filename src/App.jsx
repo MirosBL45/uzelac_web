@@ -1,4 +1,4 @@
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from "react-router-dom";
 
 import {
   About,
@@ -10,13 +10,13 @@ import {
   Tech,
   Works,
   StarsCanvas,
-} from './components';
-import { useState, useEffect } from 'react';
-import Footer from './components/Footer';
-import ButtonHidden from './components/ButtonHidden';
+} from "./components";
+import { useState, useEffect } from "react";
+import Footer from "./components/Footer";
+import ButtonHidden from "./components/ButtonHidden";
 
 function App() {
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguage] = useState("en");
 
   useEffect(() => {
     document.documentElement.lang = language;

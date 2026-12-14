@@ -1,18 +1,10 @@
-import { Tilt } from 'react-tilt';
-import { domain } from '../../assets/forImages';
-import { useState } from 'react';
+import { Tilt } from "react-tilt";
+import { domain } from "../../assets/forImages";
+import { useState } from "react";
 
-import { splitContent } from '../../utils/functions';
+import { splitContent } from "../../utils/functions";
 
-function ProjectCard({
-  index,
-  name,
-  description,
-  tags,
-  image,
-  source_code_link,
-  language,
-}) {
+function ProjectCard({ index, name, description, tags, image, source_code_link, language }) {
   const [showFullText, setShowFullText] = useState(false);
 
   const toggleText = () => setShowFullText(!showFullText);
@@ -40,9 +32,9 @@ function ProjectCard({
                   href={source_code_link}
                   target="_blank"
                   title={
-                    language === 'en'
-                      ? 'View this project on the web'
-                      : 'Pogledaj ovaj projekat na webu'
+                    language === "en"
+                      ? "View this project on the web"
+                      : "Pogledaj ovaj projekat na webu"
                   }
                 >
                   <img
@@ -52,7 +44,7 @@ function ProjectCard({
                     className="object-contain h-1/2"
                   />
                   <span className="text-[12px]">
-                    {language === 'en' ? ' See Live' : ' Vidi Uživo'}
+                    {language === "en" ? " See Live" : " Vidi Uživo"}
                   </span>
                 </a>
               </div>
@@ -62,16 +54,14 @@ function ProjectCard({
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText
-                ? splitContent(description)
-                : description.split('. ')[0] + '.'}
+              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Read more' : 'Opširnije'}
+                {language === "en" ? "Read more" : "Opširnije"}
               </a>
             )}
             {showFullText && (
@@ -80,7 +70,7 @@ function ProjectCard({
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Show less' : 'Prikaži manje'}
+                {language === "en" ? "Show less" : "Prikaži manje"}
               </a>
             )}
           </div>
@@ -113,9 +103,9 @@ function ProjectCard({
                   href={source_code_link}
                   target="_blank"
                   title={
-                    language === 'en'
-                      ? 'View this project on the web'
-                      : 'Pogledaj ovaj projekat na webu'
+                    language === "en"
+                      ? "View this project on the web"
+                      : "Pogledaj ovaj projekat na webu"
                   }
                 >
                   <img
@@ -125,7 +115,7 @@ function ProjectCard({
                     className="object-contain h-1/2"
                   />
                   <span className="text-[12px]">
-                    {language === 'en' ? ' See Live' : ' Vidi Uživo'}
+                    {language === "en" ? " See Live" : " Vidi Uživo"}
                   </span>
                 </a>
               </div>
@@ -135,16 +125,14 @@ function ProjectCard({
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText
-                ? splitContent(description)
-                : description.split('. ')[0] + '.'}
+              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Read more' : 'Opširnije'}
+                {language === "en" ? "Read more" : "Opširnije"}
               </a>
             )}
             {showFullText && (
@@ -153,7 +141,7 @@ function ProjectCard({
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Show less' : 'Prikaži manje'}
+                {language === "en" ? "Show less" : "Prikaži manje"}
               </a>
             )}
           </div>

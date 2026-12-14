@@ -1,16 +1,16 @@
-import { VerticalTimelineElement } from 'react-vertical-timeline-component';
+import { VerticalTimelineElement } from "react-vertical-timeline-component";
 
-import 'react-vertical-timeline-component/style.min.css';
+import "react-vertical-timeline-component/style.min.css";
 
 function ExpirienceCard({ experience }) {
   return (
     <VerticalTimelineElement
       contentStyle={{
-        background: '#1d1836',
-        color: '#fff',
-        borderRadius: '20px',
+        background: "#1d1836",
+        color: "#fff",
+        borderRadius: "20px",
       }}
-      contentArrowStyle={{ borderRight: '7px solid #232631' }}
+      contentArrowStyle={{ borderRight: "7px solid #232631" }}
       date={experience.date}
       iconStyle={{ background: experience.iconBg }}
       icon={
@@ -26,13 +26,8 @@ function ExpirienceCard({ experience }) {
     >
       <article>
         <div>
-          <h3 className="text-white text-[24px] font-bold">
-            {experience.title}
-          </h3>
-          <p
-            className="text-secondary text-[16px] font-semibold"
-            style={{ margin: 0 }}
-          >
+          <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
+          <p className="text-secondary text-[16px] font-semibold" style={{ margin: 0 }}>
             {experience.company_name}
           </p>
         </div>
