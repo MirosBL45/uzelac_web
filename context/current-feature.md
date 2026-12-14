@@ -4,7 +4,7 @@
 
 <!-- Not Started|In Progress|Completed -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -48,3 +48,7 @@ Vlasnik je odlučio da projekat ostane na Vite-u, sa jednim URL-om, uz prevod pr
 ### Thursday, 05.11.2026. | 13:26 — Odluke pre starta
 
 Vlasnik je kroz više krugova odlučio o svim otvorenim pitanjima, pa feature fajlovi nemaju ništa za potvrdu na startu. Sajt se pri prvom ulasku otvara na engleskom, izbor jezika se pamti, a link sa parametrom jezika odmah otvara taj jezik. Izbor jezika je tekstualna oznaka trenutnog jezika koja na klik otvara panel sa preostala dva jezika, a na mobilnom su sve tri oznake jedna ispod druge. Naslov taba prati jezik. Ruski prevodi Claude Code bez pregleda, a imena ljudi i firmi ostaju latinicom. Engleske i srpske tekstove Claude Code samo pregleda, sekciju po sekciju, prijavljuje samo greške i menja ih tek posle vlasnikovog odobrenja. Opisi slika koji danas postoje samo na engleskom ostaju samo na engleskom. Lopte se probaju u jednom canvas-u i na mobilnom, gde se na dodir same vrte dok traje skrol, a na svim uređajima na dodir prevlačenje preko 3D scena se isključuje da bi skrol radio. Svako poređenje pre i posle radi vlasnik svojim okom, bez alata za screenshot-ove. Skriveno dugme ostaje tačno kako jeste, uz ruski prevod, a kredit za 3D modele je vizuelno sakriven u HTML-u. Forma dobija honeypot, ograničenje dužine polja, zaštitu od automatizovanih browser-a i razmak od 30 sekundi između slanja, bez novog polja u mejlu, a mejlovi i dalje stižu vlasniku. Slika za deljenje linka je hero pozadina sa znakom logoa, bez teksta, uz nove ikonice, robots i sitemap, a ključne reči ostaju. Zastavice i stari fajlovi ikonica se brišu, 3D se učitava posle teksta, a na kraju plana verzija projekta prelazi na 2.0.0.
+
+### Monday, 14.12.2026. | 19:30 — Alati i radni tok
+
+Postavljen je radni tok: iz glavne grane je jednom napravljena razvojna grana i poslata na GitHub, a rad na ovom koraku išao je na posebnoj grani iz nje, dok produkciona grana nije dirana. Projektna dokumentacija, uputstva za rad i šablon za pull request ušli su u prvi commit. Node 24 na računaru vlasnika zadovoljava minimum, pa je u projekat upisana najniža podržana verzija Node-a, koju će koristiti i Vercel. Dodat je primer env fajla sa tri postojeće EmailJS varijable bez vrednosti, svi lokalni env fajlovi i Vercel folder su isključeni iz git-a, a provereno je da nijedan env fajl nikad nije bio commit-ovan. Uveden je Prettier sa pravilima za editor i automatskim formatiranjem pri čuvanju u VS Code-u, uz Peacock boje koje su ostale iste, a README je na kraju dobio uputstvo za razvoj na engleskom. Vlasnik je odobrio i jedno pravilo van plana: git sada svuda čuva LF krajeve linija, jer bi na Windows-u provera formatiranja inače padala posle svakog prebacivanja grane. Ceo projekat je zatim formatiran u posebnom commit-u, bez ijedne druge izmene. Provereno je da je svih 55 komentara u kodu ostalo identično, provera formatiranja i production build prolaze, a vlasnik je uporedio lokalnu verziju sa uzilight.com i sve izgleda isto. Prijavljeni propusti u zavisnostima ostaju za sledeći korak, upgrade zavisnosti.
