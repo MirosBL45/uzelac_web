@@ -20,7 +20,7 @@ function Contact({ language }) {
   function handleSubmit(e) {
     e.preventDefault();
     setLoading(true);
-    emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, PUBLIC_BASE).then(
+    emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE }).then(
       () => {
         if (language === "en") {
           setTextPopUp("Thank you. I will get back to you as soon as possible.");

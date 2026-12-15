@@ -12,6 +12,7 @@ function Footer({ language }) {
             className="text-[#915eff] hover:text-[hsl(259,100%,75%)]"
             href="https://miroslavjovic.com"
             target={"_blank"}
+            rel="noopener noreferrer"
           >
             Miroslav Jovic
           </a>
@@ -29,6 +30,7 @@ function Footer({ language }) {
             aria-label={"Visit Jovic Miroslav`s GitHub"}
             className="text-[#915eff] hover:text-[hsl(259,100%,75%)]"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://github.com/MirosBL45"
             title="GitHub profile - Miroslav Jovic"
           >
@@ -44,6 +46,7 @@ function Footer({ language }) {
             className="text-[#915eff] hover:text-[hsl(259,100%,75%)]"
             href="https://miroslavjovic.com"
             target={"_blank"}
+            rel="noopener noreferrer"
           >
             Miroslav Jović
           </a>
@@ -60,6 +63,7 @@ function Footer({ language }) {
           <a
             className="text-[#915eff] hover:text-[hsl(259,100%,75%)]"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://github.com/MirosBL45"
             title="GitHub profil - Miroslav Jović"
             aria-label="Javi se na GitHub profil - Miroslav Jović"

@@ -40,6 +40,7 @@ function ComputersCanvas() {
     // Add a listener for changes to the screen size
     const mediaQuery = window.matchMedia("(max-width: 500px)");
     // Set the initial value of the `isMobile` state variable
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMobile(mediaQuery.matches);
     // Define a callback function to handle changes to the media query
     const handleMediaQueryChange = (e) => setIsMobile(e.matches);
@@ -58,7 +59,7 @@ function ComputersCanvas() {
         <Canvas
           className="cursor-pointer"
           frameloop="demand"
-          shadows
+          shadows="percentage"
           camera={{ position: [20, 3, 5], fov: 25 }}
           gl={{ preserveDrawingBuffer: true }}
           title="Uzelac Light"

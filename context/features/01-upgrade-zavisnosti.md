@@ -61,5 +61,5 @@ Faza 0, fajl 2/2. Sve zavisnosti prelaze na aktuelne verzije: Vite 8, React 19, 
 
 - @context/project-overview.md (poglavlja 3, 9, 10)
 - @context/coding-standards.md (Vite, 3D, Testing)
-- @context/features/00-alati-i-radni-tok.md
+- @context/features/00-alati-i-radni-tok-done.md
 - https://vite.dev/guide/migration · https://r3f.docs.pmnd.rs (v9 migration) · drei v10 changelog · README `react-parallax-tilt` · README `@emailjs/browser` · https://eslint.org/docs/latest/use/configure/ (proveriti aktuelne verzije)
