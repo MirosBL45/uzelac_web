@@ -82,6 +82,9 @@ colors for vsCode:
 - `npm run preview` — preview the production build on http://localhost:4173
 - `npm run format` — format the codebase with Prettier
 - `npm run format:check` — check formatting without changing files
+- `npm run lint` — lint the codebase with ESLint
+- `npm run test` — run the unit tests once (Vitest)
+- `npm run test:watch` — run the unit tests in watch mode
 
 ### Branches
 
