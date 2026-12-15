@@ -4,7 +4,7 @@
 
 <!-- Not Started|In Progress|Completed -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -46,7 +46,39 @@ In Progress
 12. Odluke vlasnika (14.12.2026.): koraci 2 i 3 zamenjuju mesta — prvo framer-motion, tilt, timeline, EmailJS i router (na React-u 18), pa React 19 i 3D paketi; razlog: `react-tilt` 1.0.2 i `framer-motion` 10 dozvoljavaju samo React 18, pa React 19 ne može čisto da se instalira pre njihove zamene
 13. Odluke vlasnika (14.12.2026.): tilt ide preko sopstvenog hook-a `src/hooks/useTilt.js` (matematika u čistoj funkciji `src/utils/tilt.js`, testovi u koraku sa Vitest-om), a ne preko `react-parallax-tilt`; razlog: `react-parallax-tilt` drži prelaz stalno (kartica kasni za mišem) i ima ugrađene touch handler-e (nagib pri skrolu prstom), što props-ima ne može da se isključi
 14. Odluke vlasnika (14.12.2026.): greška `removeChild` iz drei `Html` (Loader) posle prelaska na React 19 ostaje za feature 06 (zapisano u `06-3d.md`, Napomene); `shadows` → `shadows="percentage"` u `Computers.jsx` i `Earth.jsx` (three 0.187 je uklonio „soft" senke i već koristi PCF — isti izgled, bez upozorenja)
-15. Testiranje: Vitest za `splitContent`; vlasnik poredi na 375, 768 i 1440 px — hero sa 3D računarom (slika na mobilnom), kartice usluga i projekata (nagib i brzina vraćanja na hover), timeline, 13 lopti (okretanje prevlačenjem), planeta, zvezde, animacije sekcija pri skrolu, mobilni meni, klik na logo vraća na vrh bez reload-a; slanje kontakt forme radi (mejl stiže vlasniku); `npm ls react-router-dom react-tilt` prazan; `npm audit --omit=dev` bez nalaza; `lint`, `test`, `build` prolaze
+15. Odluke vlasnika (15.12.2026.): ESLint config ide po `create-vite` 9.0.7 (poslednja verzija čiji React šablon koristi ESLint; od 9.1.0 šablon koristi `oxlint`); bez `eslint-plugin-react` nema prijava za `rel` i `"`, pa se `rel="noopener noreferrer"` ipak dodaje na 6 linkova (coding-standards), a `FeedbackCard.jsx` ostaje netaknut; `SectionWrapper` ide u `extraHOCs`; nova `react-hooks/set-state-in-effect` prijava u `Computers.jsx` je utišana `eslint-disable-next-line` komentarom, pravo rešenje u feature-u 06 (zapisano u `06-3d.md`); `tilt.ref` → razlaganje rezultata `useTilt` (`react-hooks/refs`)
+16. Testiranje: Vitest za `splitContent`; vlasnik poredi na 375, 768 i 1440 px — hero sa 3D računarom (slika na mobilnom), kartice usluga i projekata (nagib i brzina vraćanja na hover), timeline, 13 lopti (okretanje prevlačenjem), planeta, zvezde, animacije sekcija pri skrolu, mobilni meni, klik na logo vraća na vrh bez reload-a; slanje kontakt forme radi (mejl stiže vlasniku); `npm ls react-router-dom react-tilt` prazan; `npm audit --omit=dev` bez nalaza; `lint`, `test`, `build` prolaze
+
+## Presek za nastavak (14.12.2026. | 23:10)
+
+Stanje: grana `feature/upgrade-zavisnosti` (iz `develop`-a, još nije push-ovana). Urađeni i commit-ovani koraci (vlasnik je svaki uporedio sa uzilight.com — sve isto):
+
+1. `eaa4c93` docs: load dependency upgrade feature
+2. `04ec2e0` Vite 8 + Tailwind 3.4.19 toolchain
+3. `402e52a` framer-motion 15, timeline 4 (`shadowSize="large"`), EmailJS 5, `react-tilt` → sopstveni `useTilt` hook, router uklonjen
+4. `f3d9ff6` React 19.3.1 (`~19.3.1`), fiber 9.8.2, drei 10.7.9, three 0.187, maath 0.10.8, `shadows="percentage"`; `npm audit --omit=dev` = 0 nalaza
+5. `fb20c40` (15.12.2026.) ESLint 10 flat config (Goals 11, 12; vidi Notes 15) + `npm audit fix` (`sucrase` 3.35.1) — `npm audit` = 0 i sa dev zavisnostima; **korak ESLint 10 ispod je urađen**
+6. `e65f3ce` (15.12.2026.) Vitest 5.1.2, `vitest.config.js`, 11 testova (`splitContent`, tilt), README; završna provera prošla (lint, test, build, format:check, `npm audit` = 0, `npm ls react-router-dom react-tilt` prazan) — **korak Vitest ispod je urađen**
+
+Ostala su još 2 koraka (svaki poseban commit; poruku predložiti vlasniku pre commit-a):
+
+1. **ESLint 10 (Goals 11, 12)**
+   1. Proverene verzije (14.12.2026.): `eslint` 10.17.0, `@eslint/js` 10.0.1, `globals` 17.15.0, `eslint-plugin-react-hooks` 7.1.1, `eslint-plugin-react-refresh` 0.5.8 — pre instalacije ponovo proveriti `npm view` i Context7 (ESLint flat config + aktuelni `create-vite` React šablon)
+   2. Ukloniti `eslint` 8, `eslint-plugin-react`, stare verzije `react-hooks` / `react-refresh`; obrisati `.eslintrc.cjs`; napraviti `eslint.config.js`; skripta `"lint": "eslint ."`
+   3. Popraviti stvarne prijave bez promene ponašanja: `rel="noopener noreferrer"` (`ProjectCard.jsx` ×2, `Footer.jsx` ×4), `"` u `FeedbackCard.jsx` (isti znak na ekranu); proveriti i `src/hooks/useTilt.js` (cleanup sa `.current` u `useEffect`) i `ServiceCard.jsx` (`key={index}` na `div`-u — ostaje kakav je bio na `Tilt`-u)
+   4. Ne dirati komentare; prijava na zakomentarisanom kodu → pitati vlasnika
+   5. `npm run lint`, `npm run build`, `npm run format:check` prolaze; vlasnik kratko proveri linkove u footer-u i na karticama projekata (otvaraju se u novom tabu kao ranije)
+   6. Predlog poruke: `chore: migrate to eslint 10 flat config`
+2. **Vitest (Goals 13, 15) + završna provera**
+   1. `vitest` 5.1.2 (peer: Vite `^6.4 || ^7 || ^8`, Node `^22.12 || ^24 || >=26`) — ponovo proveriti verziju i Context7
+   2. Skripte `"test": "vitest run"`, `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js`, `test: { environment: 'node' }`
+   3. Testovi: `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") i `src/utils/tilt.test.js` za `getTiltTransform` / `getResetTransform` / `getTiltTransition` (centar = 0°, ugao gore-levo = ±max/2, clamp van kartice, `scale3d`, reset string) — funkcije se ne menjaju
+   4. README sekcija „Development": dodati `npm run lint`, `npm run test`, `npm run test:watch`
+   5. Završno: `npm run lint`, `npm run test`, `npm run build`, `npm run format:check`, `npm audit --omit=dev` (0), `npm ls react-router-dom react-tilt` (prazno)
+   6. Predlog poruke: `test: add vitest with first unit tests`
+3. Posle toga: `/feature review`, pa `/feature complete` (push grane; PR pravi vlasnik)
+
+Kako nastaviti: u novoj sesiji napisati „nastavi feature 01 po preseku iz current-feature.md".
 
 ## History
 
@@ -65,3 +97,7 @@ Vlasnik je kroz više krugova odlučio o svim otvorenim pitanjima, pa feature fa
 ### Monday, 14.12.2026. | 19:30 — Alati i radni tok
 
 Postavljen je radni tok: iz glavne grane je jednom napravljena razvojna grana i poslata na GitHub, a rad na ovom koraku išao je na posebnoj grani iz nje, dok produkciona grana nije dirana. Projektna dokumentacija, uputstva za rad i šablon za pull request ušli su u prvi commit. Node 24 na računaru vlasnika zadovoljava minimum, pa je u projekat upisana najniža podržana verzija Node-a, koju će koristiti i Vercel. Dodat je primer env fajla sa tri postojeće EmailJS varijable bez vrednosti, svi lokalni env fajlovi i Vercel folder su isključeni iz git-a, a provereno je da nijedan env fajl nikad nije bio commit-ovan. Uveden je Prettier sa pravilima za editor i automatskim formatiranjem pri čuvanju u VS Code-u, uz Peacock boje koje su ostale iste, a README je na kraju dobio uputstvo za razvoj na engleskom. Vlasnik je odobrio i jedno pravilo van plana: git sada svuda čuva LF krajeve linija, jer bi na Windows-u provera formatiranja inače padala posle svakog prebacivanja grane. Ceo projekat je zatim formatiran u posebnom commit-u, bez ijedne druge izmene. Provereno je da je svih 55 komentara u kodu ostalo identično, provera formatiranja i production build prolaze, a vlasnik je uporedio lokalnu verziju sa uzilight.com i sve izgleda isto. Prijavljeni propusti u zavisnostima ostaju za sledeći korak, upgrade zavisnosti.
+
+### Tuesday, 15.12.2026. | 23:15 — Upgrade zavisnosti
+
+Sve zavisnosti su prešle na aktuelne verzije, u pet koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog koraka uporedio lokalnu verziju sa uzilight.com. Prvo su podignuti Vite na verziju 8 i Tailwind alati, uz Tailwind koji je ostao na verziji 3. Zatim su, po odluci vlasnika, koraci zamenili mesta: pre React-a 19 morali su da odu paketi koji ga blokiraju. Biblioteka za animacije prešla je na aktuelnu verziju, timeline, EmailJS i ostali paketi na nove glavne verzije, a router je uklonjen jer je služio samo za klik na logo, koji sada vraća na vrh bez ponovnog učitavanja. Stari paket za nagib kartica zamenjen je sopstvenim rešenjem sa istom matematikom i istim vrednostima, jer bi gotova zamena dodala nagib pri skrolu prstom i kašnjenje kartice za mišem. Potom su došli React 19 i ceo 3D paket, uz sitno usklađivanje senki bez promene izgleda. Lint je prešao na ESLint 10 po uzoru na zvanični Vite šablon i sada prolazi bez ijedne prijave. Spoljni linkovi su dobili bezbednosni atribut, a jedna nova prijava u 3D kodu je privremeno utišana i čeka feature 3D, kao i greška loader-a koja se pojavila sa React-om 19 i vidljivo ništa ne kvari. Na kraju je uveden Vitest sa prvih jedanaest testova, za deljenje dugih opisa i za matematiku nagiba, a uputstvo za razvoj je dopunjeno novim komandama. Provera propusta sada ne prijavljuje ništa, ni u produkcionim ni u razvojnim paketima, umesto ranijih 30. Vlasnik je proverio sve širine ekrana, 3D scene, nagib kartica, linkove, mobilni meni i slanje kontakt forme, i sve radi isto kao ranije.
