@@ -6,7 +6,7 @@ import useTilt from "../../hooks/useTilt";
 
 function ProjectCard({ index, name, description, tags, image, source_code_link, language }) {
   const [showFullText, setShowFullText] = useState(false);
-  const tilt = useTilt({ max: 45, scale: 1, speed: 450 });
+  const { ref: tiltRef, handlers: tiltHandlers } = useTilt({ max: 45, scale: 1, speed: 450 });
 
   const toggleText = () => setShowFullText(!showFullText);
 
@@ -14,8 +14,8 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
     <div id={`${index}project`} className="mx-auto">
       {/* tilting for bigger screens */}
       <div
-        ref={tilt.ref}
-        {...tilt.handlers}
+        ref={tiltRef}
+        {...tiltHandlers}
         className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full hidden mdms:block"
       >
         <article title={`Uzelac Light ${name}`}>
@@ -33,6 +33,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                   className="black-gradient w-[85px] h-[27px] rounded-full flex justify-around items-center cursor-pointer"
                   href={source_code_link}
                   target="_blank"
+                  rel="noopener noreferrer"
                   title={
                     language === "en"
                       ? "View this project on the web"
@@ -104,6 +105,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                   className="black-gradient w-[85px] h-[27px] rounded-full flex justify-around items-center cursor-pointer"
                   href={source_code_link}
                   target="_blank"
+                  rel="noopener noreferrer"
                   title={
                     language === "en"
                       ? "View this project on the web"
