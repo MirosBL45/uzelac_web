@@ -1,28 +1,22 @@
-import { Tilt } from 'react-tilt';
-import { domain } from '../../assets/forImages';
-import { useState } from 'react';
+import { domain } from "../../assets/forImages";
+import { useState } from "react";
 
-import { splitContent } from '../../utils/functions';
+import { splitContent } from "../../utils/functions";
+import useTilt from "../../hooks/useTilt";
 
-function ProjectCard({
-  index,
-  name,
-  description,
-  tags,
-  image,
-  source_code_link,
-  language,
-}) {
+function ProjectCard({ index, name, description, tags, image, source_code_link, language }) {
   const [showFullText, setShowFullText] = useState(false);
+  const { ref: tiltRef, handlers: tiltHandlers } = useTilt({ max: 45, scale: 1, speed: 450 });
 
   const toggleText = () => setShowFullText(!showFullText);
 
   return (
     <div id={`${index}project`} className="mx-auto">
       {/* tilting for bigger screens */}
-      <Tilt
+      <div
+        ref={tiltRef}
+        {...tiltHandlers}
         className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full hidden mdms:block"
-        options={{ max: 45, scale: 1, speed: 450 }}
       >
         <article title={`Uzelac Light ${name}`}>
           <div className="relative w-full h-[230px]">
@@ -39,10 +33,11 @@ function ProjectCard({
                   className="black-gradient w-[85px] h-[27px] rounded-full flex justify-around items-center cursor-pointer"
                   href={source_code_link}
                   target="_blank"
+                  rel="noopener noreferrer"
                   title={
-                    language === 'en'
-                      ? 'View this project on the web'
-                      : 'Pogledaj ovaj projekat na webu'
+                    language === "en"
+                      ? "View this project on the web"
+                      : "Pogledaj ovaj projekat na webu"
                   }
                 >
                   <img
@@ -52,7 +47,7 @@ function ProjectCard({
                     className="object-contain h-1/2"
                   />
                   <span className="text-[12px]">
-                    {language === 'en' ? ' See Live' : ' Vidi Uživo'}
+                    {language === "en" ? " See Live" : " Vidi Uživo"}
                   </span>
                 </a>
               </div>
@@ -62,16 +57,14 @@ function ProjectCard({
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText
-                ? splitContent(description)
-                : description.split('. ')[0] + '.'}
+              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Read more' : 'Opširnije'}
+                {language === "en" ? "Read more" : "Opširnije"}
               </a>
             )}
             {showFullText && (
@@ -80,7 +73,7 @@ function ProjectCard({
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Show less' : 'Prikaži manje'}
+                {language === "en" ? "Show less" : "Prikaži manje"}
               </a>
             )}
           </div>
@@ -93,7 +86,7 @@ function ProjectCard({
             ))}
           </div>
         </article>
-      </Tilt>
+      </div>
 
       {/* no tilting for smaller screens */}
       <div className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full mdms:hidden">
@@ -112,10 +105,11 @@ function ProjectCard({
                   className="black-gradient w-[85px] h-[27px] rounded-full flex justify-around items-center cursor-pointer"
                   href={source_code_link}
                   target="_blank"
+                  rel="noopener noreferrer"
                   title={
-                    language === 'en'
-                      ? 'View this project on the web'
-                      : 'Pogledaj ovaj projekat na webu'
+                    language === "en"
+                      ? "View this project on the web"
+                      : "Pogledaj ovaj projekat na webu"
                   }
                 >
                   <img
@@ -125,7 +119,7 @@ function ProjectCard({
                     className="object-contain h-1/2"
                   />
                   <span className="text-[12px]">
-                    {language === 'en' ? ' See Live' : ' Vidi Uživo'}
+                    {language === "en" ? " See Live" : " Vidi Uživo"}
                   </span>
                 </a>
               </div>
@@ -135,16 +129,14 @@ function ProjectCard({
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText
-                ? splitContent(description)
-                : description.split('. ')[0] + '.'}
+              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Read more' : 'Opširnije'}
+                {language === "en" ? "Read more" : "Opširnije"}
               </a>
             )}
             {showFullText && (
@@ -153,7 +145,7 @@ function ProjectCard({
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === 'en' ? 'Show less' : 'Prikaži manje'}
+                {language === "en" ? "Show less" : "Prikaži manje"}
               </a>
             )}
           </div>

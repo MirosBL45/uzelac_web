@@ -13,7 +13,9 @@ function SectionWrapper(Component, idName) {
         whileInView="show"
         viewport={{ once: true, amount: 0.25 }}
       >
-        <span className="hash-span" id={idName}>&nbsp;</span>
+        <span className="hash-span" id={idName}>
+          &nbsp;
+        </span>
         <Component setLanguage={props.setLanguage} language={props.language} />
       </motion.section>
     );

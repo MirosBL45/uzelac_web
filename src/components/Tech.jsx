@@ -1,15 +1,15 @@
-import { BallCanvas } from './canvas';
-import { SectionWrapper } from '../hoc';
-import { technologies } from '../allText/technologies';
-import { useState, useEffect } from 'react';
+import { BallCanvas } from "./canvas";
+import { SectionWrapper } from "../hoc";
+import { technologies } from "../allText/technologies";
+import { useState, useEffect } from "react";
 
 function Tech() {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   });
 
@@ -48,4 +48,4 @@ function Tech() {
   );
 }
 
-export default SectionWrapper(Tech, '');
+export default SectionWrapper(Tech, "");

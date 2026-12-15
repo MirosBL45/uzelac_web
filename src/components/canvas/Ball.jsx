@@ -1,12 +1,6 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import {
-  Decal,
-  Float,
-  OrbitControls,
-  Preload,
-  useTexture,
-} from "@react-three/drei";
+import { Decal, Float, OrbitControls, Preload, useTexture } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
 
@@ -26,12 +20,7 @@ function Ball(props) {
           polygonOffsetFactor={-5}
           flatShading
         />
-        <Decal
-          position={[0, 0, 1]}
-          map={decal}
-          rotation={[2 * Math.PI, 0, 6.25]}
-          flatShading
-        />
+        <Decal position={[0, 0, 1]} map={decal} rotation={[2 * Math.PI, 0, 6.25]} flatShading />
       </mesh>
     </Float>
   );
@@ -39,11 +28,7 @@ function Ball(props) {
 
 function BallCanvas({ icon }) {
   return (
-    <Canvas
-      className="cursor-pointer"
-      frameloop="demand"
-      gl={{ preserveDrawingBuffer: true }}
-    >
+    <Canvas className="cursor-pointer" frameloop="demand" gl={{ preserveDrawingBuffer: true }}>
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls enableZoom={false} />
         <Ball imgUrl={icon} />
