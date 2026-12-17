@@ -1,7 +1,7 @@
 import { useState } from "react";
 import HiddenPopUp from "./parts_of_components/HiddenPopUp";
 
-function ButtonHidden({ language }) {
+function ButtonHidden() {
   const [showHidden, setShowHidden] = useState(false);
 
   return (
@@ -14,7 +14,7 @@ function ButtonHidden({ language }) {
       >
         ButtonHidden opacity-0
       </div>
-      {showHidden && <HiddenPopUp setShowHidden={setShowHidden} language={language} />}
+      {showHidden && <HiddenPopUp setShowHidden={setShowHidden} />}
     </>
   );
 }

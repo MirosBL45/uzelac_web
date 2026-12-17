@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { styles } from "../styles";
-import { navLinks, navLinksSR } from "../allText/navLinks";
-import { uziLogo, menu, close, iconSr, iconEn } from "../assets/forImages";
+import { navLinks } from "../allText/navLinks";
+import { uziLogo, menu, close } from "../assets/forImages";
+import { SUPPORTED_LANGUAGES } from "../i18n";
+import LanguageSwitcher from "./parts_of_components/LanguageSwitcher";
 
-function Navbar({ setLanguage, language }) {
+function Navbar() {
+  const { t, i18n } = useTranslation();
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
 
@@ -34,52 +38,26 @@ function Navbar({ setLanguage, language }) {
           />
         </a>
         {/* list of links on page */}
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {language === "en"
-            ? navLinks.map((link) => (
-                <li
-                  onClick={() => setActive(link.title)}
-                  key={link.id}
-                  className={`${
-                    link.id === "contact"
-                      ? "bg-purpleBtn rounded-2xl px-5 py-2 hover:bg-readMore transition-colors duration-300"
-                      : ""
-                  } ${
-                    active === link.title ? "text-white border-b-2" : "text-link"
-                  } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
-                >
-                  <a href={`#${link.id}`}>{link.title}</a>
-                </li>
-              ))
-            : navLinksSR.map((link) => (
-                <li
-                  onClick={() => setActive(link.title)}
-                  key={link.id}
-                  className={`${
-                    link.id === "contact" ? "bg-[#915eff] rounded-2xl px-5 py-2" : ""
-                  } ${
-                    active === link.title ? "text-white border-b-2" : "text-link"
-                  } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
-                >
-                  <a href={`#${link.id}`}>{link.title}</a>
-                </li>
-              ))}
-          <img
-            className="cursor-pointer"
-            onClick={() => {
-              if (language === "en") {
-                setLanguage("sr");
-              } else {
-                setLanguage("en");
-              }
-            }}
-            src={language === "en" ? iconSr : iconEn}
-            alt={language === "en" ? "SRB" : "ENG"}
-            title={language === "en" ? "Prevedi na srpski" : "Translation into English"}
-          />
+        <ul className="list-none hidden min-[900px]:flex flex-row gap-[30px] min-[960px]:gap-10">
+          {navLinks.map((link) => (
+            <li
+              onClick={() => setActive(link.id)}
+              key={link.id}
+              className={`${
+                link.id === "contact"
+                  ? "bg-purpleBtn rounded-2xl px-5 py-2 hover:bg-readMore transition-colors duration-300"
+                  : ""
+              } ${
+                active === link.id ? "text-white border-b-2" : "text-link"
+              } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
+            >
+              <a href={`#${link.id}`}>{t(`nav.${link.id}`)}</a>
+            </li>
+          ))}
+          <LanguageSwitcher />
         </ul>
         {/* for mobile device list of links on page */}
-        <div className="sm:hidden flex flex-1 justify-end items-center">
+        <div className="min-[900px]:hidden flex flex-1 justify-end items-center">
           <div className="inline-block p-4 cursor-pointer" onClick={() => setToggle(!toggle)}>
             <img
               src={toggle ? close : menu}
@@ -95,57 +73,42 @@ function Navbar({ setLanguage, language }) {
             } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[240px] z-10 rounded-xl`}
           >
             <ul className="list-none flex justify-end items-start flex-col gap-6">
-              {language === "en"
-                ? navLinks.map((link) => (
-                    <li
-                      onClick={() => {
-                        setActive(link.title);
-                        setToggle(false);
-                      }}
-                      key={link.id}
-                      className={`${
-                        link.id === "contact"
-                          ? "bg-[#915eff] text-[#f5af19] rounded-2xl px-5 py-2"
-                          : ""
-                      } ${
-                        active === link.title ? "text-white" : "text-secondary"
-                      } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
-                    >
-                      <a href={`#${link.id}`}>{link.title}</a>
-                    </li>
-                  ))
-                : navLinksSR.map((link) => (
-                    <li
-                      onClick={() => {
-                        setActive(link.title);
-                        setToggle(false);
-                      }}
-                      key={link.id}
-                      className={`${
-                        link.id === "contact"
-                          ? "bg-[#915eff] text-[#f5af19] rounded-2xl px-5 py-2"
-                          : ""
-                      } ${
-                        active === link.title ? "text-white" : "text-secondary"
-                      } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
-                    >
-                      <a href={`#${link.id}`}>{link.title}</a>
-                    </li>
-                  ))}
-              <img
-                className="cursor-pointer"
-                onClick={() => {
-                  setToggle(false);
-                  if (language === "en") {
-                    setLanguage("srb");
-                  } else {
-                    setLanguage("en");
-                  }
-                }}
-                src={language === "en" ? iconSr : iconEn}
-                alt={language === "en" ? "SRB" : "ENG"}
-                title={language === "en" ? "Prevedi na srpski" : "Translation into English"}
-              />
+              {navLinks.map((link) => (
+                <li
+                  onClick={() => {
+                    setActive(link.id);
+                    setToggle(false);
+                  }}
+                  key={link.id}
+                  className={`${
+                    link.id === "contact" ? "bg-[#915eff] text-[#f5af19] rounded-2xl px-5 py-2" : ""
+                  } ${
+                    active === link.id ? "text-white" : "text-secondary"
+                  } hover:text-white text-[18px] font-medium cursor-pointer flex justify-center items-center`}
+                >
+                  <a href={`#${link.id}`}>{t(`nav.${link.id}`)}</a>
+                </li>
+              ))}
+              {SUPPORTED_LANGUAGES.map((lng) => (
+                <li key={lng}>
+                  <button
+                    type="button"
+                    lang={lng}
+                    aria-label={t(`language.${lng}`)}
+                    onClick={() => {
+                      i18n.changeLanguage(lng);
+                      setToggle(false);
+                    }}
+                    className={`${
+                      i18n.resolvedLanguage === lng
+                        ? "text-white"
+                        : "text-secondary hover:text-white"
+                    } text-[18px] font-medium cursor-pointer`}
+                  >
+                    {lng.toUpperCase()}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

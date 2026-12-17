@@ -9,34 +9,27 @@ import {
   Works,
   StarsCanvas,
 } from "./components";
-import { useState, useEffect } from "react";
 import Footer from "./components/Footer";
 import ButtonHidden from "./components/ButtonHidden";
 
 function App() {
-  const [language, setLanguage] = useState("en");
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
   return (
     <div className="relative z-0 bg-primary">
       <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-        <Navbar setLanguage={setLanguage} language={language} />
-        <Hero language={language} />
+        <Navbar />
+        <Hero />
       </div>
-      <About language={language} />
-      <Experience language={language} />
+      <About />
+      <Experience />
       <Tech />
-      <Works language={language} />
-      <Feedbacks language={language} />
+      <Works />
+      <Feedbacks />
       <div className="relative z-0">
-        <Contact language={language} />
+        <Contact />
         <StarsCanvas />
-        <Footer language={language} />
+        <Footer />
       </div>
-      <ButtonHidden language={language} />
+      <ButtonHidden />
     </div>
   );
 }

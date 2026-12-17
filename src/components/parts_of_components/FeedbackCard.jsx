@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { fadeIn } from "../../utils/motion";
 
 import { splitContent } from "../../utils/functions";
 
-function FeedbackCard({ index, testimonial, name, image, company, designation, language }) {
+function FeedbackCard({ index, testimonial, name, image, company, designation }) {
+  const { t } = useTranslation();
   const [showFullText, setShowFullText] = useState(false);
 
   const toggleText = () => setShowFullText(!showFullText);
@@ -28,7 +30,7 @@ function FeedbackCard({ index, testimonial, name, image, company, designation, l
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Read more" : "Opširnije"}
+                {t("common.readMore")}
               </a>
             )}
             {showFullText && (
@@ -37,7 +39,7 @@ function FeedbackCard({ index, testimonial, name, image, company, designation, l
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Show less" : "Prikaži manje"}
+                {t("common.showLess")}
               </a>
             )}
           </div>
@@ -47,7 +49,7 @@ function FeedbackCard({ index, testimonial, name, image, company, designation, l
                 <span className="blue-text-gradient">@</span> {name}
               </p>
               <p className="mt-1 text-secondary text-[12px]">
-                {designation} {language === "en" ? "in" : "u"} {company}
+                {designation} {t("testimonials.in")} {company}
               </p>
             </div>
             <img

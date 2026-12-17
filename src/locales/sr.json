@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Uzelac Light | Profesionalno svetlo za filmove, TV emisije i koncerte"
+  },
+  "language": {
+    "change": "Promeni jezik",
+    "en": "English",
+    "sr": "Srpski"
+  },
+  "nav": {
+    "about": "O Meni",
+    "work": "Moj Rad",
+    "projects": "Projekti",
+    "feedbacks": "Preporuke",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "iAm": "Ja sam",
+    "subtitleLine1": "Transformišem TRENUTKE kroz dinamičko OSVETLJENJE,",
+    "subtitleLine2": " impresivan ZVUK i VIZUELNU umetnost"
+  },
+  "about": {
+    "subtitle": "UVOD",
+    "title": "Pregled",
+    "description": "Sa iskustvom u dizajnu osvetljenja i vizuelnom prikazu, specijalizovao sam se za stvaranje prelepih čulnih iskustava. Moje putovanje je počelo u svetu koncerata, uživo usaglašavajući osvetljenje, zvuk i vizuelni prikaz za nezaboravne nastupe. Vremenom se moja stručnost proširila i uključila filmsku produkciju, neprimetno integrišući moju umetničku viziju u bioskopsko područje."
+  },
+  "services": {
+    "lightingDesign": "Dizajn Osvetljenja",
+    "laserLandscapes": "Laserski Pejzaži",
+    "visualStorytelling": "Vizuelna Priča",
+    "multisensoryExperiences": "Multisenzorna Iskustva"
+  },
+  "experience": {
+    "subtitle": "Ono što sam do sada uradio",
+    "title": "Mojih Ruku Delo",
+    "items": {
+      "soundRay": {
+        "title": "Specijalista za osvetljenje i zvučne efekte",
+        "companyName": "SoundRay",
+        "date": "March 2010 - Novembar 2014",
+        "points": [
+          "Učešće u projektovanju i implementaciji svetlosnih sistema za različite događaje, kao što su koncerti, pozorišne predstave, modne revije.",
+          "Pružanje tehničke podrške tokom događaja.",
+          "Postavljanje, testiranje i održavanje rasvetne i zvučne opreme.",
+          "Komunikacija sa klijentima kako bi se razumeli njihovi zahtevi i potrebe.",
+          "Praćenje bezbednosti na radu i primena mera kako bi se očuvala integritet opreme.",
+          "Podešavanje zvučnih sistema kako bi se postigao željeni kvalitet zvuka.",
+          "Rešavanje problema sa opremom i pružanje tehničke podrške."
+        ]
+      },
+      "skyMusic": {
+        "title": "Specijalista za osvetljenje i laserske efekte",
+        "companyName": "SkyMusic",
+        "date": "December 2014 - Jun 2021",
+        "points": [
+          "Projektovanje i implementacija laserskih efekata za različite događaje, koncerte, svadbe i druge manifestacije.",
+          "Upravljanje integracijom audio, light i laser sistema radi postizanja sinhronizovanog doživljaja.",
+          "Rad s kompleksnim kontrolama i softverima za laserske efekte.",
+          "Podešavanje i sinhronizacija laserskih performansi s ostalim elementima produkcije.",
+          "Edukacija tima i korisnika o sigurnom rukovanju laserskom tehnologijom."
+        ]
+      },
+      "uzelacEntrepreneur": {
+        "title": "Dizajner multimedijalnog osvetljenja",
+        "companyName": "Uzelac Preduzetnik",
+        "date": "Jul 2021 - I dalje",
+        "points": [
+          "Projektovanje optimalnih rešenja za osvetljavanje prostora ili događaja.",
+          "Odabir odgovarajuće rasvetne opreme u skladu s potrebama projekta.",
+          "Razgovor s klijentima kako bi razumeli njihove potrebe i želje u vezi s osvetljenjem.",
+          "Pružanje stručnih saveta o vrstama rasvetnih rešenja koja bi odgovarala specifičnim zahtevima događaja ili prostora.",
+          "Organizacija i nadgledanje instalacije rasvetne opreme na licu mesta.",
+          "Podešavanje i konfiguracija svetala kako bi se postigao željeni efekat.",
+          "Organizacija rada tima tehničara rasvete."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "subtitle": "Moj rad",
+    "title": "Projekti",
+    "description": "Moj portfolio obuhvata raznolike projekte, od ikoničnih koncerata do filmskih ostvarenja koja su se uvukla u srca gledalaca. Svojom sposobnošću da uskladim svetlost, boje i zvuk, pružam dubinu i dimenziju svakom ambijentu. Moje iskustvo sa zvukom dodatno obogaćuje svaku produkciju, postavljajući temelje za potpuno uranjanje publike u događaj.",
+    "viewOnWeb": "Pogledaj ovaj projekat na webu",
+    "seeLive": " Vidi Uživo",
+    "items": {
+      "belgradeTower": {
+        "name": "Kula Beograd",
+        "description": "Ovog 31. decembra u Beogradu na vodi održana je najveća žurka u Srbiji. Dok su gosti Sava Promenade uplovili u novu godinu, spektakularna svetlosna i pirotehnička predstava iznad Kule Beograd obeležila je „najluđu noć“ u srpskoj prestonici. Složenost ovog projekta bila je uređenje lasera, roto-glava na spoljašnjosti i krovu kule, i povezivanje svih uređaja. Bilo je potrebno podesiti nekoliko projekcija svetlosnih efekata da prate muziku, a takođe i vatromet koji je bio postavljen na samoj kuli, i preko puta nje.",
+        "tags": {
+          "lighting": "rasveta",
+          "laser": "laser",
+          "fireworks": "vatromet"
+        }
+      },
+      "whiteSensation": {
+        "name": "White Sensation Beograd",
+        "description": "White Sensation je serija svetski poznatih elektronskih muzičkih događaja. Oni su poznati po svojoj jedinstvenoj atmosferi gde posetioci oblače belu odeću, stvarajući spektakularan vizuelni doživljaj. U ovom projektu imao sam priliku da učestvujem u organizaciji White Sensation događaja u Beogradu. Moja uloga je obuhvatala aspekte svetlosnih sistema. Aktivno sam doprineo stvaranju jedinstvene atmosfere, prateći belu temu događaja. Kroz saradnju sa timom profesionalaca, efikasno sam upravljao svetlosnom opremom, postižući željeni vizuelni doživljaj.",
+        "tags": {
+          "lighting": "rasveta",
+          "sound": "zvuk",
+          "laser": "laser"
+        }
+      },
+      "expoDubai": {
+        "name": "Expo Dubai",
+        "description": "Expo u Dubaiju bilo je svetsko izložbeno okupljanje koje je predstavljalo priliku za različite zemlje, kompanije i organizacije da prikažu svoje inovacije, kulturu i tehnologiju. Fokus je bio na teme poput održivosti, mobilnosti i pristupa vodi, a događaj je privukao pažnju posetilaca iz celog sveta. U ovom projeku imao sam priliku da stvorim jedinstveno svetlosno iskustvo koje je odražavalo bogatstvo srpske kulture i inovacija. Moje odgovornosti su obuhvatile aspekte rasvetnih sistema, sa ciljem da istaknem ključne elemente paviljona i privučem pažnju posetilaca.",
+        "tags": {
+          "lighting": "rasveta",
+          "laser": "laser"
+        }
+      },
+      "belgradeArena": {
+        "name": "Koncerti beogradska Arena",
+        "description": "Beogradska Arena može primiti više od 20.000 ljudi u zavisnosti od vrste događaja. Mnogi izvođači su odabrali beogradksu Arenu za svoj nastup, među kojima su brojne balkanske zvezde kao što su: Zdravko Čolić, Dragana Mirković, Aca Lukas, Zorica Brunclik, a neki od svetskih izvođača koji su nastupali su: Jennifer Lopez, Celine Dion, Madonna. Na raznim koncetima koje sam radio moje odgovornosti su uključivale postavljanje i upravljanje svetlosnim sistemima, stvaranje atmosfere koja je odgovarala različitim izvođačima i žanrovima. U saradnji sa timom, razvijao sam kreativne i inovativne pristupe postavljanju svetlosnih efekata, prilagođavajući ih specifičnostima svakog koncerta. Kroz tehničku ekspertizu, uspešno sam implementirao različite tehnike osvetljenja, doprinoseći celokupnom vizuelnom doživljaju.",
+        "tags": {
+          "lighting": "rasveta",
+          "sound": "zvuk",
+          "laser": "laser"
+        }
+      },
+      "musicAwards": {
+        "name": "Music Awards Ceremony",
+        "description": "Kao stručnjak za rasvetu, imao sam čast raditi na najvećem muzičkom spektaklu jugoistočne Evrope, Music Awards Ceremony, gde se nagrađuju dostignuća u muzičkoj industriji. Tokom nekoliko godina bio sam u timu koji je odgovoran za kreiranje spektakularnih svetlosnih efekata koji prate nastupe raznih muzičkih zvezda. Moja uloga je obuhvatala postavljanje i upravljanje svetlosnim sistemima kako bi se stvorila dinamična atmosfera koja doprinosi ukupnom doživljaju publike. Kroz kreativni pristup i tehničku stručnost, uspeo sam prilagoditi svetlosne efekte različitim izvođačima i žanrovima, ističući njihov nastup na najbolji mogući način.",
+        "tags": {
+          "lighting": "rasveta",
+          "laser": "laser",
+          "sound": "zvuk"
+        }
+      },
+      "radioMileva": {
+        "name": "TV serija Radio Mileva",
+        "description": "Komedija „Radio Mileva” prati svakodnevicu Mileve, Natalije i Sonje, tri generacije porodice Majstorović koje žive pod istim krovom. Mileva je glava kuće, sve zna, sve ume i u sve se razume. Penzionerka koja je radni vek provela u ulozi sekretarice predsednika Opštine na šta je izuzetno ponosna. Kao stručnjak za rasvetu na dugotrajnoj TV komediji, moj rad je bio ključan u stvaranju vizualnog identiteta serije koja se emituje već tri godine. Odgovoran sam za postavljanje i upravljanje svetlosnim sistemima tokom snimanja, prilagođavajući ih specifičnostima svake komične scene. Kroz kreativne pristupe, uspeo sam naglasiti humoristične elemente serije i održavati konzistentnost svetlosnog stila tokom dugog trajanja produkcije.",
+        "tags": {
+          "lighting": "rasveta"
+        }
+      },
+      "rts": {
+        "name": "Radio Televizija Srbije",
+        "description": "Radio Televizija Srbije (RTS) je nacionalni javni servis Srbije. RTS pruža informativni, kulturni, obrazovni i zabavni program za sve građane Srbije. Osnovan 1929. godine, RTS je jedan od najstarijih medija na Balkanu. RTS emituje sadržaje putem radija, televizije i digitalnih platformi. Odgovoran sam za postavljanje i upravljanje rasvetnim sistemima tokom snimanja zabavnih programa, prilagođavajući ih specifičnostima svake scene. Kroz kreativne pristupe, uspeo sam da unapredim stil osvetljenja tokom trajanja produkcije.",
+        "tags": {
+          "lighting": "lighting"
+        }
+      }
+    }
+  },
+  "testimonials": {
+    "subtitle": "Šta drugi kažu o meni",
+    "title": "Preporuke",
+    "in": "u",
+    "items": {
+      "gabco": {
+        "testimonial": "Rad sa Uzelcem na projektu rasvete za Novu godinu na Kuli Beograd u Beogradu na vodi bilo je izuzetno pozitivno i produktivno iskustvo. Uzelac je pokazao visok nivo profesionalizma i posvećenosti tokom celog procesa, od konsultacija i planiranja do montaže i izvođenja. Njegova sposobnost da brzo rešava tehničke izazove i prilagođava se promenama u toku događaja doprinela je nesmetanoj realizaciji projekta. Naš sklad u radu doprineo je sinergiji između laserskih efekata koje sam kontrolisao i svetlosnih efekata koje je izvodio Uzelac. Rezultat je bio spektakularno iskustvo na Kuli Beograd u Beogradu na vodi tokom novogodišnje noći.",
+        "name": "Martin Gabco",
+        "designation": "Dizajner Laserskih Efekata",
+        "company": "KVANT"
+      },
+      "papovic": {
+        "testimonial": "Kao Specijalista za osvetljenje i laserske efekte, Uzelac je premašio sva očekivanja u vezi sa projektima na kojima je radio. Uzelčevo tehničko znanje je impresivno, a njegova sposobnost da prevede kreativne vizije u stvarnost je izvanredna. Bio je ključan u projektovanju i implementaciji svetlosnih i laserskih efekata na različitim projektima. Njegova stručnost u radu sa roto-glavama i ostalom opremom za rasvetu dodala je značajnu vrednost našim projektima. Ono što posebno cenim kod Uzelca jeste njegova predanost poslu. Uvek je bio spreman da preuzme inicijativu, brzo rešava probleme i prilagođava se promenama tokom projekata. Njegova komunikacija i saradnja sa timom bili su izvanredni, stvarajući pozitivnu atmosferu i doprinoseći uspehu celokupnog tima. Uzelac je pokazao da je vešt profesionalac i lider u oblasti rasvete.",
+        "name": "Radomir Papović",
+        "designation": "Special Projects Manager",
+        "company": "SkyMusic"
+      },
+      "gojkovic": {
+        "testimonial": "Uzelac je neverovatno talentovan lighter i ima izvanrednu sposobnost da stvori atmosferu i rasvetu koja savršeno odgovara svakoj sceni. Raditi sa njim znači imati pouzdanog čoveka koji će se pobrinuti da svaki detalj bude i više nego besprekorno osvetljen. Njegova sjajna kreativnost i stručnost donose inovativna rešenja koja dodaju dubinu i atmosferu svakom projektu, te je zaista privilegija raditi sa njim koju svaki filmski reditelj ili tim treba iskoristiti. Njegova strast prema rasveti, preciznost i pažnja prema  svim detaljima osiguravaju da svaka scena ili događaj zrači kvalitetom i prefinjenošću. Uzelac je nezamjenjiv deo bilo kojeg projekta koji zahteva vrhunsku rasvetu.",
+        "name": "Srdjan Gojković",
+        "designation": "Gaffer",
+        "company": "Film Industry"
+      }
+    }
+  },
+  "contact": {
+    "wrapperTitle": "Kontaktiraj Uzelac Light",
+    "subtitle": "Budimo u kontaktu",
+    "title": "Kontakt",
+    "nameLabel": "Vaše Ime",
+    "namePlaceholder": "Vaše ime i prezime?",
+    "emailLabel": "Vaš Email",
+    "emailPlaceholder": "Koji je Vaš email?",
+    "subjectLabel": "Naslov",
+    "subjectPlaceholder": "Koja je tema?",
+    "messageLabel": "Vaša Poruka",
+    "messagePlaceholder": "Šta želite da kažete?",
+    "sendTitle": "Pošalji ovu poruku",
+    "send": "Pošalji",
+    "sending": "Šalje se...",
+    "success": "Hvala Vam. Javiću se čim budem u prilici.",
+    "error": "Nešto ne radi. Molimo probajte ponovo."
+  },
+  "footer": {
+    "text": "Napravio od <heart>♥</heart> <site>Miroslav Jović</site>. Slobodno mi se javite putem <mail>mejla</mail> ili pogledajte moj <github>GitHub profil</github>",
+    "siteLabel": "Posetite Jović Miroslava na vebu",
+    "mailLabel": "Javi se na jovicmiroslav88@gmail.com",
+    "githubLabel": "Javi se na GitHub profil - Miroslav Jović",
+    "githubTitle": "GitHub profil - Miroslav Jović"
+  },
+  "hidden": {
+    "title": "Rad u striptiz baru",
+    "text": "Pored gore navedenih radova, treba napomenuti i angažovanje u striptiz baru, ali do dan danas, autoru ovog projekta nije poznato čime se to Uzelac zaista bavio u toj branši.",
+    "close": "O Bože me sačuvaj, sklanjaj ovo"
+  },
+  "common": {
+    "readMore": "Opširnije",
+    "showLess": "Prikaži manje"
+  }
+}
