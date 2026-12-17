@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Uzelac Light | Professional service for movies, TV shows and concerts"
+  },
+  "language": {
+    "change": "Change language",
+    "en": "English",
+    "sr": "Srpski"
+  },
+  "nav": {
+    "about": "About",
+    "work": "Work",
+    "projects": "Projects",
+    "feedbacks": "Testimonials",
+    "contact": "Contact"
+  },
+  "hero": {
+    "iAm": "I am",
+    "subtitleLine1": "I transform MOMENTS through dynamic LIGHTING,",
+    "subtitleLine2": " impressive SOUND, and VISUAL artistry"
+  },
+  "about": {
+    "subtitle": "Introduction",
+    "title": "Overview",
+    "description": "With a background in lighting design and visual storytelling, I specialize in crafting captivating sensory experiences. My journey began in the concert world, harmonizing lighting, sound, and visuals for unforgettable live performances. Over time, my expertise expanded to include film production, seamlessly integrating my artistic vision into the cinematic realm."
+  },
+  "services": {
+    "lightingDesign": "Lighting Design",
+    "laserLandscapes": "Laser Landscapes",
+    "visualStorytelling": "Visual Storytelling",
+    "multisensoryExperiences": "Multisensory Experiences"
+  },
+  "experience": {
+    "subtitle": "What I have done so far",
+    "title": "Work Experience",
+    "items": {
+      "soundRay": {
+        "title": "Lighting and Sound Effects Specialist",
+        "companyName": "SoundRay",
+        "date": "March 2010 - Novembar 2014",
+        "points": [
+          "Participation in the design and implementation of lighting systems for various events, such as concerts, theater performances, fashion shows.",
+          "Providing technical support during the event.",
+          "Installation, testing and maintenance of lighting and sound equipment.",
+          "Communicating with clients to understand their requirements and needs.",
+          "Monitoring safety at work and implementing measures to preserve the integrity of the equipment.",
+          "Adjusting sound systems to achieve the desired sound quality.",
+          "Solving equipment problems and providing technical support."
+        ]
+      },
+      "skyMusic": {
+        "title": "Lighting and Laser Effects Specialist",
+        "companyName": "SkyMusic",
+        "date": "December 2014 - Jun 2021",
+        "points": [
+          "Design and implementation of laser effects for various events, concerts, weddings and other manifestations.",
+          "Managing the integration of audio, light and laser systems to achieve a synchronized experience.",
+          "Working with complex controls and software for laser effects.",
+          "Adjustment and synchronization of laser performance with other elements of production.",
+          "Education of the team and users on the safe handling of laser technology."
+        ]
+      },
+      "uzelacEntrepreneur": {
+        "title": "Multimedia Lighting Show Designer",
+        "companyName": "Uzelac Entrepreneur",
+        "date": "Jul 2021 - Present",
+        "points": [
+          "Designing optimal solutions for lighting spaces or events.",
+          "Selection of appropriate lighting equipment in accordance with the needs of the project.",
+          "Talking to clients to understand their lighting needs and wants.",
+          "Providing expert advice on the types of lighting solutions that would suit the specific requirements of an event or space.",
+          "Organization and supervision of the installation of lighting equipment on site.",
+          "Adjusting and configuring lights to achieve the desired effect.",
+          "Managing the lighting crew."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "subtitle": "My work",
+    "title": "Projects",
+    "description": "My portfolio includes diverse projects, from iconic concerts to film productions that have entered the hearts of viewers. With my ability to harmonize light, colors and sound, I provide depth and dimension to any environment. My experience in sound further enriches each production, laying the foundation for the total immersion of the audience in the event.",
+    "viewOnWeb": "View this project on the web",
+    "seeLive": " See Live",
+    "items": {
+      "belgradeTower": {
+        "name": "Belgrade Tower",
+        "description": "This December 31st, the greatest party in Serbia took place at Belgrade Waterfront. As guests of Sava Promenada sailed into the new year, a spectacular light and pyrotechnic show above Belgrade Tower marked „the craziest night“ in the Serbian capital. This project's complexity was arranging the lasers, roto-heads on the tower's exterior and roof, and linking for all devices simultaneously. It was necessary to set up several lighting effects projections to accompany the music, and also the fireworks that were placed on the tower itself, and across from it.",
+        "tags": {
+          "lighting": "lighting",
+          "laser": "laser",
+          "fireworks": "fireworks"
+        }
+      },
+      "whiteSensation": {
+        "name": "White Sensation Belgrade",
+        "description": "White Sensation is a series of world famous electronic music events. They are known for their unique atmosphere where visitors wear white clothes, creating a spectacular visual experience. In this project, I had the opportunity to participate in the organization of the White Sensation event in Belgrade. My role included aspects of lighting systems. I actively contributed to the creation of a unique atmosphere, following the white theme of the event. Through cooperation with a team of professionals, I efficiently managed the lighting equipment, achieving the desired visual experience.",
+        "tags": {
+          "lighting": "lighting",
+          "sound": "sound",
+          "laser": "laser"
+        }
+      },
+      "expoDubai": {
+        "name": "Expo Dubai",
+        "description": "The Dubai Expo was a global exhibition gathering that provided an opportunity for different countries, companies and organizations to showcase their innovation, culture and technology. The focus was on topics such as sustainability, mobility and access to water, and the event attracted the attention of visitors from all over the world. In this project, I had the opportunity to create a unique lighting experience that reflected the richness of Serbian culture and innovation. My responsibilities included aspects of the lighting systems, with the aim of highlighting key elements of the pavilion and attracting attention of visitors.",
+        "tags": {
+          "lighting": "lighting",
+          "laser": "laser"
+        }
+      },
+      "belgradeArena": {
+        "name": "Concerts Belgrade Arena",
+        "description": "The Belgrade Arena can accommodate more than 20,000 people, depending on the type of event. Numerous artists, including international acts like Jennifer Lopez, Celine Dion, and Madonna, as well as prominent Balkan performers like Zdravko Čolić, Dragana Mirković, Aca Lukas, and Zorica Brunclik, selected the Belgrade Arena as their venue of choice. At the various concerts I did, my responsibilities included setting up and managing the lighting systems, creating an atmosphere that suited the different performers and genres. In cooperation with the team, I developed creative and innovative approaches to setting up lighting effects, adapting them to the specifics of each concert. Through technical expertise, I have successfully implemented various lighting techniques, contributing to the overall visual experience.",
+        "tags": {
+          "lighting": "lighting",
+          "sound": "sound",
+          "laser": "laser"
+        }
+      },
+      "musicAwards": {
+        "name": "Music Awards Ceremony",
+        "description": "I had the privilege of working as a lighting specialist on Southeast Europe's largest musical extravaganza, the Music Awards Ceremony, which honors accomplishments in the music business. I worked for a number of years on the team that produced the amazing lighting effects that go along with different music stars' performances. As part of my job, I had to set up and oversee lighting equipment to create a dynamic ambiance that enhanced the audience's overall experience. By utilizing my technical knowledge and creative approach, I was able to customize lighting effects to suit various performers and genres, effectively showcasing their performances.",
+        "tags": {
+          "lighting": "lighting",
+          "laser": "laser",
+          "sound": "sound"
+        }
+      },
+      "radioMileva": {
+        "name": "TV series Radio Mileva",
+        "description": "The comedy „Radio Mileva” follows the everyday lives of Mileva, Natalija and Sonja, three generations of the Majstorović family who live under the same roof. Mileva is the head of the house, knows everything, knows everything and understands everything. A retired woman who spent her working life in the role of secretary to the President of the Municipality, which she is extremely proud of. As a lighting expert on the long-running TV comedy, my work has been instrumental in creating the visual identity of the series that has been on the air for three years. I am responsible for setting up and managing lighting systems during filming, adapting them to the specifics of each comic scene. Through creative approaches, I was able to emphasize the humorous elements of the series and maintain the consistency of the lighting style throughout the long run of the production.",
+        "tags": {
+          "lighting": "lighting"
+        }
+      },
+      "rts": {
+        "name": "Serbian Broadcasting Corporation",
+        "description": "Radio Television of Serbia (RTS) is the national public broadcaster of Serbia. RTS provides informative, cultural, educational, and entertainment programming for all citizens of Serbia. Founded in 1929, RTS is one of the oldest media organizations in the Balkans. RTS broadcasts content via radio, television, and digital platforms. I am responsible for setting up and managing lighting systems during the filming of entertainment programs, adapting them to the specifics of each scene. Through creative approaches, I have been able to enhance the lighting style throughout the duration of the production.",
+        "tags": {
+          "lighting": "lighting"
+        }
+      }
+    }
+  },
+  "testimonials": {
+    "subtitle": "What others say about me",
+    "title": "Testimonials",
+    "in": "in",
+    "items": {
+      "gabco": {
+        "testimonial": "Working with Uzelac on the lighting project for the New Year at the Belgrade Tower in Belgrade Waterfront was an extremely positive and productive experience. Uzelac demonstrated a high level of professionalism and dedication throughout the entire process, from consultation and planning to installation and execution. His ability to quickly resolve technical challenges and adapt to changes in the course of events contributed to the smooth execution of the project. Our harmony in work contributed to the synergy between the laser effects that I controlled and the lighting effects that Uzelac performed. The result was a spectacular experience at the Belgrade Tower in Belgrade Waterfront during New Year's Eve.",
+        "name": "Martin Gabco",
+        "designation": "Multimedia laser show designer",
+        "company": "KVANT"
+      },
+      "papovic": {
+        "testimonial": "As a Lighting and Laser Effects Specialist, Uzelac exceeded all expectations regarding the projects he worked on. Uzelac's technical knowledge is impressive and his ability to translate creative visions into reality is outstanding. He was instrumental in the design and implementation of lighting and laser effects on various projects. His expertise in working with roto-heads and other lighting equipment added significant value to our projects. What I especially appreciate about Uzelac is his dedication to work. He was always ready to take initiative, solve problems quickly and adapt to changes during projects. His communication and cooperation with the team was outstanding, creating a positive atmosphere and contributing to the success of the entire team. Uzelac has shown that he is a skilled professional and a leader in his field.",
+        "name": "Radomir Papović",
+        "designation": "Special Projects Manager",
+        "company": "SkyMusic"
+      },
+      "gojkovic": {
+        "testimonial": "Uzelac is an incredibly talented lighter and he has an extraordinary ability to create atmosphere and lighting that perfectly suits any scene. Working with him means having a reliable person who will make sure that every detail is more than flawlessly lit. His brilliant creativity and expertise bring innovative solutions that add depth and atmosphere to any project, and it is truly a privilege to work with him that any filmmaker or team should take advantage of. His passion for lighting, precision and attention to detail ensure that every scene or event radiates quality and refinement. Uzelac is an irreplaceable part of any project that requires top-quality lighting.",
+        "name": "Srdjan Gojković",
+        "designation": "Gaffer",
+        "company": "Film Industry"
+      }
+    }
+  },
+  "contact": {
+    "wrapperTitle": "Contact Uzelac Light",
+    "subtitle": "Get in touch",
+    "title": "Contact",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Full Name?",
+    "emailLabel": "Your Email",
+    "emailPlaceholder": "What's your email?",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "What's the subject?",
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "What do you want to say?",
+    "sendTitle": "Send this message",
+    "send": "Send",
+    "sending": "Sending...",
+    "success": "Thank you. I will get back to you as soon as possible.",
+    "error": "Somthing went wrong. Please, try again."
+  },
+  "footer": {
+    "text": "Made with <heart>♥</heart> by <site>Miroslav Jovic</site>. Feel free to reach out to me via <mail>email</mail> or check out my <github>GitHub profile</github>",
+    "siteLabel": "Visit Miroslav Jovic on the web",
+    "mailLabel": "Send mail to jovicmiroslav88@gmail.com",
+    "githubLabel": "Visit Jovic Miroslav`s GitHub",
+    "githubTitle": "GitHub profile - Miroslav Jovic"
+  },
+  "hidden": {
+    "title": "Work in a strip bar",
+    "text": "In addition to the above-mentioned works, it should also be noted that Uzelac was engaged in a strip bar, but to this day, the author of this project does not know what he really did in that branch.",
+    "close": "O God save me, put this away"
+  },
+  "common": {
+    "readMore": "Read more",
+    "showLess": "Show less"
+  }
+}

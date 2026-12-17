@@ -4,7 +4,7 @@ import { styles } from "../styles";
 import { staggerContainer } from "../utils/motion";
 
 function SectionWrapper(Component, idName) {
-  return function HOC(props) {
+  return function HOC() {
     return (
       <motion.section
         className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
@@ -16,7 +16,7 @@ function SectionWrapper(Component, idName) {
         <span className="hash-span" id={idName}>
           &nbsp;
         </span>
-        <Component setLanguage={props.setLanguage} language={props.language} />
+        <Component />
       </motion.section>
     );
   };

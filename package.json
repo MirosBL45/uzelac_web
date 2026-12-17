@@ -21,9 +21,12 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.2",
+    "i18next": "^27.2.13",
+    "i18next-browser-languagedetector": "^8.3.1",
     "maath": "^0.10.8",
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
+    "react-i18next": "^18.0.3",
     "react-vertical-timeline-component": "^4.0.0",
     "three": "^0.187.0"
   },

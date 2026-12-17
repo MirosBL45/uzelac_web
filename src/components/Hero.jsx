@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 import { styles } from "../styles";
 import { ComputersCanvas } from "./canvas";
 import danceArena from "../assets/images/dance_arena.webp";
 
-function Hero({ language }) {
+function Hero() {
+  const { t } = useTranslation();
+
   return (
     <section className="relative w-full h-screen mx-auto">
       <div
@@ -18,16 +21,12 @@ function Hero({ language }) {
         {/* text with description about that specific man */}
         <header>
           <h1 className={`${styles.heroHeadText} text-white`}>
-            {language === "en" ? "I am" : "Ja sam"} <span className="text-[#915eff]">Uzelac</span>
+            {t("hero.iAm")} <span className="text-[#915eff]">Uzelac</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            {language === "en"
-              ? "I transform MOMENTS through dynamic LIGHTING,"
-              : "Transformišem TRENUTKE kroz dinamičko OSVETLJENJE,"}
+            {t("hero.subtitleLine1")}
             <br className="sm:block hidden" />
-            {language === "en"
-              ? " impressive SOUND, and VISUAL artistry"
-              : " impresivan ZVUK i VIZUELNU umetnost"}
+            {t("hero.subtitleLine2")}
           </p>
         </header>
       </div>

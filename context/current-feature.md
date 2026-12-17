@@ -1,4 +1,4 @@
-# Current Feature: 01 — Upgrade zavisnosti
+# Current Feature: 02 — Prevodi (i18n) i izbor jezika
 
 ## Status
 
@@ -10,75 +10,55 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/upgrade-zavisnosti` iz `develop`-a; `master` netaknut
-2. Korak 1 (poseban commit): Vite 8 + `@vitejs/plugin-react` 6 + `tailwindcss` 3.4.19 + `postcss` + `autoprefixer`; Tailwind ostaje 3 (ako Vite 8 ne radi sa njim → stati i pitati pre Tailwind-a 4)
-3. Korak 2 (poseban commit): `react` i `react-dom` 19 (`>=19 <19.4`), `@react-three/fiber` 9, `@react-three/drei` 10, `three` i `maath` aktuelni; import u `src/components/canvas/Stars.jsx` usklađen sa novim `maath`-om (npr. `maath/random`)
-4. Korak 3 (poseban commit): `framer-motion` 15 (paket i import ostaju; odluka vlasnika 14.12.2026.), `react-vertical-timeline-component` 4, `@emailjs/browser` 5, `react-tilt` → sopstveni `useTilt` hook (vidi Notes), uklonjen `react-router-dom`
-5. Tilt — `ProjectCard.jsx` (blok „tilting for bigger screens"): `max 45`, `scale 1`, `speed 450`, `perspective 1000`, easing `cubic-bezier(.03,.98,.52,.99)`, `reset true`
-6. Tilt — `ServiceCard.jsx`: podrazumevane vrednosti react-tilt-a (`max 35`, `scale 1.1`, `speed 1000`, `perspective 1000`, isti easing, `reset true`); neispravan prop `options` se sklanja sa unutrašnjeg `div`-a; vidljivo ponašanje isto
-7. `react-parallax-tilt` ne dodaje ništa čega danas nema (glare, gyroscope, nagib na dodir); ako ne može da se podesi props-ima → pitati vlasnika pre sopstvenog hook-a (matematika vanilla-tilt-a, bez nove biblioteke)
-8. Router: `<BrowserRouter>` uklonjen iz `src/App.jsx` (sadržaj isti); logo u `src/components/Navbar.jsx` postaje `<a href="/">` sa istim klasama, `onClick` radi `e.preventDefault()`, `setActive('')`, `window.scrollTo(0, 0)` — bez reload-a
-9. EmailJS 5: u `src/components/Contact.jsx` poziv `emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE })`, bez promene ponašanja (README paketa proveren za instaliranu verziju)
-10. Timeline 4: proveren changelog i putanja CSS-a (`react-vertical-timeline-component/style.min.css` u `Experience.jsx` i `ExpirienceCard.jsx`); ako izgled ne može da ostane isti → ostaje 3.6.0 i javlja se vlasniku
-11. Korak 4 (poseban commit): ESLint 10 flat config — `.eslintrc.cjs` obrisan, nov `eslint.config.js` po uzoru na zvanični `create-vite` React šablon (`@eslint/js`, `globals`, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh` 0.5; bez `eslint-plugin-react`); `ignores`: `dist`, `public`, `context`, `.claude`; Node `globals` za `*.config.js`; skripta `"lint": "eslint ."`
-12. Sve stvarne lint prijave popravljene bez promene ponašanja (`rel="noopener noreferrer"` — `ProjectCard.jsx` ×2, `Footer.jsx` ×4; `"` u `FeedbackCard.jsx` ostaje isti znak na ekranu); komentari netaknuti; prijava na zakomentarisanom kodu → pitati
-13. Korak 5 (poseban commit): Vitest kao devDependency; skripte `"test": "vitest run"` i `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js` i `test: { environment: 'node' }`; prvi test `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; tekst preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") — funkcija se ne menja
-14. `@types/react` i `@types/react-dom` na 19
-15. README sekcija „Development" dopunjena sa `npm run lint`, `npm run test`, `npm run test:watch`
-16. `npm audit --omit=dev` bez nalaza (ako nešto ostane — prijaviti vlasniku paket i razlog)
-17. `npm run lint`, `npm run test`, `npm run build` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com
+1. Grana `feature/i18n` iz `develop`-a; `master` netaknut
+2. Paketi `i18next`, `react-i18next`, `i18next-browser-languagedetector` (aktuelne verzije; pre instalacije proveriti `npm view` i Context7)
+3. `src/i18n/index.js` (novo), uvozi se u `src/main.jsx` pre `App`-a: resursi uvezeni direktno iz `src/locales/en.json` i `src/locales/sr.json` (bez HTTP backend-a); `supportedLngs: ['en', 'sr']` (u 05 i `'ru'`), `fallbackLng: 'en'`, `lowerCaseLng: true`, `interpolation: { escapeValue: false }`
+4. Detektor: `order: ['querystring', 'localStorage']`, `lookupQuerystring: 'lang'`, `lookupLocalStorage: 'uzilight-lang'`, `caches: ['localStorage']`; jezik browser-a se ne čita; bez parametra i bez zapamćenog izbora → engleski; nepoznata vrednost u `?lang=` se ignoriše; `?lang=` ostaje u adresi
+5. Na `languageChanged` i odmah posle inicijalizacije: `document.documentElement.lang` = kod jezika (`en`, `sr`), `document.title` = `t('meta.title')`
+6. `src/locales/en.json` i `src/locales/sr.json` (novo): isti ključevi (camelCase), grupisani po sekcijama `meta`, `language`, `nav`, `hero`, `about`, `services`, `experience`, `projects`, `testimonials`, `contact`, `footer`, `hidden`, `common`
+7. Sav tekst koji danas postoji na dva jezika prenosi se doslovno, znak po znak, uključujući greške (npr. „Somthing went wrong", „Novembar 2014", tag „lighting" kod RTS-a na srpskom, „nezamjenjiv"); izvori: `src/allText/` (`navLinks.js`, `services.js`, `experiences.js`, `projects.js`, `testimonials.js`) i komponente `Hero.jsx`, `About.jsx`, `Experience.jsx`, `Works.jsx`, `Feedbacks.jsx`, `FeedbackCard.jsx`, `ProjectCard.jsx`, `Contact.jsx`, `Footer.jsx`, `HiddenPopUp.jsx`, `Navbar.jsx`
+8. Tagovi projekata se prevode po projektu (ne preko zajedničkog rečnika tagova), da ostane doslovan sadašnji tekst
+9. `meta.title`: `en` = sadašnji `<title>` iz `index.html` („Uzelac Light | Professional service for movies, TV shows and concerts"); `sr` = predlog Claude Code-a, upisuje se tek posle odobrenja vlasnika
+10. `language`: `en` „Change language", `sr` „Promeni jezik" (aria-label dugmeta); nazivi „English", „Srpski" isti u svim jezicima (svaki na svom jeziku)
+11. Tekst koji danas postoji samo na engleskom (`alt` „Uzelac Light logo", „Uzelac Light Dance Arena", „Uzelac Light project link", `alt="menu"`, `title` lopti „Uzelac Light {naziv}", tekst „ButtonHidden opacity-0") ostaje u kodu kakav jeste i ne ide u prevode
+12. Footer: jedna komponenta sa `<Trans>` i doslovnim tekstovima, `aria-label` i `title` atributima oba jezika
+13. Podaci u `src/allText/`: nizovi zadržavaju samo ne-tekstualna polja i dobijaju stabilan `id` (projekti `belgradeTower`, `whiteSensation`, `expoDubai`, `belgradeArena`, `musicAwards`, `radioMileva`, `rts`); `*SR` nizovi se brišu kad im tekstovi pređu u `sr.json`; `technologies.js` ostaje kakav jeste
+14. Komponente: `language` i `setLanguage` props uklonjeni (`App.jsx`, `SectionWrapper.jsx`, sve sekcije, `ButtonHidden` → `HiddenPopUp`); tekst preko `useTranslation()`; redosled, klase i struktura JSX-a ostaju isti; postojeći komentari ostaju na svom mestu
+15. Navbar (`src/components/Navbar.jsx`): četiri kopije liste (desktop/mobilni × en/sr) postaju dve (desktop i mobilni), sa tekstom iz prevoda; aktivni link se pamti po `link.id` umesto po prevedenom nazivu
+16. Navbar: „Kontakt" na desktop-u dobija klase engleske verzije na svim jezicima: `bg-purpleBtn rounded-2xl px-5 py-2 hover:bg-readMore transition-colors duration-300`
+17. Navbar: zastavice (`<img>` sa `iconSr`/`iconEn` u `<ul>`) uklonjene; na njihovo mesto dolazi izbor jezika kao `<li>`
+18. Izbor jezika — desktop (nova komponenta `src/components/parts_of_components/LanguageSwitcher.jsx`): `button type="button"` sa trenutnim kodom velikim slovima („EN" / „SR"), bez strelice; klase `text-link hover:text-white text-[18px] font-medium cursor-pointer`; `aria-label` iz `language.change`, `aria-expanded`, `aria-haspopup="true"`
+19. Panel: `absolute`, `bg-primary`, `rounded-xl`, `py-2`, senka kao navbar (`rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px`), centriran ispod dugmeta, `z-20` ili više; preostali jezici (bez trenutnog) jedan ispod drugog kao `button` sa klasama `block w-full px-5 py-2 text-link hover:text-white text-[18px] font-medium`, atributom `lang` i `aria-label` = pun naziv
+20. Ponašanje panela: izbor → `i18n.changeLanguage(kod)` i zatvaranje; zatvara se i klikom van panela i na Escape; Tab i Enter rade; dugmad izgledaju apsolutno isto kao tekst linka (bez border-a i pozadine na hover-u i kliku); okvir fokusa samo pri kretanju tastaturom
+21. Izbor jezika — mobilni (hamburger meni): na dnu liste, gde je bila zastavica, oznake „EN", „SR" jedna ispod druge; aktivna `text-white`, ostale `text-secondary` sa `hover:text-white`, `text-[18px] font-medium`; klik menja jezik i zatvara meni (`setToggle(false)`)
+22. Obrisani `src/assets/flags/iconEn.png` i `src/assets/flags/iconSr.png` i njihovi izvozi iz `src/assets/forImages.js`
+23. `.onMobile` i `ButtonHidden.jsx` se ne menjaju (osim uklanjanja `language` prop-a koji `ButtonHidden` prosleđuje u `HiddenPopUp`)
+24. Test `src/locales/locales.test.js` (novo): `en.json` i `sr.json` imaju isti skup ključeva (rekurzivno, uključujući dužine nizova); nijedna vrednost nije prazan string
+25. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com u oba jezika
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Ovo je samo zamena „ispod haube" — izgled i ponašanje sajta ostaju potpuno isti; sav kod od feature-a 02 piše se za ove verzije
-2. Posle svakog koraka: `npm run build` i `npm run dev`, vlasnik uporedi sa uzilight.com, pa poseban commit (tačnu poruku predložiti vlasniku pre svakog commit-a)
-3. Pravilo vizuelne jednakosti: svaka razlika se prijavljuje sa tačnim opisom gde da se pogleda; ako ne može da se otkloni, biblioteka ostaje na staroj verziji gde je to moguće sa React-om 19 (odluka vlasnika)
-4. Pre svake biblioteke proveriti aktuelnu dokumentaciju (Context7 / zvanični migration vodiči: Vite, R3F v9, drei v10, `react-parallax-tilt`, `@emailjs/browser`, ESLint)
-5. Vite 8 menja CommonJS interop i ukida `build.rollupOptions.output.manualChunks` — projekat ih ne koristi, ali proveriti upozorenja u build-u
-6. Audit (05.11.2026.): 30 nalaza (1 low, 10 moderate, 19 high), 10 u produkcionim paketima (`react-router-dom`, `@react-three/drei` i zavisnosti); `react-tilt` 1.0.2 dozvoljava samo React `^18.2.0`; lint je padao sa 99 problema (85 errors, 14 warnings), uglavnom `prop-types` i lažne prijave za R3F props
-7. `react-router-dom` je služio samo za klik na logo
-8. Ovaj feature NE uvodi prevode (02), font (04), izmene 3D-a (06) ni nove zaštite forme (07)
-9. Postojeći komentari u `Navbar.jsx`, `ProjectCard.jsx`, `Computers.jsx` i `Ball.jsx` ostaju na mestu
-10. Prettier: formatira se samo ono što se menja
-11. Odluke vlasnika (14.12.2026.): `framer-motion` ide na 15 (aktuelna), a ne na 14 kako je pisalo u spec-u — u skladu sa odlukom „sve na aktuelno"
-12. Odluke vlasnika (14.12.2026.): koraci 2 i 3 zamenjuju mesta — prvo framer-motion, tilt, timeline, EmailJS i router (na React-u 18), pa React 19 i 3D paketi; razlog: `react-tilt` 1.0.2 i `framer-motion` 10 dozvoljavaju samo React 18, pa React 19 ne može čisto da se instalira pre njihove zamene
-13. Odluke vlasnika (14.12.2026.): tilt ide preko sopstvenog hook-a `src/hooks/useTilt.js` (matematika u čistoj funkciji `src/utils/tilt.js`, testovi u koraku sa Vitest-om), a ne preko `react-parallax-tilt`; razlog: `react-parallax-tilt` drži prelaz stalno (kartica kasni za mišem) i ima ugrađene touch handler-e (nagib pri skrolu prstom), što props-ima ne može da se isključi
-14. Odluke vlasnika (14.12.2026.): greška `removeChild` iz drei `Html` (Loader) posle prelaska na React 19 ostaje za feature 06 (zapisano u `06-3d.md`, Napomene); `shadows` → `shadows="percentage"` u `Computers.jsx` i `Earth.jsx` (three 0.187 je uklonio „soft" senke i već koristi PCF — isti izgled, bez upozorenja)
-15. Odluke vlasnika (15.12.2026.): ESLint config ide po `create-vite` 9.0.7 (poslednja verzija čiji React šablon koristi ESLint; od 9.1.0 šablon koristi `oxlint`); bez `eslint-plugin-react` nema prijava za `rel` i `"`, pa se `rel="noopener noreferrer"` ipak dodaje na 6 linkova (coding-standards), a `FeedbackCard.jsx` ostaje netaknut; `SectionWrapper` ide u `extraHOCs`; nova `react-hooks/set-state-in-effect` prijava u `Computers.jsx` je utišana `eslint-disable-next-line` komentarom, pravo rešenje u feature-u 06 (zapisano u `06-3d.md`); `tilt.ref` → razlaganje rezultata `useTilt` (`react-hooks/refs`)
-16. Testiranje: Vitest za `splitContent`; vlasnik poredi na 375, 768 i 1440 px — hero sa 3D računarom (slika na mobilnom), kartice usluga i projekata (nagib i brzina vraćanja na hover), timeline, 13 lopti (okretanje prevlačenjem), planeta, zvezde, animacije sekcija pri skrolu, mobilni meni, klik na logo vraća na vrh bez reload-a; slanje kontakt forme radi (mejl stiže vlasniku); `npm ls react-router-dom react-tilt` prazan; `npm audit --omit=dev` bez nalaza; `lint`, `test`, `build` prolaze
-
-## Presek za nastavak (14.12.2026. | 23:10)
-
-Stanje: grana `feature/upgrade-zavisnosti` (iz `develop`-a, još nije push-ovana). Urađeni i commit-ovani koraci (vlasnik je svaki uporedio sa uzilight.com — sve isto):
-
-1. `eaa4c93` docs: load dependency upgrade feature
-2. `04ec2e0` Vite 8 + Tailwind 3.4.19 toolchain
-3. `402e52a` framer-motion 15, timeline 4 (`shadowSize="large"`), EmailJS 5, `react-tilt` → sopstveni `useTilt` hook, router uklonjen
-4. `f3d9ff6` React 19.3.1 (`~19.3.1`), fiber 9.8.2, drei 10.7.9, three 0.187, maath 0.10.8, `shadows="percentage"`; `npm audit --omit=dev` = 0 nalaza
-5. `fb20c40` (15.12.2026.) ESLint 10 flat config (Goals 11, 12; vidi Notes 15) + `npm audit fix` (`sucrase` 3.35.1) — `npm audit` = 0 i sa dev zavisnostima; **korak ESLint 10 ispod je urađen**
-6. `e65f3ce` (15.12.2026.) Vitest 5.1.2, `vitest.config.js`, 11 testova (`splitContent`, tilt), README; završna provera prošla (lint, test, build, format:check, `npm audit` = 0, `npm ls react-router-dom react-tilt` prazan) — **korak Vitest ispod je urađen**
-
-Ostala su još 2 koraka (svaki poseban commit; poruku predložiti vlasniku pre commit-a):
-
-1. **ESLint 10 (Goals 11, 12)**
-   1. Proverene verzije (14.12.2026.): `eslint` 10.17.0, `@eslint/js` 10.0.1, `globals` 17.15.0, `eslint-plugin-react-hooks` 7.1.1, `eslint-plugin-react-refresh` 0.5.8 — pre instalacije ponovo proveriti `npm view` i Context7 (ESLint flat config + aktuelni `create-vite` React šablon)
-   2. Ukloniti `eslint` 8, `eslint-plugin-react`, stare verzije `react-hooks` / `react-refresh`; obrisati `.eslintrc.cjs`; napraviti `eslint.config.js`; skripta `"lint": "eslint ."`
-   3. Popraviti stvarne prijave bez promene ponašanja: `rel="noopener noreferrer"` (`ProjectCard.jsx` ×2, `Footer.jsx` ×4), `"` u `FeedbackCard.jsx` (isti znak na ekranu); proveriti i `src/hooks/useTilt.js` (cleanup sa `.current` u `useEffect`) i `ServiceCard.jsx` (`key={index}` na `div`-u — ostaje kakav je bio na `Tilt`-u)
-   4. Ne dirati komentare; prijava na zakomentarisanom kodu → pitati vlasnika
-   5. `npm run lint`, `npm run build`, `npm run format:check` prolaze; vlasnik kratko proveri linkove u footer-u i na karticama projekata (otvaraju se u novom tabu kao ranije)
-   6. Predlog poruke: `chore: migrate to eslint 10 flat config`
-2. **Vitest (Goals 13, 15) + završna provera**
-   1. `vitest` 5.1.2 (peer: Vite `^6.4 || ^7 || ^8`, Node `^22.12 || ^24 || >=26`) — ponovo proveriti verziju i Context7
-   2. Skripte `"test": "vitest run"`, `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js`, `test: { environment: 'node' }`
-   3. Testovi: `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") i `src/utils/tilt.test.js` za `getTiltTransform` / `getResetTransform` / `getTiltTransition` (centar = 0°, ugao gore-levo = ±max/2, clamp van kartice, `scale3d`, reset string) — funkcije se ne menjaju
-   4. README sekcija „Development": dodati `npm run lint`, `npm run test`, `npm run test:watch`
-   5. Završno: `npm run lint`, `npm run test`, `npm run build`, `npm run format:check`, `npm audit --omit=dev` (0), `npm ls react-router-dom react-tilt` (prazno)
-   6. Predlog poruke: `test: add vitest with first unit tests`
-3. Posle toga: `/feature review`, pa `/feature complete` (push grane; PR pravi vlasnik)
-
-Kako nastaviti: u novoj sesiji napisati „nastavi feature 01 po preseku iz current-feature.md".
+1. Postojeći engleski i srpski tekst se prenosi doslovno — ispravke su feature 03; ovaj feature ne menja ni font (04) ni dodaje ruski (05)
+2. Audit (05.11.2026.): mobilni meni postavlja `setLanguage('srb')` (`Navbar.jsx`, oko linije 154), pa `<html lang>` dobija nevažeći kod; desktop postavlja `'sr'`; jezik se ne pamti posle refresh-a; zbog dupliranja su se razišli hover na „Kontakt", meseci u datumima i tag RTS-a
+3. `react-i18next` je izabran jer projekat ostaje Vite SPA (next-intl radi samo u Next.js-u) — odluka vlasnika
+4. Ruski se ne prikazuje u izboru jezika dok ne postoji kompletan `ru.json` (feature 05), da na `develop`-u ne bi bilo polupraznog jezika
+5. `title` tooltip na zastavicama („Prevedi na srpski" / „Translation into English") nestaje zajedno sa zastavicama
+6. Komentari: ako prenos u prevode traži premeštanje koda uz koji stoji komentar (npr. `{/* list of links on page */}` u `Navbar.jsx`) → komentar ostaje iznad odgovarajućeg bloka; ako to nije moguće → pitati vlasnika
+7. Odluke vlasnika (05.11.2026.): ostaje Vite i jedan URL; pri prvom ulasku engleski, izbor se pamti, `?lang=sr` / `?lang=en` odmah otvara taj jezik; desktop samo oznaka trenutnog jezika, panel sa preostalim jezicima; panel u boji navbar-a, sa istom senkom i zaobljenim ivicama; mobilni sve oznake, aktivna bela, posle izbora meni se zatvara; naslov taba prati jezik (srpski odobrava vlasnik); tekstovi samo na engleskom ostaju samo na engleskom; „Kontakt" ima hover na svim jezicima; zastavice se brišu
+8. Kod se piše za verzije iz feature-a 01: React 19.3.1, Vite 8, ESLint 10 flat config (`react-hooks` 7 — paziti na `set-state-in-effect` i `refs` pravila u `LanguageSwitcher`-u), Vitest 5.1.2 sa `environment: 'node'` (JSON se importuje direktno, bez DOM-a)
+9. Pre instalacije proveriti aktuelnu dokumentaciju preko Context7: `i18next`, `react-i18next` (`useTranslation`, `<Trans>`), `i18next-browser-languagedetector` (opcije detektora)
+10. Testiranje (vlasnik): prazan `localStorage` → engleski; izbor SR → sve sekcije na srpskom, `<html lang="sr">`, srpski naslov taba; refresh → i dalje srpski; `?lang=en` posle zapamćenog SR → engleski i pamti se; `?lang=xx` → ništa se ne menja; svaki tekst se poredi sa uzilight.com u oba jezika, sekciju po sekciju; desktop panel (klik, izbor, klik van, Escape, Tab + Enter, bez border-a); mobilni na 375 px (oznake na dnu menija, aktivna bela, klik menja jezik i zatvara meni); „Kontakt" ima hover na oba jezika
+11. Na `develop`-u su necommit-ovane izmene vlasnika (preimenovan `01-upgrade-zavisnosti.md` → `01-upgrade-zavisnosti-done.md` i referenca u `02-i18n.md`) — ulaze u prvi docs commit grane, zajedno sa ovim fajlom
+12. Odluke vlasnika (17.12.2026.): srpski `meta.title` = „Uzelac Light | Profesionalno svetlo za filmove, TV emisije i koncerte"
+13. Implementacija (17.12.2026.): `en.json` i `sr.json` su napravljeni jednokratnom skriptom koja tekst čita iz postojećeg koda (bez prekucavanja), a druga skripta je potvrdila da se svaka vrednost nalazi doslovno u kodu sa `HEAD`-a; u `Footer.jsx` je „ć" u „Posetite Jović Miroslava na vebu" zapisano kao „c" + U+0301 (kombinovani akcenat) — preneto tako, za pregled u 03
+14. Implementacija: `src/allText/` drži samo `id`, slike, boje tagova (sa `id` taga), linkove i `iconBg`; svi tekstovi, uključujući imena ljudi i firmi i `company` („Film Industry"), su u prevodima (poglavlje 7 project-overview-a); `title` linka za mejl (adresa) je isti na oba jezika i ostaje u kodu
+15. Implementacija: panel jezika prikazuje kodove („SR"), pun naziv je u `aria-label`; senka panela je Tailwind arbitrary klasa sa istom vrednošću kao inline senka navbar-a; na mobilnom je svaka oznaka svoj `<li>` (isti razmak `gap-6` kao linkovi), sa `lang` i `aria-label` kao na desktop-u; posle izbora tastaturom fokus se vraća na dugme „EN"/„SR"
+16. Odluke vlasnika (17.12.2026.): desktop meni se prikazuje tek od 900 px (ispod 900 px hamburger meni, ranije od 640 px), jer je sa izborom jezika postao preširok; od 900 do 960 px razmak između linkova je 30 px (25 % manji), od 960 px ostaje `gap-10`; breakpoint-i su Tailwind arbitrary varijante (`min-[900px]`, `min-[960px]`) samo u `Navbar.jsx`
+17. Kontrola dead code-a (17.12.2026.): uklonjen neiskorišćen `export default i18n`; svi ključevi u prevodima, `id`-jevi u podacima, izvozi i slike se koriste; `zoomIn` u `src/utils/motion.js` se ne koristi, ali je takav od ranije (van ovog feature-a)
+18. Review (17.12.2026.): panel jezika se zatvara i kad fokus izađe iz njega (Tab posle poslednje stavke, Shift+Tab ispred dugmeta); dokumentacija dopunjena — `project-overview.md` (poglavlje 6: granice menija na 900 i 960 px, `LanguageSwitcher.jsx`) i `coding-standards.md` (velike komponente: posle 02 samo `ProjectCard.jsx`, 156 linija); vlasnik je proverio meni na granicama 899/900/959/960 px
+19. Reference: `context/project-overview.md` (poglavlja 6, 7, 8), `context/coding-standards.md` (Prevodi, Naming), `context/features/01-upgrade-zavisnosti-done.md`, https://react.i18next.com, https://github.com/i18next/i18next-browser-languageDetector
 
 ## History
 
@@ -101,3 +81,7 @@ Postavljen je radni tok: iz glavne grane je jednom napravljena razvojna grana i 
 ### Tuesday, 15.12.2026. | 23:15 — Upgrade zavisnosti
 
 Sve zavisnosti su prešle na aktuelne verzije, u pet koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog koraka uporedio lokalnu verziju sa uzilight.com. Prvo su podignuti Vite na verziju 8 i Tailwind alati, uz Tailwind koji je ostao na verziji 3. Zatim su, po odluci vlasnika, koraci zamenili mesta: pre React-a 19 morali su da odu paketi koji ga blokiraju. Biblioteka za animacije prešla je na aktuelnu verziju, timeline, EmailJS i ostali paketi na nove glavne verzije, a router je uklonjen jer je služio samo za klik na logo, koji sada vraća na vrh bez ponovnog učitavanja. Stari paket za nagib kartica zamenjen je sopstvenim rešenjem sa istom matematikom i istim vrednostima, jer bi gotova zamena dodala nagib pri skrolu prstom i kašnjenje kartice za mišem. Potom su došli React 19 i ceo 3D paket, uz sitno usklađivanje senki bez promene izgleda. Lint je prešao na ESLint 10 po uzoru na zvanični Vite šablon i sada prolazi bez ijedne prijave. Spoljni linkovi su dobili bezbednosni atribut, a jedna nova prijava u 3D kodu je privremeno utišana i čeka feature 3D, kao i greška loader-a koja se pojavila sa React-om 19 i vidljivo ništa ne kvari. Na kraju je uveden Vitest sa prvih jedanaest testova, za deljenje dugih opisa i za matematiku nagiba, a uputstvo za razvoj je dopunjeno novim komandama. Provera propusta sada ne prijavljuje ništa, ni u produkcionim ni u razvojnim paketima, umesto ranijih 30. Vlasnik je proverio sve širine ekrana, 3D scene, nagib kartica, linkove, mobilni meni i slanje kontakt forme, i sve radi isto kao ranije.
+
+### Thursday, 17.12.2026. | 21:27 — Prevodi i izbor jezika
+
+Ručni prevod, koji je išao kroz jedno stanje u glavnoj komponenti, uslove za jezik u svakoj sekciji i duplirane nizove tekstova, zamenjen je bibliotekom za prevode, uz engleski i srpski u posebnim fajlovima sa istim ključevima. Svi postojeći tekstovi preneti su doslovno, znak po znak, zajedno sa greškama, jer njihove ispravke čekaju pregled tekstova. Prenos je urađen skriptom koja tekst čita iz postojećeg koda, a druga skripta je potvrdila da je svaka vrednost ista kao ranije; tom prilikom je otkriveno da je jedno slovo u footer-u zapisano kao dva znaka, što je preneto tako i ostaje za pregled tekstova. Podaci sajta sada sadrže samo slike, linkove, boje i oznake, a svi tekstovi su u prevodima. Sajt se pri prvom ulasku otvara na engleskom, izbor jezika se pamti, parametar jezika u adresi odmah otvara taj jezik, a nepoznata vrednost se ignoriše; jezik stranice i naslov taba prate izbor, a srpski naslov je odabrao vlasnik. Zastavice su zamenjene oznakom trenutnog jezika koja na desktop-u otvara mali panel sa drugim jezikom, koji se zatvara posle izbora, klikom van, na Escape i kad fokus izađe iz njega, a na mobilnom su oznake jezika na dnu menija. Meni je sa dve umesto četiri kopije liste, „Kontakt" sada ima hover i na srpskom, a mobilni meni više ne postavlja nevažeći kod jezika. Po odluci vlasnika desktop meni se prikazuje tek od 900 px, jer je sa izborom jezika postao preširok, a između 900 i 960 px razmak između linkova je manji. Zastavice su obrisane, kontrola nije našla neiskorišćen kod iz ovog koraka, a dodati su testovi koji proveravaju da oba jezika imaju iste ključeve i da nijedan tekst nije prazan. Lint, testovi, build i provera formatiranja prolaze, provera propusta ne prijavljuje ništa, a vlasnik je uporedio sve sekcije na oba jezika sa uzilight.com i proverio meni na svim granicama širine.

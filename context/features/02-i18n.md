@@ -74,5 +74,5 @@ Faza 1, fajl 1/4. Ručni prevod (`useState('en')` u `App.jsx`, `language` prop k
 
 - @context/project-overview.md (poglavlja 6, 7, 8)
 - @context/coding-standards.md (Prevodi, Naming)
-- @context/features/01-upgrade-zavisnosti.md
+- @context/features/01-upgrade-zavisnosti-done.md
 - https://react.i18next.com · https://github.com/i18next/i18next-browser-languageDetector (proveriti aktuelne verzije)
