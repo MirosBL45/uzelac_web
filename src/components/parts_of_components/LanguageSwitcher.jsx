@@ -39,8 +39,13 @@ function LanguageSwitcher() {
     if (e.detail === 0) toggleRef.current.focus();
   }
 
+  // focus moved outside the switcher (e.g. Tab past the last item): close the panel
+  function handleBlur(e) {
+    if (!wrapperRef.current.contains(e.relatedTarget)) setOpen(false);
+  }
+
   return (
-    <li ref={wrapperRef} className="relative flex justify-center items-center">
+    <li ref={wrapperRef} onBlur={handleBlur} className="relative flex justify-center items-center">
       <button
         ref={toggleRef}
         type="button"
