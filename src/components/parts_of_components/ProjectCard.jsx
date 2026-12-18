@@ -2,7 +2,7 @@ import { domain } from "../../assets/forImages";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { splitContent } from "../../utils/functions";
+import { firstSentence, splitContent } from "../../utils/functions";
 import useTilt from "../../hooks/useTilt";
 
 function ProjectCard({ index, name, description, tags, image, source_code_link }) {
@@ -53,7 +53,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link }
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
+              {showFullText ? splitContent(description) : firstSentence(description)}
             </p>
             {!showFullText && (
               <a
@@ -119,7 +119,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link }
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
+              {showFullText ? splitContent(description) : firstSentence(description)}
             </p>
             {!showFullText && (
               <a
