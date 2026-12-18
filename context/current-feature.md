@@ -1,64 +1,41 @@
-# Current Feature: 02 — Prevodi (i18n) i izbor jezika
+# Current Feature: 03 — Pregled engleskih i srpskih tekstova
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/i18n` iz `develop`-a; `master` netaknut
-2. Paketi `i18next`, `react-i18next`, `i18next-browser-languagedetector` (aktuelne verzije; pre instalacije proveriti `npm view` i Context7)
-3. `src/i18n/index.js` (novo), uvozi se u `src/main.jsx` pre `App`-a: resursi uvezeni direktno iz `src/locales/en.json` i `src/locales/sr.json` (bez HTTP backend-a); `supportedLngs: ['en', 'sr']` (u 05 i `'ru'`), `fallbackLng: 'en'`, `lowerCaseLng: true`, `interpolation: { escapeValue: false }`
-4. Detektor: `order: ['querystring', 'localStorage']`, `lookupQuerystring: 'lang'`, `lookupLocalStorage: 'uzilight-lang'`, `caches: ['localStorage']`; jezik browser-a se ne čita; bez parametra i bez zapamćenog izbora → engleski; nepoznata vrednost u `?lang=` se ignoriše; `?lang=` ostaje u adresi
-5. Na `languageChanged` i odmah posle inicijalizacije: `document.documentElement.lang` = kod jezika (`en`, `sr`), `document.title` = `t('meta.title')`
-6. `src/locales/en.json` i `src/locales/sr.json` (novo): isti ključevi (camelCase), grupisani po sekcijama `meta`, `language`, `nav`, `hero`, `about`, `services`, `experience`, `projects`, `testimonials`, `contact`, `footer`, `hidden`, `common`
-7. Sav tekst koji danas postoji na dva jezika prenosi se doslovno, znak po znak, uključujući greške (npr. „Somthing went wrong", „Novembar 2014", tag „lighting" kod RTS-a na srpskom, „nezamjenjiv"); izvori: `src/allText/` (`navLinks.js`, `services.js`, `experiences.js`, `projects.js`, `testimonials.js`) i komponente `Hero.jsx`, `About.jsx`, `Experience.jsx`, `Works.jsx`, `Feedbacks.jsx`, `FeedbackCard.jsx`, `ProjectCard.jsx`, `Contact.jsx`, `Footer.jsx`, `HiddenPopUp.jsx`, `Navbar.jsx`
-8. Tagovi projekata se prevode po projektu (ne preko zajedničkog rečnika tagova), da ostane doslovan sadašnji tekst
-9. `meta.title`: `en` = sadašnji `<title>` iz `index.html` („Uzelac Light | Professional service for movies, TV shows and concerts"); `sr` = predlog Claude Code-a, upisuje se tek posle odobrenja vlasnika
-10. `language`: `en` „Change language", `sr` „Promeni jezik" (aria-label dugmeta); nazivi „English", „Srpski" isti u svim jezicima (svaki na svom jeziku)
-11. Tekst koji danas postoji samo na engleskom (`alt` „Uzelac Light logo", „Uzelac Light Dance Arena", „Uzelac Light project link", `alt="menu"`, `title` lopti „Uzelac Light {naziv}", tekst „ButtonHidden opacity-0") ostaje u kodu kakav jeste i ne ide u prevode
-12. Footer: jedna komponenta sa `<Trans>` i doslovnim tekstovima, `aria-label` i `title` atributima oba jezika
-13. Podaci u `src/allText/`: nizovi zadržavaju samo ne-tekstualna polja i dobijaju stabilan `id` (projekti `belgradeTower`, `whiteSensation`, `expoDubai`, `belgradeArena`, `musicAwards`, `radioMileva`, `rts`); `*SR` nizovi se brišu kad im tekstovi pređu u `sr.json`; `technologies.js` ostaje kakav jeste
-14. Komponente: `language` i `setLanguage` props uklonjeni (`App.jsx`, `SectionWrapper.jsx`, sve sekcije, `ButtonHidden` → `HiddenPopUp`); tekst preko `useTranslation()`; redosled, klase i struktura JSX-a ostaju isti; postojeći komentari ostaju na svom mestu
-15. Navbar (`src/components/Navbar.jsx`): četiri kopije liste (desktop/mobilni × en/sr) postaju dve (desktop i mobilni), sa tekstom iz prevoda; aktivni link se pamti po `link.id` umesto po prevedenom nazivu
-16. Navbar: „Kontakt" na desktop-u dobija klase engleske verzije na svim jezicima: `bg-purpleBtn rounded-2xl px-5 py-2 hover:bg-readMore transition-colors duration-300`
-17. Navbar: zastavice (`<img>` sa `iconSr`/`iconEn` u `<ul>`) uklonjene; na njihovo mesto dolazi izbor jezika kao `<li>`
-18. Izbor jezika — desktop (nova komponenta `src/components/parts_of_components/LanguageSwitcher.jsx`): `button type="button"` sa trenutnim kodom velikim slovima („EN" / „SR"), bez strelice; klase `text-link hover:text-white text-[18px] font-medium cursor-pointer`; `aria-label` iz `language.change`, `aria-expanded`, `aria-haspopup="true"`
-19. Panel: `absolute`, `bg-primary`, `rounded-xl`, `py-2`, senka kao navbar (`rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px`), centriran ispod dugmeta, `z-20` ili više; preostali jezici (bez trenutnog) jedan ispod drugog kao `button` sa klasama `block w-full px-5 py-2 text-link hover:text-white text-[18px] font-medium`, atributom `lang` i `aria-label` = pun naziv
-20. Ponašanje panela: izbor → `i18n.changeLanguage(kod)` i zatvaranje; zatvara se i klikom van panela i na Escape; Tab i Enter rade; dugmad izgledaju apsolutno isto kao tekst linka (bez border-a i pozadine na hover-u i kliku); okvir fokusa samo pri kretanju tastaturom
-21. Izbor jezika — mobilni (hamburger meni): na dnu liste, gde je bila zastavica, oznake „EN", „SR" jedna ispod druge; aktivna `text-white`, ostale `text-secondary` sa `hover:text-white`, `text-[18px] font-medium`; klik menja jezik i zatvara meni (`setToggle(false)`)
-22. Obrisani `src/assets/flags/iconEn.png` i `src/assets/flags/iconSr.png` i njihovi izvozi iz `src/assets/forImages.js`
-23. `.onMobile` i `ButtonHidden.jsx` se ne menjaju (osim uklanjanja `language` prop-a koji `ButtonHidden` prosleđuje u `HiddenPopUp`)
-24. Test `src/locales/locales.test.js` (novo): `en.json` i `sr.json` imaju isti skup ključeva (rekurzivno, uključujući dužine nizova); nijedna vrednost nije prazan string
-25. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com u oba jezika
+1. Grana `feature/pregled-tekstova` iz `develop`-a; `master` netaknut
+2. Claude Code sam prolazi sav engleski i srpski tekst u `src/locales/en.json` i `src/locales/sr.json`, plus naslov i description u `index.html`; polazna lista iz audita (Notes 3) nije konačna
+3. Prijavljuju se samo greške: tipfeleri, gramatika (rod, padež, slaganje), jekavski oblici u srpskom, engleske reči u srpskom tekstu i obrnuto, pomešani meseci u datumima, pogrešni tagovi, dupli razmaci, ponovljene reči; stilske primedbe (nespretne formulacije, izbor reči) se NE prijavljuju
+4. Predaja sekciju po sekciju, ovim redom: Hero; Meni (nazivi linkova, oznake jezika); About (uvod i kartice usluga); Experience; Projects; Testimonials; Kontakt (labele, placeholder-i, dugme, poruke u popup-u, `title` atributi); Footer; Skriveni popup; `index.html`
+5. Format jedne sekcije: numerisan spisak, za svaku stavku jezik (EN/SR), ključ prevoda, sadašnji tekst, predlog i razlog u jednoj rečenici; vlasnik odgovara npr. „1 ok, 2 ne, 3 ovako: …"
+6. Posle odgovora za sekciju upisuju se samo odobrene izmene, pa se prelazi na sledeću; neodobreno ostaje kako jeste; sekcija bez grešaka se samo kratko javi („Hero — bez grešaka")
+7. `index.html`: pregled `<title>`, description (`name="description"`, `og:description`, `twitter:description`) i `og:title`/`twitter:title`/`og:site_name`; description danas ima 228 znakova, a Google prikazuje oko 155–160 — predložiti skraćen tekst
+8. Odobreni title i description idu na sva mesta gde se ponavljaju, zajedno sa `meta.title` u `en.json`, da naslov taba i `<title>` ostanu isti
+9. Ključevi prevoda se ne menjaju, samo vrednosti; kod komponenti se ne menja; nema ruskog prevoda (05)
+10. Test iz 02 (isti ključevi u `en.json` i `sr.json`, bez praznih vrednosti) i dalje prolazi
+11. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze; vlasnik na oba jezika vidi samo odobrene izmene; view source: `<title>` i svi description-i su odobreni tekstovi i međusobno isti
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Postojeći engleski i srpski tekst se prenosi doslovno — ispravke su feature 03; ovaj feature ne menja ni font (04) ni dodaje ruski (05)
-2. Audit (05.11.2026.): mobilni meni postavlja `setLanguage('srb')` (`Navbar.jsx`, oko linije 154), pa `<html lang>` dobija nevažeći kod; desktop postavlja `'sr'`; jezik se ne pamti posle refresh-a; zbog dupliranja su se razišli hover na „Kontakt", meseci u datumima i tag RTS-a
-3. `react-i18next` je izabran jer projekat ostaje Vite SPA (next-intl radi samo u Next.js-u) — odluka vlasnika
-4. Ruski se ne prikazuje u izboru jezika dok ne postoji kompletan `ru.json` (feature 05), da na `develop`-u ne bi bilo polupraznog jezika
-5. `title` tooltip na zastavicama („Prevedi na srpski" / „Translation into English") nestaje zajedno sa zastavicama
-6. Komentari: ako prenos u prevode traži premeštanje koda uz koji stoji komentar (npr. `{/* list of links on page */}` u `Navbar.jsx`) → komentar ostaje iznad odgovarajućeg bloka; ako to nije moguće → pitati vlasnika
-7. Odluke vlasnika (05.11.2026.): ostaje Vite i jedan URL; pri prvom ulasku engleski, izbor se pamti, `?lang=sr` / `?lang=en` odmah otvara taj jezik; desktop samo oznaka trenutnog jezika, panel sa preostalim jezicima; panel u boji navbar-a, sa istom senkom i zaobljenim ivicama; mobilni sve oznake, aktivna bela, posle izbora meni se zatvara; naslov taba prati jezik (srpski odobrava vlasnik); tekstovi samo na engleskom ostaju samo na engleskom; „Kontakt" ima hover na svim jezicima; zastavice se brišu
-8. Kod se piše za verzije iz feature-a 01: React 19.3.1, Vite 8, ESLint 10 flat config (`react-hooks` 7 — paziti na `set-state-in-effect` i `refs` pravila u `LanguageSwitcher`-u), Vitest 5.1.2 sa `environment: 'node'` (JSON se importuje direktno, bez DOM-a)
-9. Pre instalacije proveriti aktuelnu dokumentaciju preko Context7: `i18next`, `react-i18next` (`useTranslation`, `<Trans>`), `i18next-browser-languagedetector` (opcije detektora)
-10. Testiranje (vlasnik): prazan `localStorage` → engleski; izbor SR → sve sekcije na srpskom, `<html lang="sr">`, srpski naslov taba; refresh → i dalje srpski; `?lang=en` posle zapamćenog SR → engleski i pamti se; `?lang=xx` → ništa se ne menja; svaki tekst se poredi sa uzilight.com u oba jezika, sekciju po sekciju; desktop panel (klik, izbor, klik van, Escape, Tab + Enter, bez border-a); mobilni na 375 px (oznake na dnu menija, aktivna bela, klik menja jezik i zatvara meni); „Kontakt" ima hover na oba jezika
-11. Na `develop`-u su necommit-ovane izmene vlasnika (preimenovan `01-upgrade-zavisnosti.md` → `01-upgrade-zavisnosti-done.md` i referenca u `02-i18n.md`) — ulaze u prvi docs commit grane, zajedno sa ovim fajlom
-12. Odluke vlasnika (17.12.2026.): srpski `meta.title` = „Uzelac Light | Profesionalno svetlo za filmove, TV emisije i koncerte"
-13. Implementacija (17.12.2026.): `en.json` i `sr.json` su napravljeni jednokratnom skriptom koja tekst čita iz postojećeg koda (bez prekucavanja), a druga skripta je potvrdila da se svaka vrednost nalazi doslovno u kodu sa `HEAD`-a; u `Footer.jsx` je „ć" u „Posetite Jović Miroslava na vebu" zapisano kao „c" + U+0301 (kombinovani akcenat) — preneto tako, za pregled u 03
-14. Implementacija: `src/allText/` drži samo `id`, slike, boje tagova (sa `id` taga), linkove i `iconBg`; svi tekstovi, uključujući imena ljudi i firmi i `company` („Film Industry"), su u prevodima (poglavlje 7 project-overview-a); `title` linka za mejl (adresa) je isti na oba jezika i ostaje u kodu
-15. Implementacija: panel jezika prikazuje kodove („SR"), pun naziv je u `aria-label`; senka panela je Tailwind arbitrary klasa sa istom vrednošću kao inline senka navbar-a; na mobilnom je svaka oznaka svoj `<li>` (isti razmak `gap-6` kao linkovi), sa `lang` i `aria-label` kao na desktop-u; posle izbora tastaturom fokus se vraća na dugme „EN"/„SR"
-16. Odluke vlasnika (17.12.2026.): desktop meni se prikazuje tek od 900 px (ispod 900 px hamburger meni, ranije od 640 px), jer je sa izborom jezika postao preširok; od 900 do 960 px razmak između linkova je 30 px (25 % manji), od 960 px ostaje `gap-10`; breakpoint-i su Tailwind arbitrary varijante (`min-[900px]`, `min-[960px]`) samo u `Navbar.jsx`
-17. Kontrola dead code-a (17.12.2026.): uklonjen neiskorišćen `export default i18n`; svi ključevi u prevodima, `id`-jevi u podacima, izvozi i slike se koriste; `zoomIn` u `src/utils/motion.js` se ne koristi, ali je takav od ranije (van ovog feature-a)
-18. Review (17.12.2026.): panel jezika se zatvara i kad fokus izađe iz njega (Tab posle poslednje stavke, Shift+Tab ispred dugmeta); dokumentacija dopunjena — `project-overview.md` (poglavlje 6: granice menija na 900 i 960 px, `LanguageSwitcher.jsx`) i `coding-standards.md` (velike komponente: posle 02 samo `ProjectCard.jsx`, 156 linija); vlasnik je proverio meni na granicama 899/900/959/960 px
-19. Reference: `context/project-overview.md` (poglavlja 6, 7, 8), `context/coding-standards.md` (Prevodi, Naming), `context/features/01-upgrade-zavisnosti-done.md`, https://react.i18next.com, https://github.com/i18next/i18next-browser-languageDetector
+1. Ovaj feature ide pre ruskog prevoda (05), jer se ruski prevodi iz odobrene engleske verzije
+2. Odluke vlasnika (05.11.2026.): prijavljuju se samo greške, bez stilskih predloga; pregled ide sekciju po sekciju; izmene se upisuju tek posle odobrenja; naslov i description iz `index.html` ulaze u pregled; engleski i srpski se nikad ne menjaju bez odobrenja vlasnika
+3. Polazna lista iz audita — EN: „Somthing went wrong. Please, try again." (kontakt); „Novembar 2014", „Jun 2021", „Jul 2021" u datumima iskustva; „knows everything, knows everything and understands everything" (Radio Mileva). SR: „March 2010", „December 2014" u datumima; „kako bi se očuvala integritet opreme"; „audio, light i laser sistema"; „beogradksu"; „koncetima"; „projeku"; „vizualnog identiteta"; „nezamjenjiv"; dupli razmak u „pažnja prema  svim"; tag „lighting" kod RTS projekta
+4. Iz feature-a 02: u footer-u je „ć" u „Posetite Jović Miroslava na vebu" zapisano kao „c" + U+0301 (kombinovani akcenat) — ide u pregled Footer-a
+5. Meta description i OG ostaju na engleskom (jedan URL); srpski `meta.title` u `sr.json` („Uzelac Light | Profesionalno svetlo za filmove, TV emisije i koncerte") je odobren u 02, ali ulazi u pregled Meni/`index.html` kao i ostali tekst
+6. `index.html` ima i nevažeće `property="name"` (ponavlja naslov) i `property="description"` (ponavlja description), koji se brišu u feature-u 08 — otvoreno pitanje za vlasnika na startu: da li odobreni tekst ide i u njih
+7. Odluke vlasnika (18.12.2026.): u srpskom se velikim slovom piše samo prva reč naslova, labele i dugmeta („O meni", „Moj rad"), bez engleskog stila sa velikim slovom na svakoj reči — važi za sve sekcije, a stavke se i dalje navode u pregledu svake sekcije; prezime se ne menja po padežima („Posetite Jović Miroslava na vebu" ostaje); odobreni naslov i description upisuju se i u nevažeće `property="name"` i `property="description"` u `index.html` (do brisanja u 08)
+8. Pregled (18.12.2026.): „ć" je kao „c" + U+0301 zapisano na devet mesta u `sr.json` (About, Projects, Testimonials, Footer), ne samo u footer-u — prijavljuje se po sekcijama; bag skraćenog prikaza pre „Read more" („Ovog 31." kod „Kula Beograd" na srpskom) je po odluci vlasnika popravljen ovde, a ne u 09: nova čista funkcija `firstSentence` u `src/utils/functions.jsx` (sa testovima) ne seče rečenicu na „. " posle cifre, a koriste je `ProjectCard.jsx` (oba bloka) i `FeedbackCard.jsx`; provereno je da se pregled menja samo kod te kartice, a `splitContent` ostaje isti jer na tom mestu nikad ne ubacuje prelom; tekst opisa se ne menja; `og:site_name` (ceo naslov umesto samo „Uzelac Light") zapisan je u feature 08 po odluci vlasnika; EN description skraćen sa 228 na 153 znaka i upisan na sva četiri mesta, `<title>` i `meta.title` ostaju isti
+9. Testiranje (vlasnik): sajt na oba jezika, samo odobrene izmene; view source za `<title>` i description-e
+10. Reference: `context/project-overview.md` (poglavlja 8, 11), `context/features/02-i18n-done.md`, `context/features/03-pregled-en-i-sr-tekstova.md`
 
 ## History
 

@@ -26,7 +26,8 @@ Faza 2, fajl 3/4. Sređuje `<head>` u `index.html`: prava slika za deljenje link
   - dodati `<meta name="twitter:card" content="summary_large_image">`
   - brišu se nevažeći tagovi: `<meta property="name" …>`, `<meta property="description" …>`, `<meta property="keywords" …>`, `<meta property="url" …>`
   - ostaju: `google-site-verification`, `charset`, `canonical` (`https://uzilight.com/`), `viewport`, `author`, `robots`, `<title>`, `name="description"`, `name="keywords"` (odluka vlasnika), `og:title`, `og:description`, `og:url`, `og:locale`, `og:type`, `og:site_name`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:creator`
-  - tekstovi u meta tagovima su oni odobreni u 03; ovde se ne menjaju
+  - tekstovi u meta tagovima su oni odobreni u 03; ovde se ne menjaju, osim `og:site_name`
+  - `og:site_name`: danas sadrži ceo naslov stranice („Uzelac Light | Professional service for movies, TV shows and concerts"), a po OG pravilu tu ide samo ime sajta → `Uzelac Light` (uočeno u pregledu tekstova, 03, 18.12.2026., odluka vlasnika)
 - **`public/robots.txt`** (novo):
   ```
   User-agent: *
