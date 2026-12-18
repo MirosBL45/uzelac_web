@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { fadeIn } from "../../utils/motion";
 
-import { splitContent } from "../../utils/functions";
+import { firstSentence, splitContent } from "../../utils/functions";
 
 function FeedbackCard({ index, testimonial, name, image, company, designation }) {
   const { t } = useTranslation();
@@ -23,7 +23,7 @@ function FeedbackCard({ index, testimonial, name, image, company, designation })
         <div className="mt-[-20px]">
           <div>
             <p className="text-description tracking-wider text-[15px] xs:text-[16px]">
-              {showFullText ? splitContent(testimonial) : testimonial.split(". ")[0] + "."}
+              {showFullText ? splitContent(testimonial) : firstSentence(testimonial)}
             </p>
             {!showFullText && (
               <a
