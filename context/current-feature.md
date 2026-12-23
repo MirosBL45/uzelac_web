@@ -1,4 +1,4 @@
-# Current Feature: 03 — Pregled engleskih i srpskih tekstova
+# Current Feature: 04 — Font Montserrat
 
 ## Status
 
@@ -10,32 +10,31 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/pregled-tekstova` iz `develop`-a; `master` netaknut
-2. Claude Code sam prolazi sav engleski i srpski tekst u `src/locales/en.json` i `src/locales/sr.json`, plus naslov i description u `index.html`; polazna lista iz audita (Notes 3) nije konačna
-3. Prijavljuju se samo greške: tipfeleri, gramatika (rod, padež, slaganje), jekavski oblici u srpskom, engleske reči u srpskom tekstu i obrnuto, pomešani meseci u datumima, pogrešni tagovi, dupli razmaci, ponovljene reči; stilske primedbe (nespretne formulacije, izbor reči) se NE prijavljuju
-4. Predaja sekciju po sekciju, ovim redom: Hero; Meni (nazivi linkova, oznake jezika); About (uvod i kartice usluga); Experience; Projects; Testimonials; Kontakt (labele, placeholder-i, dugme, poruke u popup-u, `title` atributi); Footer; Skriveni popup; `index.html`
-5. Format jedne sekcije: numerisan spisak, za svaku stavku jezik (EN/SR), ključ prevoda, sadašnji tekst, predlog i razlog u jednoj rečenici; vlasnik odgovara npr. „1 ok, 2 ne, 3 ovako: …"
-6. Posle odgovora za sekciju upisuju se samo odobrene izmene, pa se prelazi na sledeću; neodobreno ostaje kako jeste; sekcija bez grešaka se samo kratko javi („Hero — bez grešaka")
-7. `index.html`: pregled `<title>`, description (`name="description"`, `og:description`, `twitter:description`) i `og:title`/`twitter:title`/`og:site_name`; description danas ima 228 znakova, a Google prikazuje oko 155–160 — predložiti skraćen tekst
-8. Odobreni title i description idu na sva mesta gde se ponavljaju, zajedno sa `meta.title` u `en.json`, da naslov taba i `<title>` ostanu isti
-9. Ključevi prevoda se ne menjaju, samo vrednosti; kod komponenti se ne menja; nema ruskog prevoda (05)
-10. Test iz 02 (isti ključevi u `en.json` i `sr.json`, bez praznih vrednosti) i dalje prolazi
-11. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze; vlasnik na oba jezika vidi samo odobrene izmene; view source: `<title>` i svi description-i su odobreni tekstovi i međusobno isti
+1. Grana `feature/font-montserrat` iz `develop`-a; `master` netaknut
+2. Paket `@fontsource-variable/montserrat` (varijabilni font, težine 100–900; latinica, latin-ext i ćirilica, browser preuzima samo potrebne podskupove po `unicode-range`); tačna putanja import-a i ime porodice proveravaju se u aktuelnoj dokumentaciji paketa
+3. Import fonta u `src/main.jsx`
+4. `src/index.css`: briše se prvi red sa Google Fonts `@import`-om za Poppins; u pravilu `* { … }` `font-family: "Poppins", sans-serif;` postaje `font-family: "Montserrat Variable", sans-serif;`; ostalo u fajlu (gradijenti sa komentarima, loader, `.onMobile`, `.hash-span`) se ne dira
+5. Težine u upotrebi postoje u varijabilnom fontu: `font-medium` (500), `font-semibold` (600), `font-bold` (700), `fontWeight: 800` u `src/components/Loader.jsx`, `font-black` (900: hero naslov, naslovi sekcija, navodnik u `FeedbackCard.jsx`)
+6. Jedina namerna vizuelna promena je oblik slova; tekstovi i boje se ne menjaju
+7. Provera rasporeda na 375, 768 i 1440 px (posebno hero naslov „I am Uzelac" na `lg:text-[80px]`, desktop meni sa pet linkova i izborom jezika, kartice usluga, dugme „Send"); za svako mesto gde tekst pređe u nov red ili izađe iz okvira: tačno reći vlasniku gde da pogleda, predložiti najmanju korekciju (veličina slova ili razmak, Tailwind klasom) i upisati je tek posle odobrenja
+8. DevTools → Network, filter „Font": nema zahteva ka `fonts.googleapis.com` ni `fonts.gstatic.com`, učitava se lokalni Montserrat; Computed `font-family` na naslovu i tekstu je Montserrat, ne fallback
+9. Vlasnik prođe sajt na 375, 768 i 1440 px na engleskom i srpskom; sve odobrene korekcije su urađene; č, ć, š, ž, đ izgledaju ispravno
+10. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Ovaj feature ide pre ruskog prevoda (05), jer se ruski prevodi iz odobrene engleske verzije
-2. Odluke vlasnika (05.11.2026.): prijavljuju se samo greške, bez stilskih predloga; pregled ide sekciju po sekciju; izmene se upisuju tek posle odobrenja; naslov i description iz `index.html` ulaze u pregled; engleski i srpski se nikad ne menjaju bez odobrenja vlasnika
-3. Polazna lista iz audita — EN: „Somthing went wrong. Please, try again." (kontakt); „Novembar 2014", „Jun 2021", „Jul 2021" u datumima iskustva; „knows everything, knows everything and understands everything" (Radio Mileva). SR: „March 2010", „December 2014" u datumima; „kako bi se očuvala integritet opreme"; „audio, light i laser sistema"; „beogradksu"; „koncetima"; „projeku"; „vizualnog identiteta"; „nezamjenjiv"; dupli razmak u „pažnja prema  svim"; tag „lighting" kod RTS projekta
-4. Iz feature-a 02: u footer-u je „ć" u „Posetite Jović Miroslava na vebu" zapisano kao „c" + U+0301 (kombinovani akcenat) — ide u pregled Footer-a
-5. Meta description i OG ostaju na engleskom (jedan URL); srpski `meta.title` u `sr.json` („Uzelac Light | Profesionalno svetlo za filmove, TV emisije i koncerte") je odobren u 02, ali ulazi u pregled Meni/`index.html` kao i ostali tekst
-6. `index.html` ima i nevažeće `property="name"` (ponavlja naslov) i `property="description"` (ponavlja description), koji se brišu u feature-u 08 — otvoreno pitanje za vlasnika na startu: da li odobreni tekst ide i u njih
-7. Odluke vlasnika (18.12.2026.): u srpskom se velikim slovom piše samo prva reč naslova, labele i dugmeta („O meni", „Moj rad"), bez engleskog stila sa velikim slovom na svakoj reči — važi za sve sekcije, a stavke se i dalje navode u pregledu svake sekcije; prezime se ne menja po padežima („Posetite Jović Miroslava na vebu" ostaje); odobreni naslov i description upisuju se i u nevažeće `property="name"` i `property="description"` u `index.html` (do brisanja u 08)
-8. Pregled (18.12.2026.): „ć" je kao „c" + U+0301 zapisano na devet mesta u `sr.json` (About, Projects, Testimonials, Footer), ne samo u footer-u — prijavljuje se po sekcijama; bag skraćenog prikaza pre „Read more" („Ovog 31." kod „Kula Beograd" na srpskom) je po odluci vlasnika popravljen ovde, a ne u 09: nova čista funkcija `firstSentence` u `src/utils/functions.jsx` (sa testovima) ne seče rečenicu na „. " posle cifre, a koriste je `ProjectCard.jsx` (oba bloka) i `FeedbackCard.jsx`; provereno je da se pregled menja samo kod te kartice, a `splitContent` ostaje isti jer na tom mestu nikad ne ubacuje prelom; tekst opisa se ne menja; `og:site_name` (ceo naslov umesto samo „Uzelac Light") zapisan je u feature 08 po odluci vlasnika; EN description skraćen sa 228 na 153 znaka i upisan na sva četiri mesta, `<title>` i `meta.title` ostaju isti
-9. Testiranje (vlasnik): sajt na oba jezika, samo odobrene izmene; view source za `<title>` i description-e
-10. Reference: `context/project-overview.md` (poglavlja 8, 11), `context/features/02-i18n-done.md`, `context/features/03-pregled-en-i-sr-tekstova.md`
+1. Razlog: Poppins nema ćirilicu (samo latinica i devanagari), pa bi ruski (05) pao na sistemski font; Montserrat za sva tri jezika je odluka vlasnika (05.11.2026.)
+2. Audit (05.11.2026.): font se učitava preko `@import` iz Google Fonts sa 9 težina, što blokira prvi prikaz; lokalni font ne šalje zahtev ka Google-u pri svakom otvaranju stranice
+3. Montserrat je malo širi od Poppins-a; ako raspored negde pukne, Claude Code pokaže gde i predloži najmanju korekciju, vlasnik odobrava (odluka vlasnika 05.11.2026.)
+4. Ćirilica se stvarno proverava tek kad postoji ruski (05); ovde je dovoljno da je podskup `cyrillic` deo paketa
+5. Poppins se pominje samo u `src/index.css` (red 1 i 11); `index.html` nema preconnect ka Google Fonts
+6. Feature fajl pominje desktop meni „na `sm` širini", ali od feature-a 02 desktop meni se prikazuje od 900 px (između 900 i 960 px manji razmak) — proverava se na 900, 960 i 1440 px
+7. Merenje širina (23.12.2026., fontkit u scratchpad-u, van projekta): Montserrat je 1–6% širi od Poppins-a; na 375, 768 i 1440 px nijedan tekst ne menja broj redova; meni na 900 px ima rezervu 43 px (SR) i 49 px (EN); najduža reč u karticama usluga („Multisenzorna") ima 149 od 154 px; prelom hero naslova i podnaslova pomera se samo u uskim pojasevima širine (npr. EN naslov 324–336 px, SR podnaslov 1024–1043 px), bez izlaska iz okvira
+8. Paket `@fontsource-variable/montserrat` 5.3.1; podrazumevani import uvozi samo normalan stil (kurziv se nigde ne koristi)
+9. Vlasnik je proverio sajt (23.12.2026.): sve vizuelno izgleda dobro, korekcije rasporeda nisu potrebne
+10. Reference: `context/project-overview.md` (poglavlja 3, 8), `context/features/03-pregled-en-i-sr-tekstova-done.md`, `context/features/04-font-montserrat.md`, https://fontsource.org/fonts/montserrat
 
 ## History
 
@@ -66,3 +65,7 @@ Ručni prevod, koji je išao kroz jedno stanje u glavnoj komponenti, uslove za j
 ### Friday, 18.12.2026. | 11:10 — Pregled engleskih i srpskih tekstova
 
 Svi engleski i srpski tekstovi sajta, zajedno sa naslovom i opisom stranice, pregledani su sekciju po sekciju, od hero-a do skrivenog popup-a, i prijavljene su samo greške, bez stilskih predloga. Vlasnik je za svaku stavku odlučio pojedinačno, a upisane su samo odobrene izmene. U engleskom su ispravljeni srpski oblici meseci, tipfeler u poruci o grešci, ponovljena reč u opisu serije, srpski navodnici, nekoliko pogrešno upotrebljenih reči i gramatičkih propusta, a footer je dobio tačku na kraju. U srpskom su ispravljeni engleski meseci i reči ostale u tekstu, rod i padež, jekavski oblici, tipfeleri, dupli razmak, pogrešan tag i pogrešni navodnici. Po odluci vlasnika naslovi, labele i dugmad na srpskom imaju veliko slovo samo na prvoj reči, a prezime se ne menja po padežima. Usput je otkriveno da je slovo „ć" na devet mesta zapisano kao dva znaka, a ne samo na jednom kako je bilo poznato, pa je svuda zamenjeno pravim slovom, bez vidljive promene. Opis stranice za pretragu i deljenje skraćen je sa 228 na 153 znaka i upisan svuda gde se ponavlja, a naslov je ostao isti. Pregled je otkrio i da kartica Kule Beograd na srpskom pre otvaranja prikazuje samo „Ovog 31.", jer se prva rečenica sekla na tački posle broja; po odluci vlasnika to je popravljeno odmah, uz nove testove, i provereno je da se nijedna druga kartica nije promenila. Nepravilno ime sajta u podacima za deljenje linka zapisano je za korak SEO i metadata. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je pregledao sve izmene na oba jezika.
+
+### Wednesday, 23.12.2026. | 23:50 — Font Montserrat
+
+Ceo sajt je prešao sa fonta Poppins, koji nema ćirilicu, na Montserrat za sva tri jezika. Font se više ne učitava sa Google-a pri svakom otvaranju stranice, nego iz samog projekta, kao jedan varijabilni font koji pokriva sve debljine slova u upotrebi, pa učitavanje fonta više ne blokira prvi prikaz. Browser preuzima samo delove fonta za pisma koja su stvarno na stranici, a ćirilica je spremna za ruski prevod. Uvezen je samo uspravni stil, jer se kurziv nigde ne koristi. Pošto je Montserrat malo širi, širine svih osetljivih tekstova izmerene su jednokratnim alatom van projekta i upoređene sa starim fontom: na tri ciljne širine ekrana ništa ne prelazi u nov red i ništa ne izlazi iz okvira, meni i kartice usluga staju, a prelom u hero-u se pomera samo u nekoliko uskih pojaseva širine. Zato korekcije rasporeda nisu bile potrebne. Tekstovi i boje nisu menjani. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je proverio da se font učitava lokalno i da sajt na oba jezika i svim širinama izgleda dobro.
