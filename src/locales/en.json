@@ -5,7 +5,8 @@
   "language": {
     "change": "Change language",
     "en": "English",
-    "sr": "Srpski"
+    "sr": "Srpski",
+    "ru": "Русский"
   },
   "nav": {
     "about": "About",
