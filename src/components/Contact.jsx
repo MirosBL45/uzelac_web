@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import { useTranslation } from "react-i18next";
 
 import ContactPopUp from "./parts_of_components/ContactPopUp";
 
@@ -11,7 +12,8 @@ import { slideIn } from "../utils/motion";
 
 import { SERVICE_BASE, TEMPLATE_BASE, PUBLIC_BASE } from "../utils/constants";
 
-function Contact({ language }) {
+function Contact() {
+  const { t } = useTranslation();
   const formRef = useRef();
   const [loading, setLoading] = useState(false);
   const [showPopUp, setShowPopUp] = useState(false);
@@ -22,20 +24,12 @@ function Contact({ language }) {
     setLoading(true);
     emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE }).then(
       () => {
-        if (language === "en") {
-          setTextPopUp("Thank you. I will get back to you as soon as possible.");
-        } else {
-          setTextPopUp("Hvala Vam. Javiću se čim budem u prilici.");
-        }
+        setTextPopUp(t("contact.success"));
         setLoading(false);
         setShowPopUp(true);
       },
       (error) => {
-        if (language === "en") {
-          setTextPopUp("Somthing went wrong. Please, try again.");
-        } else {
-          setTextPopUp("Nešto ne radi. Molimo probajte ponovo.");
-        }
+        setTextPopUp(t("contact.error"));
         setLoading(false);
         console.log(error);
         setShowPopUp(true);
@@ -47,81 +41,63 @@ function Contact({ language }) {
   return (
     <>
       <div
-        title={language === "en" ? "Contact Uzelac Light" : "Kontaktiraj Uzelac Light"}
+        title={t("contact.wrapperTitle")}
         className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow-hidden"
       >
         <motion.div
           variants={slideIn("left", "tween", 0.2, 1)}
           className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
         >
-          <p className={styles.sectionSubText}>
-            {language === "en" ? "Get in touch" : "Budimo u kontaktu"}
-          </p>
-          <h3 className={styles.sectionHeadText}>{language === "en" ? "Contact" : "Kontakt"}.</h3>
+          <p className={styles.sectionSubText}>{t("contact.subtitle")}</p>
+          <h3 className={styles.sectionHeadText}>{t("contact.title")}.</h3>
           {/* form for contact */}
           <form className="mt-12 flex flex-col gap-8" ref={formRef} onSubmit={handleSubmit}>
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">
-                {language === "en" ? "Your Name" : "Vaše Ime"}
-              </span>
+              <span className="text-white font-medium mb-4">{t("contact.nameLabel")}</span>
               <input
                 required
                 type="text"
                 name="user_name"
-                placeholder={language === "en" ? "Full Name?" : "Vaše ime i prezime?"}
+                placeholder={t("contact.namePlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
             </label>
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">
-                {language === "en" ? "Your Email" : "Vaš Email"}
-              </span>
+              <span className="text-white font-medium mb-4">{t("contact.emailLabel")}</span>
               <input
                 required
                 type="email"
                 name="user_email"
-                placeholder={language === "en" ? "What's your email?" : "Koji je Vaš email?"}
+                placeholder={t("contact.emailPlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
             </label>
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">
-                {language === "en" ? "Subject" : "Naslov"}
-              </span>
+              <span className="text-white font-medium mb-4">{t("contact.subjectLabel")}</span>
               <input
                 required
                 type="text"
                 name="subject"
-                placeholder={language === "en" ? "What's the subject?" : "Koja je tema?"}
+                placeholder={t("contact.subjectPlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
             </label>
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">
-                {language === "en" ? "Your Message" : "Vaša Poruka"}
-              </span>
+              <span className="text-white font-medium mb-4">{t("contact.messageLabel")}</span>
               <textarea
                 required
                 rows={3}
                 name="message"
-                placeholder={
-                  language === "en" ? "What do you want to say?" : "Šta želite da kažete?"
-                }
+                placeholder={t("contact.messagePlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
             </label>
             <button
-              title={language === "en" ? "Send this message" : "Pošalji ovu poruku"}
+              title={t("contact.sendTitle")}
               type="submit"
               className="bg-purpleBtn py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl hover:bg-readMore transition-colors duration-300"
             >
-              {language === "en"
-                ? loading
-                  ? "Sending..."
-                  : "Send"
-                : loading
-                  ? "Šalje se..."
-                  : "Pošalji"}
+              {loading ? t("contact.sending") : t("contact.send")}
             </button>
           </form>
         </motion.div>

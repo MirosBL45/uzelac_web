@@ -18,8 +18,8 @@ function ExpirienceCard({ experience }) {
         <div className="flex justify-center items-center w-full h-full">
           <img
             src={experience.icon}
-            alt={`Uzelac Light ${experience.company_name}`}
-            title={`Uzelac Light ${experience.company_name}`}
+            alt={`Uzelac Light ${experience.companyName}`}
+            title={`Uzelac Light ${experience.companyName}`}
             className="w-[60%] h-[60%] object-contain"
           />
         </div>
@@ -29,7 +29,7 @@ function ExpirienceCard({ experience }) {
         <div>
           <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
           <p className="text-secondary text-[16px] font-semibold" style={{ margin: 0 }}>
-            {experience.company_name}
+            {experience.companyName}
           </p>
         </div>
         <ul className="mt-5 list-disc ml-5 space-y-2">

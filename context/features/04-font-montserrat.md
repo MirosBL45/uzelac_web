@@ -39,5 +39,5 @@ Faza 1, fajl 3/4. Poppins nema ćirilicu (samo latinica i devanagari), pa bi rus
 ## Reference
 
 - @context/project-overview.md (poglavlja 3, 8)
-- @context/features/03-pregled-en-i-sr-tekstova.md
+- @context/features/03-pregled-en-i-sr-tekstova-done.md
 - https://fontsource.org/fonts/montserrat (proveriti aktuelnu verziju i način uvoza)

@@ -1,4 +1,4 @@
-# Current Feature: 01 — Upgrade zavisnosti
+# Current Feature: 04 — Font Montserrat
 
 ## Status
 
@@ -10,75 +10,31 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/upgrade-zavisnosti` iz `develop`-a; `master` netaknut
-2. Korak 1 (poseban commit): Vite 8 + `@vitejs/plugin-react` 6 + `tailwindcss` 3.4.19 + `postcss` + `autoprefixer`; Tailwind ostaje 3 (ako Vite 8 ne radi sa njim → stati i pitati pre Tailwind-a 4)
-3. Korak 2 (poseban commit): `react` i `react-dom` 19 (`>=19 <19.4`), `@react-three/fiber` 9, `@react-three/drei` 10, `three` i `maath` aktuelni; import u `src/components/canvas/Stars.jsx` usklađen sa novim `maath`-om (npr. `maath/random`)
-4. Korak 3 (poseban commit): `framer-motion` 15 (paket i import ostaju; odluka vlasnika 14.12.2026.), `react-vertical-timeline-component` 4, `@emailjs/browser` 5, `react-tilt` → sopstveni `useTilt` hook (vidi Notes), uklonjen `react-router-dom`
-5. Tilt — `ProjectCard.jsx` (blok „tilting for bigger screens"): `max 45`, `scale 1`, `speed 450`, `perspective 1000`, easing `cubic-bezier(.03,.98,.52,.99)`, `reset true`
-6. Tilt — `ServiceCard.jsx`: podrazumevane vrednosti react-tilt-a (`max 35`, `scale 1.1`, `speed 1000`, `perspective 1000`, isti easing, `reset true`); neispravan prop `options` se sklanja sa unutrašnjeg `div`-a; vidljivo ponašanje isto
-7. `react-parallax-tilt` ne dodaje ništa čega danas nema (glare, gyroscope, nagib na dodir); ako ne može da se podesi props-ima → pitati vlasnika pre sopstvenog hook-a (matematika vanilla-tilt-a, bez nove biblioteke)
-8. Router: `<BrowserRouter>` uklonjen iz `src/App.jsx` (sadržaj isti); logo u `src/components/Navbar.jsx` postaje `<a href="/">` sa istim klasama, `onClick` radi `e.preventDefault()`, `setActive('')`, `window.scrollTo(0, 0)` — bez reload-a
-9. EmailJS 5: u `src/components/Contact.jsx` poziv `emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE })`, bez promene ponašanja (README paketa proveren za instaliranu verziju)
-10. Timeline 4: proveren changelog i putanja CSS-a (`react-vertical-timeline-component/style.min.css` u `Experience.jsx` i `ExpirienceCard.jsx`); ako izgled ne može da ostane isti → ostaje 3.6.0 i javlja se vlasniku
-11. Korak 4 (poseban commit): ESLint 10 flat config — `.eslintrc.cjs` obrisan, nov `eslint.config.js` po uzoru na zvanični `create-vite` React šablon (`@eslint/js`, `globals`, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh` 0.5; bez `eslint-plugin-react`); `ignores`: `dist`, `public`, `context`, `.claude`; Node `globals` za `*.config.js`; skripta `"lint": "eslint ."`
-12. Sve stvarne lint prijave popravljene bez promene ponašanja (`rel="noopener noreferrer"` — `ProjectCard.jsx` ×2, `Footer.jsx` ×4; `"` u `FeedbackCard.jsx` ostaje isti znak na ekranu); komentari netaknuti; prijava na zakomentarisanom kodu → pitati
-13. Korak 5 (poseban commit): Vitest kao devDependency; skripte `"test": "vitest run"` i `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js` i `test: { environment: 'node' }`; prvi test `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; tekst preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") — funkcija se ne menja
-14. `@types/react` i `@types/react-dom` na 19
-15. README sekcija „Development" dopunjena sa `npm run lint`, `npm run test`, `npm run test:watch`
-16. `npm audit --omit=dev` bez nalaza (ako nešto ostane — prijaviti vlasniku paket i razlog)
-17. `npm run lint`, `npm run test`, `npm run build` prolaze; sajt lokalno izgleda i radi isto kao uzilight.com
+1. Grana `feature/font-montserrat` iz `develop`-a; `master` netaknut
+2. Paket `@fontsource-variable/montserrat` (varijabilni font, težine 100–900; latinica, latin-ext i ćirilica, browser preuzima samo potrebne podskupove po `unicode-range`); tačna putanja import-a i ime porodice proveravaju se u aktuelnoj dokumentaciji paketa
+3. Import fonta u `src/main.jsx`
+4. `src/index.css`: briše se prvi red sa Google Fonts `@import`-om za Poppins; u pravilu `* { … }` `font-family: "Poppins", sans-serif;` postaje `font-family: "Montserrat Variable", sans-serif;`; ostalo u fajlu (gradijenti sa komentarima, loader, `.onMobile`, `.hash-span`) se ne dira
+5. Težine u upotrebi postoje u varijabilnom fontu: `font-medium` (500), `font-semibold` (600), `font-bold` (700), `fontWeight: 800` u `src/components/Loader.jsx`, `font-black` (900: hero naslov, naslovi sekcija, navodnik u `FeedbackCard.jsx`)
+6. Jedina namerna vizuelna promena je oblik slova; tekstovi i boje se ne menjaju
+7. Provera rasporeda na 375, 768 i 1440 px (posebno hero naslov „I am Uzelac" na `lg:text-[80px]`, desktop meni sa pet linkova i izborom jezika, kartice usluga, dugme „Send"); za svako mesto gde tekst pređe u nov red ili izađe iz okvira: tačno reći vlasniku gde da pogleda, predložiti najmanju korekciju (veličina slova ili razmak, Tailwind klasom) i upisati je tek posle odobrenja
+8. DevTools → Network, filter „Font": nema zahteva ka `fonts.googleapis.com` ni `fonts.gstatic.com`, učitava se lokalni Montserrat; Computed `font-family` na naslovu i tekstu je Montserrat, ne fallback
+9. Vlasnik prođe sajt na 375, 768 i 1440 px na engleskom i srpskom; sve odobrene korekcije su urađene; č, ć, š, ž, đ izgledaju ispravno
+10. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Ovo je samo zamena „ispod haube" — izgled i ponašanje sajta ostaju potpuno isti; sav kod od feature-a 02 piše se za ove verzije
-2. Posle svakog koraka: `npm run build` i `npm run dev`, vlasnik uporedi sa uzilight.com, pa poseban commit (tačnu poruku predložiti vlasniku pre svakog commit-a)
-3. Pravilo vizuelne jednakosti: svaka razlika se prijavljuje sa tačnim opisom gde da se pogleda; ako ne može da se otkloni, biblioteka ostaje na staroj verziji gde je to moguće sa React-om 19 (odluka vlasnika)
-4. Pre svake biblioteke proveriti aktuelnu dokumentaciju (Context7 / zvanični migration vodiči: Vite, R3F v9, drei v10, `react-parallax-tilt`, `@emailjs/browser`, ESLint)
-5. Vite 8 menja CommonJS interop i ukida `build.rollupOptions.output.manualChunks` — projekat ih ne koristi, ali proveriti upozorenja u build-u
-6. Audit (05.11.2026.): 30 nalaza (1 low, 10 moderate, 19 high), 10 u produkcionim paketima (`react-router-dom`, `@react-three/drei` i zavisnosti); `react-tilt` 1.0.2 dozvoljava samo React `^18.2.0`; lint je padao sa 99 problema (85 errors, 14 warnings), uglavnom `prop-types` i lažne prijave za R3F props
-7. `react-router-dom` je služio samo za klik na logo
-8. Ovaj feature NE uvodi prevode (02), font (04), izmene 3D-a (06) ni nove zaštite forme (07)
-9. Postojeći komentari u `Navbar.jsx`, `ProjectCard.jsx`, `Computers.jsx` i `Ball.jsx` ostaju na mestu
-10. Prettier: formatira se samo ono što se menja
-11. Odluke vlasnika (14.12.2026.): `framer-motion` ide na 15 (aktuelna), a ne na 14 kako je pisalo u spec-u — u skladu sa odlukom „sve na aktuelno"
-12. Odluke vlasnika (14.12.2026.): koraci 2 i 3 zamenjuju mesta — prvo framer-motion, tilt, timeline, EmailJS i router (na React-u 18), pa React 19 i 3D paketi; razlog: `react-tilt` 1.0.2 i `framer-motion` 10 dozvoljavaju samo React 18, pa React 19 ne može čisto da se instalira pre njihove zamene
-13. Odluke vlasnika (14.12.2026.): tilt ide preko sopstvenog hook-a `src/hooks/useTilt.js` (matematika u čistoj funkciji `src/utils/tilt.js`, testovi u koraku sa Vitest-om), a ne preko `react-parallax-tilt`; razlog: `react-parallax-tilt` drži prelaz stalno (kartica kasni za mišem) i ima ugrađene touch handler-e (nagib pri skrolu prstom), što props-ima ne može da se isključi
-14. Odluke vlasnika (14.12.2026.): greška `removeChild` iz drei `Html` (Loader) posle prelaska na React 19 ostaje za feature 06 (zapisano u `06-3d.md`, Napomene); `shadows` → `shadows="percentage"` u `Computers.jsx` i `Earth.jsx` (three 0.187 je uklonio „soft" senke i već koristi PCF — isti izgled, bez upozorenja)
-15. Odluke vlasnika (15.12.2026.): ESLint config ide po `create-vite` 9.0.7 (poslednja verzija čiji React šablon koristi ESLint; od 9.1.0 šablon koristi `oxlint`); bez `eslint-plugin-react` nema prijava za `rel` i `"`, pa se `rel="noopener noreferrer"` ipak dodaje na 6 linkova (coding-standards), a `FeedbackCard.jsx` ostaje netaknut; `SectionWrapper` ide u `extraHOCs`; nova `react-hooks/set-state-in-effect` prijava u `Computers.jsx` je utišana `eslint-disable-next-line` komentarom, pravo rešenje u feature-u 06 (zapisano u `06-3d.md`); `tilt.ref` → razlaganje rezultata `useTilt` (`react-hooks/refs`)
-16. Testiranje: Vitest za `splitContent`; vlasnik poredi na 375, 768 i 1440 px — hero sa 3D računarom (slika na mobilnom), kartice usluga i projekata (nagib i brzina vraćanja na hover), timeline, 13 lopti (okretanje prevlačenjem), planeta, zvezde, animacije sekcija pri skrolu, mobilni meni, klik na logo vraća na vrh bez reload-a; slanje kontakt forme radi (mejl stiže vlasniku); `npm ls react-router-dom react-tilt` prazan; `npm audit --omit=dev` bez nalaza; `lint`, `test`, `build` prolaze
-
-## Presek za nastavak (14.12.2026. | 23:10)
-
-Stanje: grana `feature/upgrade-zavisnosti` (iz `develop`-a, još nije push-ovana). Urađeni i commit-ovani koraci (vlasnik je svaki uporedio sa uzilight.com — sve isto):
-
-1. `eaa4c93` docs: load dependency upgrade feature
-2. `04ec2e0` Vite 8 + Tailwind 3.4.19 toolchain
-3. `402e52a` framer-motion 15, timeline 4 (`shadowSize="large"`), EmailJS 5, `react-tilt` → sopstveni `useTilt` hook, router uklonjen
-4. `f3d9ff6` React 19.3.1 (`~19.3.1`), fiber 9.8.2, drei 10.7.9, three 0.187, maath 0.10.8, `shadows="percentage"`; `npm audit --omit=dev` = 0 nalaza
-5. `fb20c40` (15.12.2026.) ESLint 10 flat config (Goals 11, 12; vidi Notes 15) + `npm audit fix` (`sucrase` 3.35.1) — `npm audit` = 0 i sa dev zavisnostima; **korak ESLint 10 ispod je urađen**
-6. `e65f3ce` (15.12.2026.) Vitest 5.1.2, `vitest.config.js`, 11 testova (`splitContent`, tilt), README; završna provera prošla (lint, test, build, format:check, `npm audit` = 0, `npm ls react-router-dom react-tilt` prazan) — **korak Vitest ispod je urađen**
-
-Ostala su još 2 koraka (svaki poseban commit; poruku predložiti vlasniku pre commit-a):
-
-1. **ESLint 10 (Goals 11, 12)**
-   1. Proverene verzije (14.12.2026.): `eslint` 10.17.0, `@eslint/js` 10.0.1, `globals` 17.15.0, `eslint-plugin-react-hooks` 7.1.1, `eslint-plugin-react-refresh` 0.5.8 — pre instalacije ponovo proveriti `npm view` i Context7 (ESLint flat config + aktuelni `create-vite` React šablon)
-   2. Ukloniti `eslint` 8, `eslint-plugin-react`, stare verzije `react-hooks` / `react-refresh`; obrisati `.eslintrc.cjs`; napraviti `eslint.config.js`; skripta `"lint": "eslint ."`
-   3. Popraviti stvarne prijave bez promene ponašanja: `rel="noopener noreferrer"` (`ProjectCard.jsx` ×2, `Footer.jsx` ×4), `"` u `FeedbackCard.jsx` (isti znak na ekranu); proveriti i `src/hooks/useTilt.js` (cleanup sa `.current` u `useEffect`) i `ServiceCard.jsx` (`key={index}` na `div`-u — ostaje kakav je bio na `Tilt`-u)
-   4. Ne dirati komentare; prijava na zakomentarisanom kodu → pitati vlasnika
-   5. `npm run lint`, `npm run build`, `npm run format:check` prolaze; vlasnik kratko proveri linkove u footer-u i na karticama projekata (otvaraju se u novom tabu kao ranije)
-   6. Predlog poruke: `chore: migrate to eslint 10 flat config`
-2. **Vitest (Goals 13, 15) + završna provera**
-   1. `vitest` 5.1.2 (peer: Vite `^6.4 || ^7 || ^8`, Node `^22.12 || ^24 || >=26`) — ponovo proveriti verziju i Context7
-   2. Skripte `"test": "vitest run"`, `"test:watch": "vitest"`; `vitest.config.js` preko `mergeConfig` sa `vite.config.js`, `test: { environment: 'node' }`
-   3. Testovi: `src/utils/functions.test.jsx` za `splitContent` (kratak tekst; preko 300 znakova sa dva `<br>`; poslednja rečenica bez dodate „. ") i `src/utils/tilt.test.js` za `getTiltTransform` / `getResetTransform` / `getTiltTransition` (centar = 0°, ugao gore-levo = ±max/2, clamp van kartice, `scale3d`, reset string) — funkcije se ne menjaju
-   4. README sekcija „Development": dodati `npm run lint`, `npm run test`, `npm run test:watch`
-   5. Završno: `npm run lint`, `npm run test`, `npm run build`, `npm run format:check`, `npm audit --omit=dev` (0), `npm ls react-router-dom react-tilt` (prazno)
-   6. Predlog poruke: `test: add vitest with first unit tests`
-3. Posle toga: `/feature review`, pa `/feature complete` (push grane; PR pravi vlasnik)
-
-Kako nastaviti: u novoj sesiji napisati „nastavi feature 01 po preseku iz current-feature.md".
+1. Razlog: Poppins nema ćirilicu (samo latinica i devanagari), pa bi ruski (05) pao na sistemski font; Montserrat za sva tri jezika je odluka vlasnika (05.11.2026.)
+2. Audit (05.11.2026.): font se učitava preko `@import` iz Google Fonts sa 9 težina, što blokira prvi prikaz; lokalni font ne šalje zahtev ka Google-u pri svakom otvaranju stranice
+3. Montserrat je malo širi od Poppins-a; ako raspored negde pukne, Claude Code pokaže gde i predloži najmanju korekciju, vlasnik odobrava (odluka vlasnika 05.11.2026.)
+4. Ćirilica se stvarno proverava tek kad postoji ruski (05); ovde je dovoljno da je podskup `cyrillic` deo paketa
+5. Poppins se pominje samo u `src/index.css` (red 1 i 11); `index.html` nema preconnect ka Google Fonts
+6. Feature fajl pominje desktop meni „na `sm` širini", ali od feature-a 02 desktop meni se prikazuje od 900 px (između 900 i 960 px manji razmak) — proverava se na 900, 960 i 1440 px
+7. Merenje širina (23.12.2026., fontkit u scratchpad-u, van projekta): Montserrat je 1–6% širi od Poppins-a; na 375, 768 i 1440 px nijedan tekst ne menja broj redova; meni na 900 px ima rezervu 43 px (SR) i 49 px (EN); najduža reč u karticama usluga („Multisenzorna") ima 149 od 154 px; prelom hero naslova i podnaslova pomera se samo u uskim pojasevima širine (npr. EN naslov 324–336 px, SR podnaslov 1024–1043 px), bez izlaska iz okvira
+8. Paket `@fontsource-variable/montserrat` 5.3.1; podrazumevani import uvozi samo normalan stil (kurziv se nigde ne koristi)
+9. Vlasnik je proverio sajt (23.12.2026.): sve vizuelno izgleda dobro, korekcije rasporeda nisu potrebne
+10. Reference: `context/project-overview.md` (poglavlja 3, 8), `context/features/03-pregled-en-i-sr-tekstova-done.md`, `context/features/04-font-montserrat.md`, https://fontsource.org/fonts/montserrat
 
 ## History
 
@@ -101,3 +57,15 @@ Postavljen je radni tok: iz glavne grane je jednom napravljena razvojna grana i 
 ### Tuesday, 15.12.2026. | 23:15 — Upgrade zavisnosti
 
 Sve zavisnosti su prešle na aktuelne verzije, u pet koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog koraka uporedio lokalnu verziju sa uzilight.com. Prvo su podignuti Vite na verziju 8 i Tailwind alati, uz Tailwind koji je ostao na verziji 3. Zatim su, po odluci vlasnika, koraci zamenili mesta: pre React-a 19 morali su da odu paketi koji ga blokiraju. Biblioteka za animacije prešla je na aktuelnu verziju, timeline, EmailJS i ostali paketi na nove glavne verzije, a router je uklonjen jer je služio samo za klik na logo, koji sada vraća na vrh bez ponovnog učitavanja. Stari paket za nagib kartica zamenjen je sopstvenim rešenjem sa istom matematikom i istim vrednostima, jer bi gotova zamena dodala nagib pri skrolu prstom i kašnjenje kartice za mišem. Potom su došli React 19 i ceo 3D paket, uz sitno usklađivanje senki bez promene izgleda. Lint je prešao na ESLint 10 po uzoru na zvanični Vite šablon i sada prolazi bez ijedne prijave. Spoljni linkovi su dobili bezbednosni atribut, a jedna nova prijava u 3D kodu je privremeno utišana i čeka feature 3D, kao i greška loader-a koja se pojavila sa React-om 19 i vidljivo ništa ne kvari. Na kraju je uveden Vitest sa prvih jedanaest testova, za deljenje dugih opisa i za matematiku nagiba, a uputstvo za razvoj je dopunjeno novim komandama. Provera propusta sada ne prijavljuje ništa, ni u produkcionim ni u razvojnim paketima, umesto ranijih 30. Vlasnik je proverio sve širine ekrana, 3D scene, nagib kartica, linkove, mobilni meni i slanje kontakt forme, i sve radi isto kao ranije.
+
+### Thursday, 17.12.2026. | 21:27 — Prevodi i izbor jezika
+
+Ručni prevod, koji je išao kroz jedno stanje u glavnoj komponenti, uslove za jezik u svakoj sekciji i duplirane nizove tekstova, zamenjen je bibliotekom za prevode, uz engleski i srpski u posebnim fajlovima sa istim ključevima. Svi postojeći tekstovi preneti su doslovno, znak po znak, zajedno sa greškama, jer njihove ispravke čekaju pregled tekstova. Prenos je urađen skriptom koja tekst čita iz postojećeg koda, a druga skripta je potvrdila da je svaka vrednost ista kao ranije; tom prilikom je otkriveno da je jedno slovo u footer-u zapisano kao dva znaka, što je preneto tako i ostaje za pregled tekstova. Podaci sajta sada sadrže samo slike, linkove, boje i oznake, a svi tekstovi su u prevodima. Sajt se pri prvom ulasku otvara na engleskom, izbor jezika se pamti, parametar jezika u adresi odmah otvara taj jezik, a nepoznata vrednost se ignoriše; jezik stranice i naslov taba prate izbor, a srpski naslov je odabrao vlasnik. Zastavice su zamenjene oznakom trenutnog jezika koja na desktop-u otvara mali panel sa drugim jezikom, koji se zatvara posle izbora, klikom van, na Escape i kad fokus izađe iz njega, a na mobilnom su oznake jezika na dnu menija. Meni je sa dve umesto četiri kopije liste, „Kontakt" sada ima hover i na srpskom, a mobilni meni više ne postavlja nevažeći kod jezika. Po odluci vlasnika desktop meni se prikazuje tek od 900 px, jer je sa izborom jezika postao preširok, a između 900 i 960 px razmak između linkova je manji. Zastavice su obrisane, kontrola nije našla neiskorišćen kod iz ovog koraka, a dodati su testovi koji proveravaju da oba jezika imaju iste ključeve i da nijedan tekst nije prazan. Lint, testovi, build i provera formatiranja prolaze, provera propusta ne prijavljuje ništa, a vlasnik je uporedio sve sekcije na oba jezika sa uzilight.com i proverio meni na svim granicama širine.
+
+### Friday, 18.12.2026. | 11:10 — Pregled engleskih i srpskih tekstova
+
+Svi engleski i srpski tekstovi sajta, zajedno sa naslovom i opisom stranice, pregledani su sekciju po sekciju, od hero-a do skrivenog popup-a, i prijavljene su samo greške, bez stilskih predloga. Vlasnik je za svaku stavku odlučio pojedinačno, a upisane su samo odobrene izmene. U engleskom su ispravljeni srpski oblici meseci, tipfeler u poruci o grešci, ponovljena reč u opisu serije, srpski navodnici, nekoliko pogrešno upotrebljenih reči i gramatičkih propusta, a footer je dobio tačku na kraju. U srpskom su ispravljeni engleski meseci i reči ostale u tekstu, rod i padež, jekavski oblici, tipfeleri, dupli razmak, pogrešan tag i pogrešni navodnici. Po odluci vlasnika naslovi, labele i dugmad na srpskom imaju veliko slovo samo na prvoj reči, a prezime se ne menja po padežima. Usput je otkriveno da je slovo „ć" na devet mesta zapisano kao dva znaka, a ne samo na jednom kako je bilo poznato, pa je svuda zamenjeno pravim slovom, bez vidljive promene. Opis stranice za pretragu i deljenje skraćen je sa 228 na 153 znaka i upisan svuda gde se ponavlja, a naslov je ostao isti. Pregled je otkrio i da kartica Kule Beograd na srpskom pre otvaranja prikazuje samo „Ovog 31.", jer se prva rečenica sekla na tački posle broja; po odluci vlasnika to je popravljeno odmah, uz nove testove, i provereno je da se nijedna druga kartica nije promenila. Nepravilno ime sajta u podacima za deljenje linka zapisano je za korak SEO i metadata. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je pregledao sve izmene na oba jezika.
+
+### Wednesday, 23.12.2026. | 23:50 — Font Montserrat
+
+Ceo sajt je prešao sa fonta Poppins, koji nema ćirilicu, na Montserrat za sva tri jezika. Font se više ne učitava sa Google-a pri svakom otvaranju stranice, nego iz samog projekta, kao jedan varijabilni font koji pokriva sve debljine slova u upotrebi, pa učitavanje fonta više ne blokira prvi prikaz. Browser preuzima samo delove fonta za pisma koja su stvarno na stranici, a ćirilica je spremna za ruski prevod. Uvezen je samo uspravni stil, jer se kurziv nigde ne koristi. Pošto je Montserrat malo širi, širine svih osetljivih tekstova izmerene su jednokratnim alatom van projekta i upoređene sa starim fontom: na tri ciljne širine ekrana ništa ne prelazi u nov red i ništa ne izlazi iz okvira, meni i kartice usluga staju, a prelom u hero-u se pomera samo u nekoliko uskih pojaseva širine. Zato korekcije rasporeda nisu bile potrebne. Tekstovi i boje nisu menjani. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je proverio da se font učitava lokalno i da sajt na oba jezika i svim širinama izgleda dobro.

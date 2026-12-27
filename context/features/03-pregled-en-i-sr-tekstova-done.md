@@ -48,4 +48,4 @@ Faza 1, fajl 2/4. Claude Code pregleda sve engleske i srpske tekstove (posle fea
 ## Reference
 
 - @context/project-overview.md (poglavlja 8, 11)
-- @context/features/02-i18n.md
+- @context/features/02-i18n-done.md

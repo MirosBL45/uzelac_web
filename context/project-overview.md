@@ -86,7 +86,7 @@ Sajt je jedna stranica (`/`), bez ruta. Redosled u `src/App.jsx`:
 
 | Sekcija | Komponenta | Sidro | Napomena |
 |---|---|---|---|
-| Meni | `Navbar.jsx` | — | fiksiran gore; desktop lista i mobilni hamburger meni; izbor jezika |
+| Meni | `Navbar.jsx` + `LanguageSwitcher.jsx` | — | fiksiran gore; desktop lista od 900 px (od 900 do 960 px razmak 30 px, od 960 px `gap-10`), ispod 900 px mobilni hamburger meni; izbor jezika |
 | Hero | `Hero.jsx` + `canvas/Computers.jsx` | — | 3D računar iznad 650 px; ispod 650 px slika `dance_arena.webp` |
 | Uvod | `About.jsx` + `ServiceCard.jsx` | `#about` | 4 kartice sa tilt-om |
 | Iskustvo | `Experience.jsx` + `ExpirienceCard.jsx` | `#work` | vertikalni timeline |

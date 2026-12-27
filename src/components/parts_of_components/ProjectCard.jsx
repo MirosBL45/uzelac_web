@@ -1,10 +1,12 @@
 import { domain } from "../../assets/forImages";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
-import { splitContent } from "../../utils/functions";
+import { firstSentence, splitContent } from "../../utils/functions";
 import useTilt from "../../hooks/useTilt";
 
-function ProjectCard({ index, name, description, tags, image, source_code_link, language }) {
+function ProjectCard({ index, name, description, tags, image, source_code_link }) {
+  const { t } = useTranslation();
   const [showFullText, setShowFullText] = useState(false);
   const { ref: tiltRef, handlers: tiltHandlers } = useTilt({ max: 45, scale: 1, speed: 450 });
 
@@ -34,11 +36,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                   href={source_code_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={
-                    language === "en"
-                      ? "View this project on the web"
-                      : "Pogledaj ovaj projekat na webu"
-                  }
+                  title={t("projects.viewOnWeb")}
                 >
                   <img
                     src={domain}
@@ -46,9 +44,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                     title={`Uzelac Light project link`}
                     className="object-contain h-1/2"
                   />
-                  <span className="text-[12px]">
-                    {language === "en" ? " See Live" : " Vidi Uživo"}
-                  </span>
+                  <span className="text-[12px]">{t("projects.seeLive")}</span>
                 </a>
               </div>
             </div>
@@ -57,14 +53,14 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
+              {showFullText ? splitContent(description) : firstSentence(description)}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Read more" : "Opširnije"}
+                {t("common.readMore")}
               </a>
             )}
             {showFullText && (
@@ -73,7 +69,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Show less" : "Prikaži manje"}
+                {t("common.showLess")}
               </a>
             )}
           </div>
@@ -106,11 +102,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                   href={source_code_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={
-                    language === "en"
-                      ? "View this project on the web"
-                      : "Pogledaj ovaj projekat na webu"
-                  }
+                  title={t("projects.viewOnWeb")}
                 >
                   <img
                     src={domain}
@@ -118,9 +110,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                     title={`Uzelac Light project link`}
                     className="object-contain h-1/2"
                   />
-                  <span className="text-[12px]">
-                    {language === "en" ? " See Live" : " Vidi Uživo"}
-                  </span>
+                  <span className="text-[12px]">{t("projects.seeLive")}</span>
                 </a>
               </div>
             </div>
@@ -129,14 +119,14 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
           <div className="mt-5">
             <h3 className="text-white font-bold text-[24px]">{name}</h3>
             <p className="text-description mt-2 text-[15px] xs:text-[16px]">
-              {showFullText ? splitContent(description) : description.split(". ")[0] + "."}
+              {showFullText ? splitContent(description) : firstSentence(description)}
             </p>
             {!showFullText && (
               <a
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Read more" : "Opširnije"}
+                {t("common.readMore")}
               </a>
             )}
             {showFullText && (
@@ -145,7 +135,7 @@ function ProjectCard({ index, name, description, tags, image, source_code_link, 
                 onClick={toggleText}
                 className="text-readMore underline cursor-pointer inline-block pt-[15px] pr-[15px] pb-[15px] text-[13px] xs:text-[15px]"
               >
-                {language === "en" ? "Show less" : "Prikaži manje"}
+                {t("common.showLess")}
               </a>
             )}
           </div>

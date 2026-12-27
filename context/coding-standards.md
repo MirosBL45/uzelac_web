@@ -16,7 +16,7 @@
 - DRY: Extract reusable code into smaller components when you can
 - Try keep components smaller than 150, max 200 lines. When not sure ask me. You shouldn't force it, but rather tear it where it makes sense
 - Postojeće velike komponente se ne razbijaju same od sebe; nova funkcionalnost ide u nove, posebne komponente. Ako izdvajanje postojećeg koda znači premeštanje komentara → pitati
-- Postojeće velike komponente: `src/components/Navbar.jsx` (175 linija), `src/components/parts_of_components/ProjectCard.jsx` (174, dva bloka — sa tilt-om i bez — ostaju kao dva bloka), `src/components/Contact.jsx` (169)
+- Postojeće velike komponente: `src/components/parts_of_components/ProjectCard.jsx` (156 linija, dva bloka — sa tilt-om i bez — ostaju kao dva bloka); `src/components/Navbar.jsx` (120) i `src/components/Contact.jsx` (117) su posle feature-a 02 ispod granice od 150 linija
 - Sekcije se omotavaju postojećim HOC-om `SectionWrapper` iz `src/hoc/` (animacija pri skrolu i `id` za sidro u meniju)
 
 ## Vite (SPA)

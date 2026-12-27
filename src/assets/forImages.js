@@ -41,9 +41,6 @@ import rts from "./projects/rts.webp";
 
 import scandal from "./projects/scandal.webp";
 
-import iconEn from "./flags/iconEn.png";
-import iconSr from "./flags/iconSr.png";
-
 export {
   uziLogo,
   soundRay,
@@ -69,8 +66,6 @@ export {
   spotLights,
   uziSmall,
   domain,
-  iconSr,
-  iconEn,
   gabco,
   papovic,
   gojko,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { splitContent } from "./functions";
+import { firstSentence, splitContent } from "./functions";
 
 // Builds a sentence of exactly `length` characters (without the ". " separator)
 const sentenceOf = (letter, length) => letter.repeat(length);
@@ -46,5 +46,21 @@ describe("splitContent", () => {
 
     expect(result).toEqual(["One. ", "Two"]);
     expect(result.at(-1)).toBe("Two");
+  });
+});
+
+describe("firstSentence", () => {
+  it('returns the text up to the first ". " with a period at the end', () => {
+    expect(firstSentence("First sentence. Second sentence.")).toBe("First sentence.");
+  });
+
+  it('does not end the sentence at ". " right after a digit', () => {
+    expect(
+      firstSentence("Ovog 31. decembra održana je najveća žurka. Dok su gosti uplovili.")
+    ).toBe("Ovog 31. decembra održana je najveća žurka.");
+  });
+
+  it("returns the whole text with a period when there is no sentence break", () => {
+    expect(firstSentence("Only one sentence")).toBe("Only one sentence.");
   });
 });

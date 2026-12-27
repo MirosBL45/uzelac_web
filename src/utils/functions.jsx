@@ -20,3 +20,11 @@ export function splitContent(content) {
 
   return result;
 }
+
+/**
+ * First sentence of a text, shown before "Read more". A ". " right after a digit
+ * (an ordinal like "31. decembra") does not end the sentence.
+ */
+export function firstSentence(text) {
+  return text.split(/(?<!\d)\. /)[0] + ".";
+}
