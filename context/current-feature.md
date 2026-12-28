@@ -4,7 +4,7 @@
 
 <!-- Not Started|In Progress|Completed -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -103,3 +103,9 @@ Ceo sajt je prešao sa fonta Poppins, koji nema ćirilicu, na Montserrat za sva 
 ### Sunday, 27.12.2026. | 23:06 — Ruski prevod
 
 Sajt je dobio treći jezik, ruski. Svi tekstovi su prevedeni iz engleske verzije, uključujući naslov taba, datume, tagove i skriveni popup, a imena ljudi, firmi, mesta održavanja, događaja i emisija ostala su latinicom. Ruski je u izboru jezika na desktop-u i u mobilnom meniju, link sa parametrom jezika ga odmah otvara, izbor se pamti, a jezik stranice i naslov taba ga prate. Pre prevoda su, po odluci vlasnika i kao odstupanje od plana, naduvani izrazi u srpskom i engleskom zamenjeni jednostavnijim: u hero podnaslovu, uvodu, karticama usluga, jednoj stavci iskustva, opisu projekata i opisu jedne serije. Svaka zamena je prvo predložena, a upisane su samo odobrene; tri predložene izmene je vlasnik odbio, a preporuke nisu dirane jer su izjave drugih ljudi. Širine ruskih tekstova izmerene su alatom van projekta: meni, kartice usluga i naslovi staju, a jedan naslov u iskustvu bio je preširok za mali telefon, pa je uz odobrenje vlasnika zamenjen kraćim izrazom koji može da se prelomi. Test koji poredi ključeve sada pokriva sva tri jezika. Vlasnik je usput prijavio spam koji stiže preko kontakt forme na produkciji, pa su obrazac tih poruka i predlozi zaštite zapisani za korak kontakt forma i čekaju njegovu potvrdu. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je pregledao sajt i potvrdio da je sve u redu.
+
+### Tuesday, 29.12.2026. | 00:51 — 3D: učitavanje, lopte, dodir i kompresija
+
+Sav 3D i svi efekti su ostali, a promenjeno je kako se učitavaju i kako rade na telefonu. Rad je išao u četiri koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog uporedio lokalnu verziju sa uzilight.com. U prvom koraku 3D je odvojen od ostatka sajta, pa se tekst i meni prikazuju pre njega, a glavni deo koda je sa 463 KB pao na 188 KB. Loader je dobio spinner koji je i bio zamišljen, greške koje je pravio posle prelaska na React 19 su nestale, kao i upozorenje iz zvezda, a ako se neka scena ne preuzme, prazna ostaje samo ona. U drugom koraku je 13 lopti prešlo u jedan zajednički canvas, pa stranica koristi 4 umesto 16 WebGL konteksta. Gotovo rešenje iz biblioteke nije radilo sa takvim canvas-om, pa je uz odobrenje vlasnika napravljena mala sopstvena zamena, a merenje je pokazalo da su izgled i ponašanje sa mišem isti kao pre.
+
+U trećem koraku su lopte postale 3D i na telefonu, a skrol prstom radi i preko lopti, planete i računara. Prvobitna zamisao, da se lopte same vrte dok traje skrol, nije se pokazala dobrom na vlasnikovom telefonu i izbačena je. Umesto toga potez levo-desno okreće loptu, planetu ili računar, a potez gore-dole skroluje stranicu. Na zahtev vlasnika dodato je da brz potez zavrti loptu, koja se zatim zaustavi sa sličicom napred, dok posle sporog poteza ostaje kako je okrenuta. Uređaji sa mišem rade kao i ranije. Usput je popravljen i logo u meniju, koji sada pri povratku na vrh sklanja oznaku sekcije iz adrese, a jezik ostavlja. U četvrtom koraku su modeli kompresovani bez pojednostavljivanja oblika i bez smanjivanja slika: računar je sa 17,3 MB pao na 6,2 MB, a planeta sa 3,0 na 0,8 MB, pa se na istoj mreži računar pojavi oko sedam sekundi ranije. Pošto je svaki model sada jedan fajl, procenat u loader-u računara i planete prati preuzete megabajte i raste ravnomerno. Vlasnik je uporedio modele, potvrdio da je sve isto i odobrio brisanje starih fajlova, a licence su ostale. Dodati su testovi za prepoznavanje poteza, vrćenje lopte i veličine modela. Lint, testovi, build i provera formatiranja prolaze.
