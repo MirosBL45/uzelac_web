@@ -28,6 +28,18 @@ Faza 2, fajl 2/4. Popravlja bagove forme iz audita i dodaje besplatnu zaštitu o
 - Escape za zatvaranje popup-a je u feature-u 09.
 - Ovaj feature ne menja tekstove poruka (ispravka „Somthing" je u 03).
 
+- Stvarni spam sa produkcije (vlasnik prijavio 27.12.2026.): najmanje 5 mejlova između 19. i 26.12.2026. Isti obrazac u svih pet: naslov i poruka su po jedna reč od 16–24 nasumična slova, sa izmešanim velikim i malim slovima (npr. „RPkopODYjEJdMcOmlUo"), ime su dve besmislene reči, a adresa je Gmail, često sa mnogo tačaka. Svako slanje troši jedan od 200 zahteva mesečno. Ne odgovarati na te adrese — mogu da pripadaju stvarnim ljudima.
+- Nije poznato da li bot popunjava formu na stranici ili šalje direktno na EmailJS API (service ID, template ID i public key su vidljivi u JavaScript-u sajta). Provere u browser-u zaustavljaju samo prvi slučaj.
+
+## Otvoreno za potvrdu na startu
+
+Predlozi od 27.12.2026., na osnovu stvarnog spama:
+
+1. **Provera besmislenog teksta**: slanje se zaustavlja samo ako su i naslov i poruka po jedna reč, bez razmaka, od najmanje 10 slova, sa bar dva velika slova odmah iza malog. Prepoznaje svih pet primera, a običnu poruku (sa razmacima) ne dira. Čista funkcija u `src/utils/contactForm.js`, sa testovima na tim primerima i na običnim porukama na EN, SR i RU.
+2. **Najkraće vreme popunjavanja**: slanje pre isteka 3 s od prvog prikaza forme se zaustavlja.
+3. Za stavke 1 i 2 prikazuje se postojeća poruka o grešci, a forma se ne prazni — ako se provera ikad prevari, pravi posetilac zna da poruka nije otišla. Zahtev ka EmailJS-u se ne šalje, pa se kvota ne troši.
+4. **Rezerva, samo ako spam nastavi da stiže i posle puštanja 07 na produkciju**: reCAPTCHA v2, koja se uključuje u EmailJS template-u (Settings → Enable reCAPTCHA V2 verification). Prema EmailJS dokumentaciji, tada iz tog template-a ne može da se pošalje mejl bez rešene provere. Mane: vidljiv element na formi i Google skripta na stranici. Pre toga proveriti da li radi na besplatnom planu, jer dokumentacija to ne navodi. Allowlist domena postoji tek na plaćenim planovima.
+
 ## Odluke vlasnika (05.11.2026.)
 
 1. Honeypot

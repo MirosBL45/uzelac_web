@@ -47,5 +47,5 @@ Faza 1, fajl 4/4. Dodaje se treći jezik: `src/locales/ru.json` sa svim ključev
 ## Reference
 
 - @context/project-overview.md (poglavlje 8)
-- @context/features/02-i18n.md
-- @context/features/04-font-montserrat.md
+- @context/features/02-i18n-done.md
+- @context/features/04-font-montserrat-done.md

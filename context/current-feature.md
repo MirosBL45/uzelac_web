@@ -1,4 +1,4 @@
-# Current Feature: 04 — Font Montserrat
+# Current Feature: 05 — Ruski prevod
 
 ## Status
 
@@ -10,31 +10,47 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/font-montserrat` iz `develop`-a; `master` netaknut
-2. Paket `@fontsource-variable/montserrat` (varijabilni font, težine 100–900; latinica, latin-ext i ćirilica, browser preuzima samo potrebne podskupove po `unicode-range`); tačna putanja import-a i ime porodice proveravaju se u aktuelnoj dokumentaciji paketa
-3. Import fonta u `src/main.jsx`
-4. `src/index.css`: briše se prvi red sa Google Fonts `@import`-om za Poppins; u pravilu `* { … }` `font-family: "Poppins", sans-serif;` postaje `font-family: "Montserrat Variable", sans-serif;`; ostalo u fajlu (gradijenti sa komentarima, loader, `.onMobile`, `.hash-span`) se ne dira
-5. Težine u upotrebi postoje u varijabilnom fontu: `font-medium` (500), `font-semibold` (600), `font-bold` (700), `fontWeight: 800` u `src/components/Loader.jsx`, `font-black` (900: hero naslov, naslovi sekcija, navodnik u `FeedbackCard.jsx`)
-6. Jedina namerna vizuelna promena je oblik slova; tekstovi i boje se ne menjaju
-7. Provera rasporeda na 375, 768 i 1440 px (posebno hero naslov „I am Uzelac" na `lg:text-[80px]`, desktop meni sa pet linkova i izborom jezika, kartice usluga, dugme „Send"); za svako mesto gde tekst pređe u nov red ili izađe iz okvira: tačno reći vlasniku gde da pogleda, predložiti najmanju korekciju (veličina slova ili razmak, Tailwind klasom) i upisati je tek posle odobrenja
-8. DevTools → Network, filter „Font": nema zahteva ka `fonts.googleapis.com` ni `fonts.gstatic.com`, učitava se lokalni Montserrat; Computed `font-family` na naslovu i tekstu je Montserrat, ne fallback
-9. Vlasnik prođe sajt na 375, 768 i 1440 px na engleskom i srpskom; sve odobrene korekcije su urađene; č, ć, š, ž, đ izgledaju ispravno
-10. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
+1. Grana `feature/ruski-prevod` iz `develop`-a; `master` netaknut
+2. `src/locales/ru.json` (novo): isti ključevi kao `en.json`, sve vrednosti na ruskom (ćirilica), prevod iz engleske verzije, prirodan i profesionalan ton
+3. Imena ljudi, firmi, brendova, mesta održavanja, događaja i emisija ostaju latinicom, tačno kako su u engleskoj verziji (npr. Radomir Papović, SkyMusic, KVANT, Belgrade Tower, Belgrade Arena, Radio Mileva, u footer-u „Miroslav Jovic"); opšte reči oko njih se prevode, a gradovi i države u opisima pišu se na ruskom
+4. Na ruskom su i: meseci i „Present" u datumima iskustva, tagovi projekata, `meta.title`, skriveni popup (`hidden.*`: naslov, tekst, dugme)
+5. `language`: `change` = „Сменить язык"; nazivi „English", „Srpski", „Русский" isti u svim jezicima — ključ `language.ru` dodaje se i u `en.json` i u `sr.json`
+6. `src/i18n/index.js`: ruski u resursima i u `SUPPORTED_LANGUAGES` (`["en", "sr", "ru"]`); `?lang=ru` radi i pamti se; `<html lang="ru">` i ruski naslov taba kad je izabran ruski; posle refresh-a i dalje ruski
+7. Izbor jezika: desktop panel prikazuje dva preostala jezika (EN: SR i RU; SR: EN i RU; RU: EN i SR); mobilni meni prikazuje „EN", „SR", „RU" jedan ispod drugog
+8. Tekstovi koji su samo na engleskom (`alt`/`title` bez prevoda) ostaju samo na engleskom i za ruski
+9. Test parnosti u `src/locales/locales.test.js` proširen na `ru`: isti skup ključeva, iste dužine nizova, nijedna prazna vrednost
+10. Provera rasporeda na ruskom na 375, 768 i 1440 px, a meni i na 900 i 960 px; za svako mesto gde raspored pukne (dugmad, meni, kartice usluga): tačno gde, predlog najmanje korekcije, upis tek posle odobrenja vlasnika
+11. Ćirilica se prikazuje Montserrat-om, ne fallback fontom (DevTools → Computed `font-family` na ruskom naslovu)
+12. Vlasnik prođe sajt na ruskom na 375, 768 i 1440 px; imena ljudi i firmi su latinicom
+13. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
+14. Pre ruskog prevoda: naduvani izrazi u srpskom i engleskom zamenjuju se jednostavnijim, samo stavke koje je vlasnik odobrio (spisak u Notes, stavka 11), u posebnom commit-u na istoj grani
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Razlog: Poppins nema ćirilicu (samo latinica i devanagari), pa bi ruski (05) pao na sistemski font; Montserrat za sva tri jezika je odluka vlasnika (05.11.2026.)
-2. Audit (05.11.2026.): font se učitava preko `@import` iz Google Fonts sa 9 težina, što blokira prvi prikaz; lokalni font ne šalje zahtev ka Google-u pri svakom otvaranju stranice
-3. Montserrat je malo širi od Poppins-a; ako raspored negde pukne, Claude Code pokaže gde i predloži najmanju korekciju, vlasnik odobrava (odluka vlasnika 05.11.2026.)
-4. Ćirilica se stvarno proverava tek kad postoji ruski (05); ovde je dovoljno da je podskup `cyrillic` deo paketa
-5. Poppins se pominje samo u `src/index.css` (red 1 i 11); `index.html` nema preconnect ka Google Fonts
-6. Feature fajl pominje desktop meni „na `sm` širini", ali od feature-a 02 desktop meni se prikazuje od 900 px (između 900 i 960 px manji razmak) — proverava se na 900, 960 i 1440 px
-7. Merenje širina (23.12.2026., fontkit u scratchpad-u, van projekta): Montserrat je 1–6% širi od Poppins-a; na 375, 768 i 1440 px nijedan tekst ne menja broj redova; meni na 900 px ima rezervu 43 px (SR) i 49 px (EN); najduža reč u karticama usluga („Multisenzorna") ima 149 od 154 px; prelom hero naslova i podnaslova pomera se samo u uskim pojasevima širine (npr. EN naslov 324–336 px, SR podnaslov 1024–1043 px), bez izlaska iz okvira
-8. Paket `@fontsource-variable/montserrat` 5.3.1; podrazumevani import uvozi samo normalan stil (kurziv se nigde ne koristi)
-9. Vlasnik je proverio sajt (23.12.2026.): sve vizuelno izgleda dobro, korekcije rasporeda nisu potrebne
-10. Reference: `context/project-overview.md` (poglavlja 3, 8), `context/features/03-pregled-en-i-sr-tekstova-done.md`, `context/features/04-font-montserrat.md`, https://fontsource.org/fonts/montserrat
+1. Odluke vlasnika (05.11.2026.): ruski prevodi Claude Code, bez pregleda vlasnika; imena ljudi i firmi latinicom; skriveni popup dobija ruski tekst
+2. Izgled se ne menja; u engleskom i srpskom se menjaju samo odobrene stavke iz tačke 11 i dodaje se ključ `language.ru` (odluka vlasnika 27.12.2026., odstupanje od feature fajla)
+3. `LanguageSwitcher.jsx` i `Navbar.jsx` već prave listu iz `SUPPORTED_LANGUAGES`, pa ruski ulazi u oba menija bez izmene komponenti
+4. Kartice usluga su najosetljivije: najduža srpska reč („Multisenzorna") već zauzima 149 od 154 px, a ruska „Мультисенсорные" je duža — širina se meri pri izboru prevoda
+5. Meni na 900 px ima rezervu od 43 px (SR) i 49 px (EN); ruske stavke treba da budu kratke
+6. Kartice projekata i preporuka pre otvaranja prikazuju prvu rečenicu, do prve „. " — u ruskom tekstu ne koristiti skraćenice sa tačkom i razmakom (npr. „г. ") u prvoj rečenici
+7. `testimonials.in` i `company` čine jedan red („Gaffer in Film Industry"), pa ruski oblik firme mora da se slaže sa predlogom „в"
+8. Font sa ćirilicom je uveden u 04; paket sadrži podskupove `cyrillic` i `cyrillic-ext`
+9. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 04 preimenovan u `04-font-montserrat-done.md` i ispravljene reference u `05-ruski-prevod.md`; ulaze u commit ovog feature-a
+10. Reference: `context/project-overview.md` (poglavlje 8), `context/features/02-i18n-done.md`, `context/features/04-font-montserrat-done.md`, `context/features/05-ruski-prevod.md`
+11. Zamene naduvanih izraza (27.12.2026.):
+    1. Odobreno, SR i EN: „Multisenzorna iskustva" → „Svetlo, zvuk i slika" (EN „Light, Sound and Visuals"); „Laserski pejzaži" → „Laserski efekti" (EN „Laser Effects"); „Vizuelna priča" → „Priča kroz svetlo" (EN „Storytelling with Light")
+    2. Odobreno, SR (uvod): „specijalizovao sam se za stvaranje prelepih čulnih iskustava" → „bavim se stvaranjem doživljaja koji se pamte"; poslednja rečenica → „Vremenom sam počeo da radim i na filmu, gde svetlom pomažem da se ispriča priča."
+    3. Odobreno, SR (iskustvo, SoundRay): „kako bi se očuvao integritet opreme" → „kako bi oprema ostala ispravna"
+    4. Odobreno, SR (projekti, opis sekcije): „pružam dubinu i dimenziju svakom ambijentu" → „svakom prostoru dajem dubinu"; „postavljajući temelje za potpuno uranjanje publike u događaj" → „pa je publika potpuno uvučena u događaj"
+    5. Odobreno, SR (Radio Mileva): „održavati konzistentnost svetlosnog stila" → „održati isti stil svetla"
+    6. Ostaje kako jeste (SR i EN): White Sensation „Moja uloga je obuhvatala aspekte svetlosnih sistema.", Expo Dubai „Moje odgovornosti su obuhvatile…", Arena „Kroz tehničku ekspertizu…"; preporuke se ne diraju jer su izjave drugih ljudi
+    7. Odobreno, hero podnaslov (prelom reda ostaje posle prvog zareza): SR „Stvaram TRENUTKE za pamćenje uz pravo SVETLO, odličan ZVUK i upečatljivu SLIKU"; EN „I create MOMENTS to remember with the right LIGHTING, great SOUND and striking VISUALS"
+    8. Odobreno, EN (uvod): „I specialize in crafting captivating sensory experiences" → „I create experiences people remember"; poslednja rečenica → „Over time, I also started working in film, where I use light to help tell the story."
+    9. Odobreno, EN (iskustvo, SoundRay): „implementing measures to preserve the integrity of the equipment" → „taking measures to keep the equipment in good condition"
+    10. Odobreno, EN (projekti, opis sekcije): „I provide depth and dimension to any environment" → „I give depth to any space"; „laying the foundation for the total immersion of the audience in the event" → „drawing the audience fully into the event"
+    11. Odobreno, EN (Radio Mileva): „maintain the consistency of the lighting style" → „keep the same lighting style"
 
 ## History
 
@@ -69,3 +85,7 @@ Svi engleski i srpski tekstovi sajta, zajedno sa naslovom i opisom stranice, pre
 ### Wednesday, 23.12.2026. | 23:50 — Font Montserrat
 
 Ceo sajt je prešao sa fonta Poppins, koji nema ćirilicu, na Montserrat za sva tri jezika. Font se više ne učitava sa Google-a pri svakom otvaranju stranice, nego iz samog projekta, kao jedan varijabilni font koji pokriva sve debljine slova u upotrebi, pa učitavanje fonta više ne blokira prvi prikaz. Browser preuzima samo delove fonta za pisma koja su stvarno na stranici, a ćirilica je spremna za ruski prevod. Uvezen je samo uspravni stil, jer se kurziv nigde ne koristi. Pošto je Montserrat malo širi, širine svih osetljivih tekstova izmerene su jednokratnim alatom van projekta i upoređene sa starim fontom: na tri ciljne širine ekrana ništa ne prelazi u nov red i ništa ne izlazi iz okvira, meni i kartice usluga staju, a prelom u hero-u se pomera samo u nekoliko uskih pojaseva širine. Zato korekcije rasporeda nisu bile potrebne. Tekstovi i boje nisu menjani. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je proverio da se font učitava lokalno i da sajt na oba jezika i svim širinama izgleda dobro.
+
+### Sunday, 27.12.2026. | 23:06 — Ruski prevod
+
+Sajt je dobio treći jezik, ruski. Svi tekstovi su prevedeni iz engleske verzije, uključujući naslov taba, datume, tagove i skriveni popup, a imena ljudi, firmi, mesta održavanja, događaja i emisija ostala su latinicom. Ruski je u izboru jezika na desktop-u i u mobilnom meniju, link sa parametrom jezika ga odmah otvara, izbor se pamti, a jezik stranice i naslov taba ga prate. Pre prevoda su, po odluci vlasnika i kao odstupanje od plana, naduvani izrazi u srpskom i engleskom zamenjeni jednostavnijim: u hero podnaslovu, uvodu, karticama usluga, jednoj stavci iskustva, opisu projekata i opisu jedne serije. Svaka zamena je prvo predložena, a upisane su samo odobrene; tri predložene izmene je vlasnik odbio, a preporuke nisu dirane jer su izjave drugih ljudi. Širine ruskih tekstova izmerene su alatom van projekta: meni, kartice usluga i naslovi staju, a jedan naslov u iskustvu bio je preširok za mali telefon, pa je uz odobrenje vlasnika zamenjen kraćim izrazom koji može da se prelomi. Test koji poredi ključeve sada pokriva sva tri jezika. Vlasnik je usput prijavio spam koji stiže preko kontakt forme na produkciji, pa su obrazac tih poruka i predlozi zaštite zapisani za korak kontakt forma i čekaju njegovu potvrdu. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je pregledao sajt i potvrdio da je sve u redu.

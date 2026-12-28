@@ -2,8 +2,9 @@ import { describe, it, expect } from "vitest";
 
 import en from "./en.json";
 import sr from "./sr.json";
+import ru from "./ru.json";
 
-const locales = { en, sr };
+const locales = { en, sr, ru };
 
 // every key path; arrays contribute one path per element, so their lengths are compared too
 function keyPaths(value, prefix = "") {
