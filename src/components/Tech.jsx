@@ -1,7 +1,7 @@
 import { BallCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../allText/technologies";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 
 function Tech() {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -21,9 +21,11 @@ function Tech() {
             <div
               title={`Uzelac Light ${technology.name}`}
               key={technology.name}
-              className="w-28 h-28"
+              className="relative w-28 h-28"
             >
-              <BallCanvas icon={technology.icon} />
+              <Suspense fallback={null}>
+                <BallCanvas icon={technology.icon} />
+              </Suspense>
             </div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { Suspense, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { useTranslation } from "react-i18next";
@@ -104,9 +104,11 @@ function Contact() {
         {/* earth canvas for floating planet */}
         <motion.div
           variants={slideIn("right", "tween", 0.2, 1)}
-          className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
+          className="relative xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
         >
-          <EarthCanvas />
+          <Suspense fallback={null}>
+            <EarthCanvas />
+          </Suspense>
         </motion.div>
       </div>
       {showPopUp && <ContactPopUp text={textPopUp} setShowPopUp={setShowPopUp} />}

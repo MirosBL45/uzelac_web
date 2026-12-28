@@ -1,56 +1,61 @@
-# Current Feature: 05 — Ruski prevod
+# Current Feature: 06 — 3D: učitavanje, lopte, dodir i kompresija
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/ruski-prevod` iz `develop`-a; `master` netaknut
-2. `src/locales/ru.json` (novo): isti ključevi kao `en.json`, sve vrednosti na ruskom (ćirilica), prevod iz engleske verzije, prirodan i profesionalan ton
-3. Imena ljudi, firmi, brendova, mesta održavanja, događaja i emisija ostaju latinicom, tačno kako su u engleskoj verziji (npr. Radomir Papović, SkyMusic, KVANT, Belgrade Tower, Belgrade Arena, Radio Mileva, u footer-u „Miroslav Jovic"); opšte reči oko njih se prevode, a gradovi i države u opisima pišu se na ruskom
-4. Na ruskom su i: meseci i „Present" u datumima iskustva, tagovi projekata, `meta.title`, skriveni popup (`hidden.*`: naslov, tekst, dugme)
-5. `language`: `change` = „Сменить язык"; nazivi „English", „Srpski", „Русский" isti u svim jezicima — ključ `language.ru` dodaje se i u `en.json` i u `sr.json`
-6. `src/i18n/index.js`: ruski u resursima i u `SUPPORTED_LANGUAGES` (`["en", "sr", "ru"]`); `?lang=ru` radi i pamti se; `<html lang="ru">` i ruski naslov taba kad je izabran ruski; posle refresh-a i dalje ruski
-7. Izbor jezika: desktop panel prikazuje dva preostala jezika (EN: SR i RU; SR: EN i RU; RU: EN i SR); mobilni meni prikazuje „EN", „SR", „RU" jedan ispod drugog
-8. Tekstovi koji su samo na engleskom (`alt`/`title` bez prevoda) ostaju samo na engleskom i za ruski
-9. Test parnosti u `src/locales/locales.test.js` proširen na `ru`: isti skup ključeva, iste dužine nizova, nijedna prazna vrednost
-10. Provera rasporeda na ruskom na 375, 768 i 1440 px, a meni i na 900 i 960 px; za svako mesto gde raspored pukne (dugmad, meni, kartice usluga): tačno gde, predlog najmanje korekcije, upis tek posle odobrenja vlasnika
-11. Ćirilica se prikazuje Montserrat-om, ne fallback fontom (DevTools → Computed `font-family` na ruskom naslovu)
-12. Vlasnik prođe sajt na ruskom na 375, 768 i 1440 px; imena ljudi i firmi su latinicom
-13. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
-14. Pre ruskog prevoda: naduvani izrazi u srpskom i engleskom zamenjuju se jednostavnijim, samo stavke koje je vlasnik odobrio (spisak u Notes, stavka 11), u posebnom commit-u na istoj grani
+1. Grana `feature/3d` iz `develop`-a; `master` netaknut
+2. Četiri koraka, svaki u posebnom commit-u; posle svakog vlasnik poredi sa uzilight.com pre prelaska na sledeći
+3. **Korak 1 — učitavanje:**
+    1. `ComputersCanvas`, `EarthCanvas`, `StarsCanvas` i canvas lopti preko `React.lazy` + `Suspense`; three.js i R3F u posebnom chunk-u; tekst i meni se prikazuju pre 3D-a, bez pomeranja rasporeda kad se 3D učita
+    2. Računar: odbrojavanje do 100% vidljivo dok se model ne pojavi, bez praznog prostora
+    3. Spinner u `Loader.jsx` radi (`canvas-load` → `canvas-loader`); procenat i njegov stil ostaju
+    4. Loader bez drei `Html`, isti položaj, z-index i izgled; greške `Node.removeChild` i „synchronously unmount a root" više se ne javljaju
+    5. `preserveDrawingBuffer` uklonjen iz `Ball.jsx`, `Computers.jsx` i `Earth.jsx`, samo ako se ništa vidljivo ne menja
+    6. NaN upozorenje iz `Stars.jsx` rešeno bez promene izgleda
+    7. `Computers.jsx`: početna vrednost `isMobile` kroz `useState`, bez `setIsMobile` u effect-u i bez `eslint-disable` komentara
+    8. Prijavljene veličine glavnog i 3D chunk-a (pre: jedan chunk 1,22 MB, 362 KB gzip)
+4. **Korak 2 — lopte u jednom canvas-u (uređaji sa mišem):** svih pet uslova jednakosti važi: isti izgled; prevlačenje okreće samo tu loptu; lopte stoje dok se ništa ne dešava, a pri skrolu pređu u novu poziciju; isti tooltip i kursor; isti raspored iznad 650 px. Ako bilo koji uslov ne može da se ispuni, vraća se 13 canvas-a, na mobilnom ostaju sličice i to se javi vlasniku
+5. **Korak 3 — uređaji na dodir** (`(hover: none) and (pointer: coarse)`, hook `src/hooks/useIsTouchDevice.js`):
+    1. Skrol stranice radi preko lopti, planete i računara
+    2. Lopte se vrte dok traje skrol, svaka oko svoje nasumične ose; nova osa posle pauze od bar 300 ms; staju za oko 2 s; kadar se iscrtava samo dok se vrte
+    3. Matematika vrćenja u `src/utils/ballSpin.js`, sa testovima
+    4. Do 650 px 3D lopte (`w-28 h-28`) umesto sličica, ako je korak 2 uspeo i ako rade na vlasnikovom telefonu; inače ostaju sličice
+    5. Planeta se sama okreće istom brzinom i u istom smeru kao danas, bez okretanja prstom
+    6. Računar na tabletima stoji u istom položaju kao danas; komentari u `ComputersCanvas` ostaju
+    7. `resize` listener u `Tech.jsx` se više ne skida i ne kači pri svakom render-u
+6. **Korak 4 — kompresija modela:** Meshopt + WebP (kvalitet 90) preko `npx @gltf-transform/cli`, bez `simplify`, bez `resize`, bez Draco; `scene.glb` u oba foldera; ako vlasnik vidi razliku: WebP 95, pa samo Meshopt, pa originali. Stari fajlovi se brišu tek posle odobrenja, `license.txt` ostaje; prijavljene veličine pre i posle
+7. Tilt kartica, timeline i animacije sekcija se ne diraju
+8. Vlasnik proveri desktop (768 i 1440 px) i svoj telefon (`npm run dev -- --host`)
+9. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Odluke vlasnika (05.11.2026.): ruski prevodi Claude Code, bez pregleda vlasnika; imena ljudi i firmi latinicom; skriveni popup dobija ruski tekst
-2. Izgled se ne menja; u engleskom i srpskom se menjaju samo odobrene stavke iz tačke 11 i dodaje se ključ `language.ru` (odluka vlasnika 27.12.2026., odstupanje od feature fajla)
-3. `LanguageSwitcher.jsx` i `Navbar.jsx` već prave listu iz `SUPPORTED_LANGUAGES`, pa ruski ulazi u oba menija bez izmene komponenti
-4. Kartice usluga su najosetljivije: najduža srpska reč („Multisenzorna") već zauzima 149 od 154 px, a ruska „Мультисенсорные" je duža — širina se meri pri izboru prevoda
-5. Meni na 900 px ima rezervu od 43 px (SR) i 49 px (EN); ruske stavke treba da budu kratke
-6. Kartice projekata i preporuka pre otvaranja prikazuju prvu rečenicu, do prve „. " — u ruskom tekstu ne koristiti skraćenice sa tačkom i razmakom (npr. „г. ") u prvoj rečenici
-7. `testimonials.in` i `company` čine jedan red („Gaffer in Film Industry"), pa ruski oblik firme mora da se slaže sa predlogom „в"
-8. Font sa ćirilicom je uveden u 04; paket sadrži podskupove `cyrillic` i `cyrillic-ext`
-9. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 04 preimenovan u `04-font-montserrat-done.md` i ispravljene reference u `05-ruski-prevod.md`; ulaze u commit ovog feature-a
-10. Reference: `context/project-overview.md` (poglavlje 8), `context/features/02-i18n-done.md`, `context/features/04-font-montserrat-done.md`, `context/features/05-ruski-prevod.md`
-11. Zamene naduvanih izraza (27.12.2026.):
-    1. Odobreno, SR i EN: „Multisenzorna iskustva" → „Svetlo, zvuk i slika" (EN „Light, Sound and Visuals"); „Laserski pejzaži" → „Laserski efekti" (EN „Laser Effects"); „Vizuelna priča" → „Priča kroz svetlo" (EN „Storytelling with Light")
-    2. Odobreno, SR (uvod): „specijalizovao sam se za stvaranje prelepih čulnih iskustava" → „bavim se stvaranjem doživljaja koji se pamte"; poslednja rečenica → „Vremenom sam počeo da radim i na filmu, gde svetlom pomažem da se ispriča priča."
-    3. Odobreno, SR (iskustvo, SoundRay): „kako bi se očuvao integritet opreme" → „kako bi oprema ostala ispravna"
-    4. Odobreno, SR (projekti, opis sekcije): „pružam dubinu i dimenziju svakom ambijentu" → „svakom prostoru dajem dubinu"; „postavljajući temelje za potpuno uranjanje publike u događaj" → „pa je publika potpuno uvučena u događaj"
-    5. Odobreno, SR (Radio Mileva): „održavati konzistentnost svetlosnog stila" → „održati isti stil svetla"
-    6. Ostaje kako jeste (SR i EN): White Sensation „Moja uloga je obuhvatala aspekte svetlosnih sistema.", Expo Dubai „Moje odgovornosti su obuhvatile…", Arena „Kroz tehničku ekspertizu…"; preporuke se ne diraju jer su izjave drugih ljudi
-    7. Odobreno, hero podnaslov (prelom reda ostaje posle prvog zareza): SR „Stvaram TRENUTKE za pamćenje uz pravo SVETLO, odličan ZVUK i upečatljivu SLIKU"; EN „I create MOMENTS to remember with the right LIGHTING, great SOUND and striking VISUALS"
-    8. Odobreno, EN (uvod): „I specialize in crafting captivating sensory experiences" → „I create experiences people remember"; poslednja rečenica → „Over time, I also started working in film, where I use light to help tell the story."
-    9. Odobreno, EN (iskustvo, SoundRay): „implementing measures to preserve the integrity of the equipment" → „taking measures to keep the equipment in good condition"
-    10. Odobreno, EN (projekti, opis sekcije): „I provide depth and dimension to any environment" → „I give depth to any space"; „laying the foundation for the total immersion of the audience in the event" → „drawing the audience fully into the event"
-    11. Odobreno, EN (Radio Mileva): „maintain the consistency of the lighting style" → „keep the same lighting style"
+1. Odluke vlasnika (05.11.2026.): sav 3D i svi efekti ostaju; jedan canvas za lopte samo ako se ništa ne razlikuje; kompresija samo ako ništa ne pokvari; poređenje radi vlasnik svojim okom, bez alata za screenshot-ove
+2. Odluke vlasnika (28.12.2026.):
+    1. Dok se 3D chunk učitava, samo računar kao fallback ima isti spinner i „0.00%" na istom mestu; ostale scene imaju `null`
+    2. Umesto drei `View` pravi se mala sopstvena zamena po istom principu (jedan canvas preko sekcije, svaka lopta u svom isečku), jer `View` iz 10.7.9 ne radi sa takvim canvas-om (stavka 3)
+    3. Komentar „// Set the initial value of the `isMobile` state variable" u `Computers.jsx` premešta se uz `useState`
+3. drei `View` poredi položaj lopte na ekranu (`top`) sa visinom canvas-a, pa pretpostavlja canvas preko celog ekrana: kad je sekcija niže na ekranu, lopte se ne bi iscrtale. Položaj canvas-a R3F osvežava tek 50 ms posle skrola, pa bi lopte na dodir kasnile za stranicom
+4. U jednom canvas-u svaki kadar iscrtava sve lopte, a `Float` se pomera sa svakim kadrom: prevlačenje jedne lopte pomeralo bi i ostale. Zato se `Float` ostalih lopti zadržava dok se jedna prevlači
+5. Bez `OrbitControls` kamera mora ručno da se postavi: danas ih `minPolarAngle`/`maxPolarAngle` spuštaju na visinu 0, pa računar i planeta ne bi izgledali isto sa početnim položajima `[20, 3, 5]` i `[-4, 3, 6]`
+6. Planeta se okreće po kadru, ne po vremenu (`autoRotateSpeed` 2: krug za 30 s na 60 Hz, brže na ekranima sa više Hz); ovo ostaje kao danas. drei koristi `OrbitControls` iz `three-stdlib`, i on postavlja `touch-action: none`
+7. Procenat u loader-u je zajednički za sve 3D fajlove na stranici (drei `useProgress`), ne samo za računar
+8. NaN: `Stars.jsx` pravi niz od 5000 brojeva, a 5000 nije deljivo sa 3
+9. Kompresija: `useGLTF` sam postavlja Meshopt dekoder; loader podržava `EXT_meshopt_compression`, `EXT_texture_webp` i `KHR_mesh_quantization`, pa izlaz mora da koristi baš njih. Računar ima 53 fajla bez licence (feature fajl navodi 52), planeta 4
+10. `src/hooks/` već postoji od 01 (`useTilt.js`)
+11. `THREE.Clock` upozorenje dolazi iz `@react-three/fiber` i ne može da se ukloni iz koda projekta
+12. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 05 preimenovan u `05-ruski-prevod-done.md` i dopunjen `06-3d.md`; ulaze u commit ovog feature-a
+13. Korak 1, izmereno (28.12.2026.): JS pre 1.575 KB (463 KB gzip) u jednom fajlu; posle glavni 548 KB (188 KB gzip), a 3D odvojeno, najveći fajl 920 KB (243 KB gzip) i još oko 100 KB u manjim. Ako se 3D fajl ne preuzme, prazna ostaje samo ta scena, a ostatak stranice radi
+14. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
 
 ## History
 
