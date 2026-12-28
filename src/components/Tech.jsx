@@ -1,9 +1,11 @@
 import { BallsCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../allText/technologies";
+import useIsTouchDevice from "../hooks/useIsTouchDevice";
 import { Suspense, useState, useEffect } from "react";
 
 function Tech() {
+  const isTouchDevice = useIsTouchDevice();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -11,11 +13,11 @@ function Tech() {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  });
+  }, []);
 
   return (
     <>
-      {windowWidth > 650 ? (
+      {windowWidth > 650 || isTouchDevice ? (
         <Suspense
           fallback={
             // Empty tiles keep the page height until the balls are loaded

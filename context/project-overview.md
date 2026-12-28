@@ -90,7 +90,7 @@ Sajt je jedna stranica (`/`), bez ruta. Redosled u `src/App.jsx`:
 | Hero | `Hero.jsx` + `canvas/Computers.jsx` | — | 3D računar iznad 650 px; ispod 650 px slika `dance_arena.webp` |
 | Uvod | `About.jsx` + `ServiceCard.jsx` | `#about` | 4 kartice sa tilt-om |
 | Iskustvo | `Experience.jsx` + `ExpirienceCard.jsx` | `#work` | vertikalni timeline |
-| Oprema | `Tech.jsx` + `canvas/Ball.jsx` | — | 13 3D lopti iznad 650 px; ispod 650 px sličice (od 06 i lopte, ako uspe jedan canvas) |
+| Oprema | `Tech.jsx` + `canvas/BallsCanvas.jsx` | — | 13 3D lopti u jednom canvas-u (od 06), i na telefonu; sličice samo do 650 px na uređaju sa mišem |
 | Projekti | `Works.jsx` + `ProjectCard.jsx` | `#projects` | 7 kartica; tilt od 550 px (`mdms`) |
 | Preporuke | `Feedbacks.jsx` + `FeedbackCard.jsx` | `#feedbacks` | 3 kartice |
 | Kontakt | `Contact.jsx` + `canvas/Earth.jsx` | `#contact` | forma (EmailJS) i 3D planeta; zvezde u pozadini (`canvas/Stars.jsx`) |
@@ -124,10 +124,10 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 - **Sve ostaje** (odluka vlasnika): računar u hero-u, planeta i zvezde u kontaktu, 13 lopti, tilt na karticama usluga i projekata, framer-motion animacije sekcija, timeline
 - Sadašnje ponašanje lopti (provereno u Chrome-u 05.11.2026): dok se ništa ne dešava lopta stoji; pri skrolu se kadar ponovo iscrta (lopta pređe u novu `Float` poziciju); prevlačenjem mišem se okreće. Isto važi posle svih izmena na uređajima sa mišem
 - Tilt vrednosti (ostaju tačno): kartice projekata `max 45, scale 1, speed 450`; kartice usluga rade sa podrazumevanim vrednostima react-tilt-a `max 35, scale 1.1, speed 1000, perspective 1000, easing cubic-bezier(.03,.98,.52,.99)` (njihov `options` je stavljen na `div` i ne utiče na tilt — tako ostaje i posle zamene biblioteke)
-- Mobilni (do 650 px): računar ostaje slika; planeta i zvezde ostaju 3D; lopte postaju 3D samo ako uspe jedan canvas (od 06), inače ostaju sličice
-- Uređaji na dodir (telefoni i tableti, od 06): prevlačenje preko canvas-a je isključeno da bi skrol radio; planeta se i dalje sama okreće, računar (tableti) stoji u istom položaju; lopte se same vrte dok traje skrol — svaka u svom nasumičnom pravcu, nov pravac pri svakom novom skrolu, usporavaju i staju za oko 2 s posle skrola
+- Mobilni (do 650 px): računar ostaje slika; planeta, zvezde i lopte su 3D (lopte od 06)
+- Uređaji na dodir (telefoni i tableti, od 06): potez prstom gore-dole skroluje stranicu i preko 3D scena, a lopte i računar tada miruju; potez levo-desno okreće loptu preko koje ide, planetu ili računar (tableti). Brz potez zavrti loptu i ona se za oko 1,5 s zaustavi sa sličicom napred, a posle sporog ostaje kako je okrenuta. Planeta se i dalje sama okreće
 - Uređaji sa mišem: sve ostaje kao danas (prevlačenje okreće lopte, računar i planetu)
-- Lopte: jedan canvas sa drei `View` umesto 13 (od 06), samo ako izgled i ponašanje ostanu isti; inače ostaje 13 canvas-a (granica od ~16 WebGL konteksta u Chrome-u ostaje)
+- Lopte: jedan canvas umesto 13 (od 06), sa sopstvenom zamenom za drei `View` (`BallsCanvas.jsx`, `BallView.jsx`), jer `View` traži canvas preko celog ekrana; stranica ima 4 WebGL konteksta umesto 16
 - Kompresija modela (06): Meshopt + WebP teksture, bez pojednostavljivanja geometrije; stari fajlovi se menjaju tek kad vlasnik odobri poređenje
 - Lazy učitavanje 3D-a posle teksta (06); loader spinner radi (06)
 - CC-BY 4.0 kredit za oba modela je u HTML-u, vizuelno sakriven (od 08)

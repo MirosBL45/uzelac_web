@@ -1,9 +1,11 @@
 import { useCallback, useRef, useState } from "react";
 import { PerspectiveCamera, Scene } from "three";
 import { createPortal, useFrame } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
 
+import useFlickSpin from "../../hooks/useFlickSpin";
+import useIsTouchDevice from "../../hooks/useIsTouchDevice";
 import Ball from "./Ball";
+import SceneControls from "./SceneControls";
 import SceneReady from "./SceneReady";
 
 function createView() {
@@ -25,18 +27,22 @@ function createView() {
 // One ball with its own scene, camera and clock, drawn into the part of the shared canvas
 // that lies under its tile
 function BallView({ name, icon, tile, onReady }) {
+  const isTouchDevice = useIsTouchDevice();
   const [view] = useState(createView);
+  const { startSpin, stopSpin } = useFlickSpin(view.state.camera);
   const isMoved = useRef(true);
   const lastSize = useRef(null);
   const handleReady = useCallback(() => onReady(name), [name, onReady]);
 
   // Every frame draws all balls, but a ball floats on only when it is dragged itself or after
   // a scroll or resize (a new `size`). Otherwise dragging one ball would move the others too.
+  // On touch devices it does not float at all: there only the finger moves a ball.
   useFrame(({ clock, size }) => {
-    if (!isMoved.current && lastSize.current === size) return;
+    const isFirstFrame = lastSize.current === null;
+    const hasMoved = isMoved.current || lastSize.current !== size;
     isMoved.current = false;
     lastSize.current = size;
-    view.setTime(clock.elapsedTime);
+    if (isFirstFrame || (hasMoved && !isTouchDevice)) view.setTime(clock.elapsedTime);
   }, -2);
 
   // A positive priority turns off the automatic render of the shared canvas
@@ -52,9 +58,11 @@ function BallView({ name, icon, tile, onReady }) {
 
   return createPortal(
     <>
-      <OrbitControls
+      <SceneControls
         domElement={tile}
         enableZoom={false}
+        onTouch={stopSpin}
+        onFlick={startSpin}
         onChange={() => {
           isMoved.current = true;
         }}

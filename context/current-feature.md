@@ -24,12 +24,14 @@ In Progress
 4. **Korak 2 — lopte u jednom canvas-u (uređaji sa mišem):** svih pet uslova jednakosti važi: isti izgled; prevlačenje okreće samo tu loptu; lopte stoje dok se ništa ne dešava, a pri skrolu pređu u novu poziciju; isti tooltip i kursor; isti raspored iznad 650 px. Ako bilo koji uslov ne može da se ispuni, vraća se 13 canvas-a, na mobilnom ostaju sličice i to se javi vlasniku
 5. **Korak 3 — uređaji na dodir** (`(hover: none) and (pointer: coarse)`, hook `src/hooks/useIsTouchDevice.js`):
     1. Skrol stranice radi preko lopti, planete i računara
-    2. Lopte se vrte dok traje skrol, svaka oko svoje nasumične ose; nova osa posle pauze od bar 300 ms; staju za oko 2 s; kadar se iscrtava samo dok se vrte
-    3. Matematika vrćenja u `src/utils/ballSpin.js`, sa testovima
+    2. Potez prstom levo-desno okreće samo loptu preko koje ide; potez gore-dole skroluje stranicu; pri skrolu lopte miruju
+    3. Odluka da li je potez za okretanje ili za skrol u `src/utils/swipe.js`, sa testovima
     4. Do 650 px 3D lopte (`w-28 h-28`) umesto sličica, ako je korak 2 uspeo i ako rade na vlasnikovom telefonu; inače ostaju sličice
-    5. Planeta se sama okreće istom brzinom i u istom smeru kao danas, bez okretanja prstom
-    6. Računar na tabletima stoji u istom položaju kao danas; komentari u `ComputersCanvas` ostaju
+    5. Planeta se sama okreće istom brzinom i u istom smeru kao danas, a potez levo-desno je okreće prstom
+    6. Računar na tabletima stoji u istom položaju kao danas, a potez levo-desno ga okreće; komentari u `ComputersCanvas` ostaju
     7. `resize` listener u `Tech.jsx` se više ne skida i ne kači pri svakom render-u
+    8. Brz potez prstom levo-desno zavrti loptu, i ona se zaustavi u početnom položaju, sa sličicom napred; posle sporog poteza lopta ostaje kako je okrenuta. Računica je u `src/utils/flickSpin.js`, sa testovima
+    9. Klik na logo sklanja sidro sekcije iz adrese (`#work`), a `?lang=` ostaje
 6. **Korak 4 — kompresija modela:** Meshopt + WebP (kvalitet 90) preko `npx @gltf-transform/cli`, bez `simplify`, bez `resize`, bez Draco; `scene.glb` u oba foldera; ako vlasnik vidi razliku: WebP 95, pa samo Meshopt, pa originali. Stari fajlovi se brišu tek posle odobrenja, `license.txt` ostaje; prijavljene veličine pre i posle
 7. Tilt kartica, timeline i animacije sekcija se ne diraju
 8. Vlasnik proveri desktop (768 i 1440 px) i svoj telefon (`npm run dev -- --host`)
@@ -56,7 +58,10 @@ In Progress
 12. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 05 preimenovan u `05-ruski-prevod-done.md` i dopunjen `06-3d.md`; ulaze u commit ovog feature-a
 13. Korak 1, izmereno (28.12.2026.): JS pre 1.575 KB (463 KB gzip) u jednom fajlu; posle glavni 548 KB (188 KB gzip), a 3D odvojeno, najveći fajl 920 KB (243 KB gzip) i još oko 100 KB u manjim. Ako se 3D fajl ne preuzme, prazna ostaje samo ta scena, a ostatak stranice radi
 14. Korak 2, izmereno (28.12.2026.): 13 canvas-a i jedan canvas upoređeni po brojevima koje šalju WebGL-u; svih pet uslova jednakosti važi (raspored proveren na 680, 768, 1001, 1100 i 1440 px). Stranica sada ima 4 WebGL konteksta umesto 16
-15. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
+15. Korak 3, promena posle prvog testa na vlasnikovom telefonu: vrćenje lopti pri skrolu nije dobro, a lopte i planeta treba da reaguju na prst. Zato je vrćenje izbačeno, a potez levo-desno okreće loptu, planetu i računar (odstupanje od odluka 4 i 6 iz feature fajla). `OrbitControls` ostaje i na dodir, pa kamera ne mora ručno da se postavlja (stavka 5)
+16. Korak 3, izmereno u Chrome-u sa simuliranim dodirom (29.12.2026.): potez levo-desno okreće samo tu loptu, planetu i računar, a stranica stoji; potez gore-dole skroluje stranicu, a lopte i računar miruju; brzina planete ista kao pre. Sličice ostaju samo za prozor do 650 px na uređaju sa mišem. Vlasnik je ovo proverio na svom telefonu i radi dobro
+17. Korak 3, dodato na zahtev vlasnika (29.12.2026.): brz potez koji zavrti loptu i logo koji sklanja sidro iz adrese. Brz je potez od 0,5 px/ms naviše u trenutku puštanja; lopta se okrene od pola do jednog i po kruga za oko 1,5 s, a prst na lopti je zaustavlja. Važi samo za prst, miš ostaje kao danas. Izmereno u Chrome-u sa simuliranim dodirom, a vlasnik je potvrdio da radi dobro. Sa ponašanjem na dodir usklađeni su `project-overview.md`, `coding-standards.md`, `bitne-stvari.md` i stavka o loptama u `09-pristupacnost-i-sitni-bagovi.md`
+18. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
 
 ## History
 

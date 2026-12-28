@@ -37,10 +37,10 @@ Ovde idu samo ultrakratke teze — jedna odluka ili savet po redu, bez objašnja
 - Sav 3D i svi efekti MORAJU da ostanu
 - Kompresija samo ako ništa ne pokvari; prioritet je da sve ostane, i po cenu MB
 - Poređenje pre/posle radi vlasnik svojim okom (bez Playwright-a)
-- Lopte u jednom canvas-u (`View`) samo ako sve ostane isto; inače 13 canvas-a
-- Lopte i na mobilnom ako uspe jedan canvas; inače sličice
-- Uređaji na dodir: lopte se same vrte dok traje skrol, nov nasumičan pravac pri svakom skrolu, staju za ~2 s
-- Uređaji na dodir: bez prevlačenja preko planete i računara; planeta se i dalje sama okreće
+- Lopte su u jednom canvas-u, i na mobilnom
+- Uređaji na dodir: potez gore-dole skroluje stranicu, levo-desno okreće loptu, planetu i računar
+- Uređaji na dodir: brz potez zavrti loptu i ona stane sa sličicom napred; posle sporog ostaje kako je okrenuta
+- Uređaji na dodir: lopte miruju pri skrolu; planeta se i dalje sama okreće
 - Uređaji sa mišem: sve kao danas
 - Tilt vrednosti ostaju tačno (projekti 45/1/450, usluge podrazumevane 35/1.1/1000)
 - Računar na mobilnom ostaje slika; planeta i zvezde ostaju i na mobilnom
