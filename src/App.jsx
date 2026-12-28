@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import {
   About,
   Contact,
@@ -26,7 +28,9 @@ function App() {
       <Feedbacks />
       <div className="relative z-0">
         <Contact />
-        <StarsCanvas />
+        <Suspense fallback={null}>
+          <StarsCanvas />
+        </Suspense>
         <Footer />
       </div>
       <ButtonHidden />

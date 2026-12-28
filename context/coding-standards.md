@@ -61,8 +61,8 @@
 - `three` + `@react-three/fiber` + `@react-three/drei` + `maath`; komponente su u `src/components/canvas/` (`Computers.jsx`, `Ball.jsx`, `Earth.jsx`, `Stars.jsx`), loader u `src/components/Loader.jsx`
 - **Sve 3D scene i svi efekti ostaju** (odluka vlasnika). Izmene su dozvoljene samo ako izgled i ponašanje ostanu isti; vlasnik poredi i odobrava
 - `frameloop="demand"` ostaje gde je i sada: lopta i računar se iscrtavaju samo kad ima razloga (prevlačenje, skrol, promena veličine) — to je deo sadašnjeg izgleda (lopte ne lebde same dok se ništa ne dešava)
-- Modeli u `public/`: kompresija samo sa Meshopt (dekoder dolazi uz three/drei, bez CDN-a) i WebP teksturama, bez pojednostavljivanja geometrije; Draco se ne koristi (traži dekoder sa Google CDN-a)
-- Uređaji na dodir (`(hover: none) and (pointer: coarse)`, od feature-a 06): bez prevlačenja preko canvas-a (skrol stranice mora da radi), ponašanje po poglavlju 9 u project-overview.md
+- Modeli u `public/`: kompresija samo sa Meshopt (dekoder dolazi uz three/drei, bez CDN-a) i WebP teksturama, bez pojednostavljivanja geometrije; Draco se ne koristi (traži dekoder sa Google CDN-a). Učitavaju se hook-om `useModel`; kad se model zameni, u `src/utils/models.js` se upisuje nova veličina fajla (test javlja ako se ne poklapa)
+- Uređaji na dodir (od feature-a 06): scena koja se prevlači koristi `SceneControls` umesto drei `OrbitControls`, da bi skrol stranice radio i preko nje; ponašanje po poglavlju 9 u project-overview.md. Hook `useIsTouchDevice` (`(hover: none) and (pointer: coarse)`) služi za razlike između dodira i miša
 - Licence modela (`public/desktop_pc/license.txt`, `public/planet/license.txt`) ostaju u repou
 
 ## Styling — Tailwind CSS 3.4

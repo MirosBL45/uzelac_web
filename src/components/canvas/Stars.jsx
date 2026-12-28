@@ -6,7 +6,8 @@ import * as random from "maath/random";
 function Stars(props) {
   const ref = useRef();
 
-  const sphere = random.inSphere(new Float32Array(5000), { radius: 1.2 });
+  // 1666 stars with 3 coordinates each: the length must be divisible by 3
+  const sphere = random.inSphere(new Float32Array(1666 * 3), { radius: 1.2 });
   useFrame((state, delta) => {
     ref.current.rotation.x -= delta / 10;
     ref.current.rotation.y -= delta / 15;

@@ -1,11 +1,15 @@
 import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
 
-import CanvasLoader from "../Loader";
+import ModelLoader from "./ModelLoader";
+import SceneControls from "./SceneControls";
+import SceneReady from "./SceneReady";
+import { useModel } from "../../hooks/useModel";
+import { COMPUTER_MODEL } from "../../utils/models";
 
 function Computers({ isMobile }) {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  const computer = useModel(COMPUTER_MODEL);
 
   return (
     <mesh>
@@ -32,16 +36,15 @@ function Computers({ isMobile }) {
 
 function ComputersCanvas() {
   // check size of screen and then use it for 3D model
-  const [isMobile, setIsMobile] = useState(false);
+  // Set the initial value of the `isMobile` state variable
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 500px)").matches);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener("resize", handleResize);
     // Add a listener for changes to the screen size
     const mediaQuery = window.matchMedia("(max-width: 500px)");
-    // Set the initial value of the `isMobile` state variable
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsMobile(mediaQuery.matches);
     // Define a callback function to handle changes to the media query
     const handleMediaQueryChange = (e) => setIsMobile(e.matches);
     // Add the callback function as a listener for changes to the media query
@@ -56,24 +59,27 @@ function ComputersCanvas() {
   return (
     <>
       {windowWidth > 650 && (
-        <Canvas
-          className="cursor-pointer"
-          frameloop="demand"
-          shadows="percentage"
-          camera={{ position: [20, 3, 5], fov: 25 }}
-          gl={{ preserveDrawingBuffer: true }}
-          title="Uzelac Light"
-        >
-          <Suspense fallback={<CanvasLoader />}>
-            <OrbitControls
-              enableZoom={false}
-              maxPolarAngle={Math.PI / 2}
-              minPolarAngle={Math.PI / 2}
-            />
-            <Computers isMobile={isMobile} />
-          </Suspense>
-          <Preload all />
-        </Canvas>
+        <>
+          <Canvas
+            className="cursor-pointer"
+            frameloop="demand"
+            shadows="percentage"
+            camera={{ position: [20, 3, 5], fov: 25 }}
+            title="Uzelac Light"
+          >
+            <Suspense fallback={null}>
+              <SceneControls
+                enableZoom={false}
+                maxPolarAngle={Math.PI / 2}
+                minPolarAngle={Math.PI / 2}
+              />
+              <Computers isMobile={isMobile} />
+              <SceneReady onReady={setReady} />
+            </Suspense>
+            <Preload all />
+          </Canvas>
+          {!ready && <ModelLoader model={COMPUTER_MODEL} />}
+        </>
       )}
     </>
   );
