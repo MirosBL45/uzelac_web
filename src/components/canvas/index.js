@@ -4,8 +4,8 @@ import { lazy } from "react";
 const lazyScene = (load) => lazy(() => load().catch(() => ({ default: () => null })));
 
 const EarthCanvas = lazyScene(() => import("./Earth"));
-const BallCanvas = lazyScene(() => import("./Ball"));
+const BallsCanvas = lazyScene(() => import("./BallsCanvas"));
 const ComputersCanvas = lazyScene(() => import("./Computers"));
 const StarsCanvas = lazyScene(() => import("./Stars"));
 
-export { EarthCanvas, BallCanvas, ComputersCanvas, StarsCanvas };
+export { EarthCanvas, BallsCanvas, ComputersCanvas, StarsCanvas };

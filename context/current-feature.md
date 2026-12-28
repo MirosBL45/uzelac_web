@@ -55,7 +55,8 @@ In Progress
 11. `THREE.Clock` upozorenje dolazi iz `@react-three/fiber` i ne može da se ukloni iz koda projekta
 12. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 05 preimenovan u `05-ruski-prevod-done.md` i dopunjen `06-3d.md`; ulaze u commit ovog feature-a
 13. Korak 1, izmereno (28.12.2026.): JS pre 1.575 KB (463 KB gzip) u jednom fajlu; posle glavni 548 KB (188 KB gzip), a 3D odvojeno, najveći fajl 920 KB (243 KB gzip) i još oko 100 KB u manjim. Ako se 3D fajl ne preuzme, prazna ostaje samo ta scena, a ostatak stranice radi
-14. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
+14. Korak 2, izmereno (28.12.2026.): 13 canvas-a i jedan canvas upoređeni po brojevima koje šalju WebGL-u; svih pet uslova jednakosti važi (raspored proveren na 680, 768, 1001, 1100 i 1440 px). Stranica sada ima 4 WebGL konteksta umesto 16
+15. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
 
 ## History
 

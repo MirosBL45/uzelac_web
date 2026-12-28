@@ -1,4 +1,4 @@
-import { BallCanvas } from "./canvas";
+import { BallsCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../allText/technologies";
 import { Suspense, useState, useEffect } from "react";
@@ -16,19 +16,18 @@ function Tech() {
   return (
     <>
       {windowWidth > 650 ? (
-        <div className="flex flex-row flex-wrap justify-center gap-10">
-          {technologies.map((technology) => (
-            <div
-              title={`Uzelac Light ${technology.name}`}
-              key={technology.name}
-              className="relative w-28 h-28"
-            >
-              <Suspense fallback={null}>
-                <BallCanvas icon={technology.icon} />
-              </Suspense>
+        <Suspense
+          fallback={
+            // Empty tiles keep the page height until the balls are loaded
+            <div className="flex flex-row flex-wrap justify-center gap-10">
+              {technologies.map((technology) => (
+                <div key={technology.name} className="w-28 h-28" />
+              ))}
             </div>
-          ))}
-        </div>
+          }
+        >
+          <BallsCanvas />
+        </Suspense>
       ) : (
         <div className="flex flex-row flex-wrap justify-center gap-10">
           {technologies.map((technology) => (

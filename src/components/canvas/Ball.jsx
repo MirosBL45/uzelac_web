@@ -1,9 +1,4 @@
-import { Suspense, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Decal, Float, OrbitControls, Preload, useTexture } from "@react-three/drei";
-
-import SceneLoader from "./SceneLoader";
-import SceneReady from "./SceneReady";
+import { Decal, Float, useTexture } from "@react-three/drei";
 
 function Ball(props) {
   const [decal] = useTexture([props.imgUrl]);
@@ -27,22 +22,4 @@ function Ball(props) {
   );
 }
 
-function BallCanvas({ icon }) {
-  const [ready, setReady] = useState(false);
-
-  return (
-    <>
-      <Canvas className="cursor-pointer" frameloop="demand">
-        <Suspense fallback={null}>
-          <OrbitControls enableZoom={false} />
-          <Ball imgUrl={icon} />
-          <SceneReady onReady={setReady} />
-        </Suspense>
-        <Preload all />
-      </Canvas>
-      {!ready && <SceneLoader />}
-    </>
-  );
-}
-
-export default BallCanvas;
+export default Ball;
