@@ -28,6 +28,9 @@ function Navbar() {
             e.preventDefault();
             setActive("");
             window.scrollTo(0, 0);
+            // Remove the section from the URL (#work), but keep the language (?lang=ru)
+            const { pathname, search } = window.location;
+            window.history.replaceState(null, "", pathname + search);
           }}
         >
           <img
