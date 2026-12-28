@@ -1,13 +1,15 @@
 import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Preload, useGLTF } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
 
+import ModelLoader from "./ModelLoader";
 import SceneControls from "./SceneControls";
-import SceneLoader from "./SceneLoader";
 import SceneReady from "./SceneReady";
+import { useModel } from "../../hooks/useModel";
+import { COMPUTER_MODEL } from "../../utils/models";
 
 function Computers({ isMobile }) {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  const computer = useModel(COMPUTER_MODEL);
 
   return (
     <mesh>
@@ -76,7 +78,7 @@ function ComputersCanvas() {
             </Suspense>
             <Preload all />
           </Canvas>
-          {!ready && <SceneLoader />}
+          {!ready && <ModelLoader model={COMPUTER_MODEL} />}
         </>
       )}
     </>

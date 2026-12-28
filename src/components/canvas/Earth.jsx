@@ -1,13 +1,14 @@
 import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
 
+import ModelLoader from "./ModelLoader";
 import SceneControls from "./SceneControls";
-import SceneLoader from "./SceneLoader";
 import SceneReady from "./SceneReady";
+import { useModel } from "../../hooks/useModel";
+import { PLANET_MODEL } from "../../utils/models";
 
 function Earth() {
-  const earth = useGLTF("./planet/scene.gltf");
+  const earth = useModel(PLANET_MODEL);
 
   return <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />;
 }
@@ -33,7 +34,7 @@ function EarthCanvas() {
           <SceneReady onReady={setReady} />
         </Suspense>
       </Canvas>
-      {!ready && <SceneLoader />}
+      {!ready && <ModelLoader model={PLANET_MODEL} />}
     </>
   );
 }

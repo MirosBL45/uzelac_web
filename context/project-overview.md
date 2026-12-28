@@ -60,8 +60,8 @@ Pre implementacije svakog sloja proveriti aktuelnu dokumentaciju (verzije se men
 ```
 index.html                  # ulaz; sav <head> (title, meta, OG, ikonice)
 public/
-  desktop_pc/               # 3D model računara (gltf + bin + 50 tekstura, 17,2 MB) + license.txt
-  planet/                   # 3D model planete (3,0 MB) + license.txt
+  desktop_pc/               # 3D model računara (scene.glb, 6,2 MB) + license.txt
+  planet/                   # 3D model planete (scene.glb, 0,8 MB) + license.txt
   uzelac light 96 small logo.ico / .png   # sadašnji favicon (zamenjuje se u 08)
   uziLogo.png, uziLogo-small.svg          # neiskorišćene kopije (brišu se u 08)
 src/
@@ -128,7 +128,7 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 - Uređaji na dodir (telefoni i tableti, od 06): potez prstom gore-dole skroluje stranicu i preko 3D scena, a lopte i računar tada miruju; potez levo-desno okreće loptu preko koje ide, planetu ili računar (tableti). Brz potez zavrti loptu i ona se za oko 1,5 s zaustavi sa sličicom napred, a posle sporog ostaje kako je okrenuta. Planeta se i dalje sama okreće
 - Uređaji sa mišem: sve ostaje kao danas (prevlačenje okreće lopte, računar i planetu)
 - Lopte: jedan canvas umesto 13 (od 06), sa sopstvenom zamenom za drei `View` (`BallsCanvas.jsx`, `BallView.jsx`), jer `View` traži canvas preko celog ekrana; stranica ima 4 WebGL konteksta umesto 16
-- Kompresija modela (06): Meshopt + WebP teksture, bez pojednostavljivanja geometrije; stari fajlovi se menjaju tek kad vlasnik odobri poređenje
+- Modeli su kompresovani (06): Meshopt + WebP teksture, bez pojednostavljivanja geometrije; vlasnik je uporedio i odobrio, a stari fajlovi su u git istoriji
 - Lazy učitavanje 3D-a posle teksta (06); loader spinner radi (06)
 - CC-BY 4.0 kredit za oba modela je u HTML-u, vizuelno sakriven (od 08)
 
