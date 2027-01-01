@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 import { styles } from "../styles";
+import Loader from "./Loader";
 import { ComputersCanvas } from "./canvas";
 import danceArena from "../assets/images/dance_arena.webp";
 
@@ -30,7 +32,16 @@ function Hero() {
           </p>
         </header>
       </div>
-      <ComputersCanvas />
+      {/* up to 650px there is an image instead of the computer, so no loader there */}
+      <Suspense
+        fallback={
+          <div className="max-[650px]:hidden">
+            <Loader />
+          </div>
+        }
+      >
+        <ComputersCanvas />
+      </Suspense>
       <div className="onMobile">
         <img
           className="rounded-[20px]"

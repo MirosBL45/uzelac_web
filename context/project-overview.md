@@ -60,8 +60,8 @@ Pre implementacije svakog sloja proveriti aktuelnu dokumentaciju (verzije se men
 ```
 index.html                  # ulaz; sav <head> (title, meta, OG, ikonice)
 public/
-  desktop_pc/               # 3D model računara (gltf + bin + 50 tekstura, 17,2 MB) + license.txt
-  planet/                   # 3D model planete (3,0 MB) + license.txt
+  desktop_pc/               # 3D model računara (scene.glb, 6,2 MB) + license.txt
+  planet/                   # 3D model planete (scene.glb, 0,8 MB) + license.txt
   uzelac light 96 small logo.ico / .png   # sadašnji favicon (zamenjuje se u 08)
   uziLogo.png, uziLogo-small.svg          # neiskorišćene kopije (brišu se u 08)
 src/
@@ -90,7 +90,7 @@ Sajt je jedna stranica (`/`), bez ruta. Redosled u `src/App.jsx`:
 | Hero | `Hero.jsx` + `canvas/Computers.jsx` | — | 3D računar iznad 650 px; ispod 650 px slika `dance_arena.webp` |
 | Uvod | `About.jsx` + `ServiceCard.jsx` | `#about` | 4 kartice sa tilt-om |
 | Iskustvo | `Experience.jsx` + `ExpirienceCard.jsx` | `#work` | vertikalni timeline |
-| Oprema | `Tech.jsx` + `canvas/Ball.jsx` | — | 13 3D lopti iznad 650 px; ispod 650 px sličice (od 06 i lopte, ako uspe jedan canvas) |
+| Oprema | `Tech.jsx` + `canvas/BallsCanvas.jsx` | — | 13 3D lopti u jednom canvas-u (od 06), i na telefonu; sličice samo do 650 px na uređaju sa mišem |
 | Projekti | `Works.jsx` + `ProjectCard.jsx` | `#projects` | 7 kartica; tilt od 550 px (`mdms`) |
 | Preporuke | `Feedbacks.jsx` + `FeedbackCard.jsx` | `#feedbacks` | 3 kartice |
 | Kontakt | `Contact.jsx` + `canvas/Earth.jsx` | `#contact` | forma (EmailJS) i 3D planeta; zvezde u pozadini (`canvas/Stars.jsx`) |
@@ -124,11 +124,11 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 - **Sve ostaje** (odluka vlasnika): računar u hero-u, planeta i zvezde u kontaktu, 13 lopti, tilt na karticama usluga i projekata, framer-motion animacije sekcija, timeline
 - Sadašnje ponašanje lopti (provereno u Chrome-u 05.11.2026): dok se ništa ne dešava lopta stoji; pri skrolu se kadar ponovo iscrta (lopta pređe u novu `Float` poziciju); prevlačenjem mišem se okreće. Isto važi posle svih izmena na uređajima sa mišem
 - Tilt vrednosti (ostaju tačno): kartice projekata `max 45, scale 1, speed 450`; kartice usluga rade sa podrazumevanim vrednostima react-tilt-a `max 35, scale 1.1, speed 1000, perspective 1000, easing cubic-bezier(.03,.98,.52,.99)` (njihov `options` je stavljen na `div` i ne utiče na tilt — tako ostaje i posle zamene biblioteke)
-- Mobilni (do 650 px): računar ostaje slika; planeta i zvezde ostaju 3D; lopte postaju 3D samo ako uspe jedan canvas (od 06), inače ostaju sličice
-- Uređaji na dodir (telefoni i tableti, od 06): prevlačenje preko canvas-a je isključeno da bi skrol radio; planeta se i dalje sama okreće, računar (tableti) stoji u istom položaju; lopte se same vrte dok traje skrol — svaka u svom nasumičnom pravcu, nov pravac pri svakom novom skrolu, usporavaju i staju za oko 2 s posle skrola
+- Mobilni (do 650 px): računar ostaje slika; planeta, zvezde i lopte su 3D (lopte od 06)
+- Uređaji na dodir (telefoni i tableti, od 06): potez prstom gore-dole skroluje stranicu i preko 3D scena, a lopte i računar tada miruju; potez levo-desno okreće loptu preko koje ide, planetu ili računar (tableti). Brz potez zavrti loptu i ona se za oko 1,5 s zaustavi sa sličicom napred, a posle sporog ostaje kako je okrenuta. Planeta se i dalje sama okreće
 - Uređaji sa mišem: sve ostaje kao danas (prevlačenje okreće lopte, računar i planetu)
-- Lopte: jedan canvas sa drei `View` umesto 13 (od 06), samo ako izgled i ponašanje ostanu isti; inače ostaje 13 canvas-a (granica od ~16 WebGL konteksta u Chrome-u ostaje)
-- Kompresija modela (06): Meshopt + WebP teksture, bez pojednostavljivanja geometrije; stari fajlovi se menjaju tek kad vlasnik odobri poređenje
+- Lopte: jedan canvas umesto 13 (od 06), sa sopstvenom zamenom za drei `View` (`BallsCanvas.jsx`, `BallView.jsx`), jer `View` traži canvas preko celog ekrana; stranica ima 4 WebGL konteksta umesto 16
+- Modeli su kompresovani (06): Meshopt + WebP teksture, bez pojednostavljivanja geometrije; vlasnik je uporedio i odobrio, a stari fajlovi su u git istoriji
 - Lazy učitavanje 3D-a posle teksta (06); loader spinner radi (06)
 - CC-BY 4.0 kredit za oba modela je u HTML-u, vizuelno sakriven (od 08)
 
@@ -137,6 +137,10 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 - `src/components/Contact.jsx`; polja (imena su deo EmailJS template-a i ne menjaju se): `user_name`, `user_email`, `subject`, `message`
 - Slanje: `emailjs.sendForm` (`@emailjs/browser` 5 od 01) sa `SERVICE_BASE`, `TEMPLATE_BASE`, `PUBLIC_BASE` iz `src/utils/constants.js`
 - Od feature-a 07: dugme `disabled` dok se šalje; forma se prazni samo posle uspeha; svaka greška (i kad fali env) prikazuje postojeću poruku o grešci; honeypot; `maxLength` ime 100, naslov 150, poruka 3000; `blockHeadless` i `limitRate` (30 s); bez `console.log` u produkciji
+- Provere pre slanja su u `src/utils/contactForm.js` (07): u prve 3 s od učitavanja stranice, ili kad su i naslov i poruka po jedna reč nasumičnih slova, prikazuje se poruka o grešci, a zahtev se ne šalje. Popunjen honeypot prikazuje poruku o uspehu, a ništa se ne šalje
+- Razmak od 30 s važi posle uspešnog slanja; posle neuspelog posetilac može odmah ponovo
+- EmailJS se učitava tek pri slanju: pri učitavanju čita `localStorage`, pa bi u browser-u sa blokiranim podacima sajtova cela stranica ostala prazna
+- Ove provere rade samo na stranici i ne zaustavljaju bota koji šalje direktno na EmailJS API
 - EmailJS free plan: 200 zahteva mesečno, 2 template-a
 - Template se ne menja (nema polja `language`)
 

@@ -49,7 +49,7 @@ Faza 2, fajl 4/4. Poslednji feature plana: popravke pristupačnosti koje se ne v
 - [ ] `npm audit --omit=dev` bez nalaza (ili prijavljen razlog za ono što je ostalo)
 - [ ] Vite 8, React 19, R3F 9, drei 10; nema `react-router-dom` ni `react-tilt`
 - [ ] Sav 3D i svi efekti rade na desktop-u kao na staroj verziji: računar, 13 lopti, planeta, zvezde, tilt kartica, timeline, animacije sekcija
-- [ ] Na uređajima na dodir skrol radi preko svih 3D scena; lopte se vrte dok traje skrol (ili su sličice na telefonu, ako test nije prošao)
+- [ ] Na uređajima na dodir skrol radi preko svih 3D scena; potez levo-desno okreće loptu, planetu i računar; brz potez zavrti loptu i ona stane sa sličicom napred
 - [ ] Tri jezika; `?lang=en|sr|ru`; izbor se pamti; `<html lang>` i naslov taba prate jezik
 - [ ] `en.json`, `sr.json`, `ru.json` imaju iste ključeve (test)
 - [ ] EN i SR tekstovi menjani samo uz odobrenje vlasnika

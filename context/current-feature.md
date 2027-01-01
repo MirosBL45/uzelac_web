@@ -1,4 +1,4 @@
-# Current Feature: 05 — Ruski prevod
+# Current Feature: 07 — Kontakt forma
 
 ## Status
 
@@ -10,47 +10,55 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/ruski-prevod` iz `develop`-a; `master` netaknut
-2. `src/locales/ru.json` (novo): isti ključevi kao `en.json`, sve vrednosti na ruskom (ćirilica), prevod iz engleske verzije, prirodan i profesionalan ton
-3. Imena ljudi, firmi, brendova, mesta održavanja, događaja i emisija ostaju latinicom, tačno kako su u engleskoj verziji (npr. Radomir Papović, SkyMusic, KVANT, Belgrade Tower, Belgrade Arena, Radio Mileva, u footer-u „Miroslav Jovic"); opšte reči oko njih se prevode, a gradovi i države u opisima pišu se na ruskom
-4. Na ruskom su i: meseci i „Present" u datumima iskustva, tagovi projekata, `meta.title`, skriveni popup (`hidden.*`: naslov, tekst, dugme)
-5. `language`: `change` = „Сменить язык"; nazivi „English", „Srpski", „Русский" isti u svim jezicima — ključ `language.ru` dodaje se i u `en.json` i u `sr.json`
-6. `src/i18n/index.js`: ruski u resursima i u `SUPPORTED_LANGUAGES` (`["en", "sr", "ru"]`); `?lang=ru` radi i pamti se; `<html lang="ru">` i ruski naslov taba kad je izabran ruski; posle refresh-a i dalje ruski
-7. Izbor jezika: desktop panel prikazuje dva preostala jezika (EN: SR i RU; SR: EN i RU; RU: EN i SR); mobilni meni prikazuje „EN", „SR", „RU" jedan ispod drugog
-8. Tekstovi koji su samo na engleskom (`alt`/`title` bez prevoda) ostaju samo na engleskom i za ruski
-9. Test parnosti u `src/locales/locales.test.js` proširen na `ru`: isti skup ključeva, iste dužine nizova, nijedna prazna vrednost
-10. Provera rasporeda na ruskom na 375, 768 i 1440 px, a meni i na 900 i 960 px; za svako mesto gde raspored pukne (dugmad, meni, kartice usluga): tačno gde, predlog najmanje korekcije, upis tek posle odobrenja vlasnika
-11. Ćirilica se prikazuje Montserrat-om, ne fallback fontom (DevTools → Computed `font-family` na ruskom naslovu)
-12. Vlasnik prođe sajt na ruskom na 375, 768 i 1440 px; imena ljudi i firmi su latinicom
+1. Grana `feature/kontakt-forma` iz `develop`-a; `master` netaknut
+2. **Slanje** (`handleSubmit` u `src/components/Contact.jsx`):
+    1. `sendForm` dobija `blockHeadless: true` i `limitRate: { id: "contact-form", throttle: 30000 }`, uz `publicKey` kao danas
+    2. Poziv je u `try`/`catch`; posle svake greške, i kad fali env varijabla, prikazuje se postojeća poruka o grešci, a dugme se vraća na „Send"
+    3. Uspeh: postojeća poruka o uspehu i prazna forma; greška: unos ostaje u poljima
+    4. `e.target.reset()` odmah posle slanja se uklanja; `console.log(error)` postaje `console.error` samo u development-u
+3. **Dugme:** `disabled` dok traje slanje, sa istim izgledom, hover-om i kursorom kao danas; brz dvoklik šalje jednu poruku
+4. **Ograničenja dužine:** `maxLength` ime 100, naslov 150, poruka 3000; `user_email` bez dodatnog limita; `required` ostaje na svim poljima
+5. **Honeypot:** skriveno polje bez `name`, van ekrana (ne `display: none`), `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden="true"`; ako je popunjeno, prikazuje se poruka o uspehu i forma se prazni, a ništa se ne šalje
+6. **Logika** u `src/utils/contactForm.js` (`isHoneypotFilled`, `CONTACT_LIMITS`, `CONTACT_THROTTLE_MS`), sa testovima; `Contact.jsx` je koristi
+7. **Potvrđeni predlozi** (Notes, stavka 2): provera besmislenog teksta, najkraće vreme popunjavanja od 3 s, ponovno slanje odmah posle neuspelog i učitavanje EmailJS-a tek pri slanju; provere su čiste funkcije u `src/utils/contactForm.js`, sa testovima
+8. Bez novih tekstova: koriste se postojeći `contact.success` i `contact.error`
+9. Vercel: vlasnik, vođen klik po klik, proveri da su sve tri `VITE_REACT_APP_PUBLIC_*` varijable postavljene za Production i Preview
+10. Izgled forme isti kao na uzilight.com; vlasnik poredi na 375, 768 i 1440 px
+11. Vlasnik proveri: mejl stiže sa svim poljima; drugo slanje odmah posle prvog daje grešku, a posle 30 s radi; bez env varijable daje grešku; popunjen honeypot ne šalje mejl
+12. `project-overview.md` (poglavlje 10) i `bitne-stvari.md` usklađeni sa potvrđenim predlozima
 13. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
-14. Pre ruskog prevoda: naduvani izrazi u srpskom i engleskom zamenjuju se jednostavnijim, samo stavke koje je vlasnik odobrio (spisak u Notes, stavka 11), u posebnom commit-u na istoj grani
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Odluke vlasnika (05.11.2026.): ruski prevodi Claude Code, bez pregleda vlasnika; imena ljudi i firmi latinicom; skriveni popup dobija ruski tekst
-2. Izgled se ne menja; u engleskom i srpskom se menjaju samo odobrene stavke iz tačke 11 i dodaje se ključ `language.ru` (odluka vlasnika 27.12.2026., odstupanje od feature fajla)
-3. `LanguageSwitcher.jsx` i `Navbar.jsx` već prave listu iz `SUPPORTED_LANGUAGES`, pa ruski ulazi u oba menija bez izmene komponenti
-4. Kartice usluga su najosetljivije: najduža srpska reč („Multisenzorna") već zauzima 149 od 154 px, a ruska „Мультисенсорные" je duža — širina se meri pri izboru prevoda
-5. Meni na 900 px ima rezervu od 43 px (SR) i 49 px (EN); ruske stavke treba da budu kratke
-6. Kartice projekata i preporuka pre otvaranja prikazuju prvu rečenicu, do prve „. " — u ruskom tekstu ne koristiti skraćenice sa tačkom i razmakom (npr. „г. ") u prvoj rečenici
-7. `testimonials.in` i `company` čine jedan red („Gaffer in Film Industry"), pa ruski oblik firme mora da se slaže sa predlogom „в"
-8. Font sa ćirilicom je uveden u 04; paket sadrži podskupove `cyrillic` i `cyrillic-ext`
-9. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 04 preimenovan u `04-font-montserrat-done.md` i ispravljene reference u `05-ruski-prevod.md`; ulaze u commit ovog feature-a
-10. Reference: `context/project-overview.md` (poglavlje 8), `context/features/02-i18n-done.md`, `context/features/04-font-montserrat-done.md`, `context/features/05-ruski-prevod.md`
-11. Zamene naduvanih izraza (27.12.2026.):
-    1. Odobreno, SR i EN: „Multisenzorna iskustva" → „Svetlo, zvuk i slika" (EN „Light, Sound and Visuals"); „Laserski pejzaži" → „Laserski efekti" (EN „Laser Effects"); „Vizuelna priča" → „Priča kroz svetlo" (EN „Storytelling with Light")
-    2. Odobreno, SR (uvod): „specijalizovao sam se za stvaranje prelepih čulnih iskustava" → „bavim se stvaranjem doživljaja koji se pamte"; poslednja rečenica → „Vremenom sam počeo da radim i na filmu, gde svetlom pomažem da se ispriča priča."
-    3. Odobreno, SR (iskustvo, SoundRay): „kako bi se očuvao integritet opreme" → „kako bi oprema ostala ispravna"
-    4. Odobreno, SR (projekti, opis sekcije): „pružam dubinu i dimenziju svakom ambijentu" → „svakom prostoru dajem dubinu"; „postavljajući temelje za potpuno uranjanje publike u događaj" → „pa je publika potpuno uvučena u događaj"
-    5. Odobreno, SR (Radio Mileva): „održavati konzistentnost svetlosnog stila" → „održati isti stil svetla"
-    6. Ostaje kako jeste (SR i EN): White Sensation „Moja uloga je obuhvatala aspekte svetlosnih sistema.", Expo Dubai „Moje odgovornosti su obuhvatile…", Arena „Kroz tehničku ekspertizu…"; preporuke se ne diraju jer su izjave drugih ljudi
-    7. Odobreno, hero podnaslov (prelom reda ostaje posle prvog zareza): SR „Stvaram TRENUTKE za pamćenje uz pravo SVETLO, odličan ZVUK i upečatljivu SLIKU"; EN „I create MOMENTS to remember with the right LIGHTING, great SOUND and striking VISUALS"
-    8. Odobreno, EN (uvod): „I specialize in crafting captivating sensory experiences" → „I create experiences people remember"; poslednja rečenica → „Over time, I also started working in film, where I use light to help tell the story."
-    9. Odobreno, EN (iskustvo, SoundRay): „implementing measures to preserve the integrity of the equipment" → „taking measures to keep the equipment in good condition"
-    10. Odobreno, EN (projekti, opis sekcije): „I provide depth and dimension to any environment" → „I give depth to any space"; „laying the foundation for the total immersion of the audience in the event" → „drawing the audience fully into the event"
-    11. Odobreno, EN (Radio Mileva): „maintain the consistency of the lighting style" → „keep the same lighting style"
+1. Odluke vlasnika (05.11.2026.): honeypot; `blockHeadless` i `limitRate` od 30 s uz postojeću poruku o grešci; ime do 100, naslov do 150, poruka do 3000 znakova; dugme `disabled` dok se šalje; forma se prazni samo posle uspeha; bez polja `language`; EmailJS template i imena env varijabli ostaju; mejlovi stižu vlasniku
+2. Odluke vlasnika (01.01.2027.), potvrđeno svih pet:
+    1. Provera besmislenog teksta: slanje se zaustavlja samo ako su i naslov i poruka po jedna reč od najmanje 10 slova, sa bar dva velika slova odmah iza malog
+    2. Najkraće vreme popunjavanja: slanje u prve 3 s od učitavanja stranice se zaustavlja
+    3. Za 2.1 i 2.2: postojeća poruka o grešci, unos ostaje, zahtev ka EmailJS-u se ne šalje
+    4. Posle neuspelog slanja posetilac može odmah ponovo da pokuša (stavka 4)
+    5. EmailJS se učitava tek pri slanju (stavka 5)
+3. `sendForm` u instaliranoj verziji 5.0.3 je `async`: kad fali env varijabla, vraća odbijen Promise, a ne baca grešku odmah kao u vreme audita. Zato dugme više ne ostaje zauvek na „Sending…"; `try`/`catch` sa `await` pokriva oba slučaja
+4. `limitRate` upisuje vreme u `localStorage` pre slanja, a ne posle uspeha: ako slanje padne zbog mreže, sledećih 30 s i ponovni pokušaj dobija grešku, iako poruka kaže da se proba ponovo. Zato se posle svake greške osim 429 briše ključ `contact-form`
+5. `@emailjs/browser` 5 čita `localStorage` već pri učitavanju. Ako je posetilac u browser-u blokirao čuvanje podataka sajtova, to čitanje baca grešku, a pošto je paket u glavnom fajlu, stranica se ne bi prikazala. Potvrđeno u Chrome-u sa uključenim blokiranjem podataka sajtova (01.01.2027.): uzilight.com je prazna stranica, a verzija iz ovog feature-a se prikazuje i ne radi joj samo forma
+6. Provera 2.1, izmereno (01.01.2027.): hvata svih 8 stvarnih spam mejlova koje je vlasnik poslao (stigli od 13. do 29.12.2026.), a na nasumičnim slovima 97,9% parova od po 16 slova, 99,7% od 20 i 100% od 24. Obične poruke na EN, SR i RU propušta, i kad su naslov i poruka po jedna reč („Сотрудничество" / „Здравствуйте"). Granica ostaje na dva velika slova iza malog, jer jedna stvarna poruka ima tačno dva. Po odluci vlasnika u testove idu slični, izmišljeni primeri (naslov / poruka), a ne stvarni mejlovi:
+    1. `NoZKPaNfxTtaYNFT` / `JPmtfJlkujpWsdZBpYjOBrWb`
+    2. `GTtOAihPwSyNAiLefx` / `UzSIkORdEcefhqrFrF`
+    3. `BZReiUksnncQFupqezO` / `FyCPVxBXmaJRqdzVaJZq`
+    4. `dNgUOAicMtnwhJkkkmsOiRJ` / `JwOUgFJtYrDPZovjvKixk`
+    5. `uFhZpXxpClAxQrozY` / `dAAbHWzmkkFnxSUWVDNzIgsW`
+7. Nije poznato da li bot popunjava formu ili šalje direktno na EmailJS API. Sve provere u browser-u zaustavljaju samo prvi slučaj
+8. Rezerva, samo ako spam nastavi i posle puštanja na produkciju: reCAPTCHA v2 iz EmailJS template-a; pre toga proveriti da li radi na besplatnom planu
+9. `blockHeadless` odbija svaki browser kojim upravlja alat (`navigator.webdriver`), pa uspešno slanje može da proveri samo vlasnik u svom browser-u. Svako probno slanje troši jedan od 200 zahteva mesečno
+10. Lokalni `.env` ima sve tri varijable popunjene
+11. Tailwind dugmetu u `disabled` stanju menja samo kursor, pa se on vraća klasom
+12. Ostaje za 09: zatvaranje popup-a na Escape i `h3` → `h2` u kontakt sekciji
+13. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 06 preimenovan u `06-3d-done.md` i ispravljena referenca u `07-kontakt-forma.md`; ulaze u commit ovog feature-a
+14. Izmereno u Chrome-u na production build-u, sa presretnutim zahtevima ka EmailJS-u (01.01.2027.): sve provere iz stavke 2, honeypot, `maxLength`, dvoklik (jedan zahtev), prekid mreže, razmak od 30 s, automatizovan browser i build bez env varijable rade po planu. Raspored i boje forme su isti kao na uzilight.com na 375, 768 i 1440 px, a dugme isto izgleda i dok je `disabled`. Stvarno slanje mejla nije provereno
+15. Vreme popunjavanja se meri preko `performance.now()`, dakle od početka učitavanja stranice
+16. Autofill u Chrome-u i honeypot, izmereno (01.01.2027.): Chrome skriveno polje prepoznaje kao „Full name", ali ga nije popunio ni u jednom završenom merenju na EN, SR i RU, ni kad posetilac sam otkuca ime, a mejl izabere iz predloga. `id`, placeholder i drugi `autocomplete` to prepoznavanje ne menjaju, pa polje ostaje kako jeste. Safari, Firefox i Chrome na telefonu nisu provereni
+17. Reference: `context/features/07-kontakt-forma.md`, `context/project-overview.md` (poglavlja 10 i 12), `context/coding-standards.md` (Validacija, Error Handling), README `@emailjs/browser`
 
 ## History
 
@@ -89,3 +97,17 @@ Ceo sajt je prešao sa fonta Poppins, koji nema ćirilicu, na Montserrat za sva 
 ### Sunday, 27.12.2026. | 23:06 — Ruski prevod
 
 Sajt je dobio treći jezik, ruski. Svi tekstovi su prevedeni iz engleske verzije, uključujući naslov taba, datume, tagove i skriveni popup, a imena ljudi, firmi, mesta održavanja, događaja i emisija ostala su latinicom. Ruski je u izboru jezika na desktop-u i u mobilnom meniju, link sa parametrom jezika ga odmah otvara, izbor se pamti, a jezik stranice i naslov taba ga prate. Pre prevoda su, po odluci vlasnika i kao odstupanje od plana, naduvani izrazi u srpskom i engleskom zamenjeni jednostavnijim: u hero podnaslovu, uvodu, karticama usluga, jednoj stavci iskustva, opisu projekata i opisu jedne serije. Svaka zamena je prvo predložena, a upisane su samo odobrene; tri predložene izmene je vlasnik odbio, a preporuke nisu dirane jer su izjave drugih ljudi. Širine ruskih tekstova izmerene su alatom van projekta: meni, kartice usluga i naslovi staju, a jedan naslov u iskustvu bio je preširok za mali telefon, pa je uz odobrenje vlasnika zamenjen kraćim izrazom koji može da se prelomi. Test koji poredi ključeve sada pokriva sva tri jezika. Vlasnik je usput prijavio spam koji stiže preko kontakt forme na produkciji, pa su obrazac tih poruka i predlozi zaštite zapisani za korak kontakt forma i čekaju njegovu potvrdu. Lint, testovi, build i provera formatiranja prolaze, a vlasnik je pregledao sajt i potvrdio da je sve u redu.
+
+### Tuesday, 29.12.2026. | 00:51 — 3D: učitavanje, lopte, dodir i kompresija
+
+Sav 3D i svi efekti su ostali, a promenjeno je kako se učitavaju i kako rade na telefonu. Rad je išao u četiri koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog uporedio lokalnu verziju sa uzilight.com. U prvom koraku 3D je odvojen od ostatka sajta, pa se tekst i meni prikazuju pre njega, a glavni deo koda je sa 463 KB pao na 188 KB. Loader je dobio spinner koji je i bio zamišljen, greške koje je pravio posle prelaska na React 19 su nestale, kao i upozorenje iz zvezda, a ako se neka scena ne preuzme, prazna ostaje samo ona. U drugom koraku je 13 lopti prešlo u jedan zajednički canvas, pa stranica koristi 4 umesto 16 WebGL konteksta. Gotovo rešenje iz biblioteke nije radilo sa takvim canvas-om, pa je uz odobrenje vlasnika napravljena mala sopstvena zamena, a merenje je pokazalo da su izgled i ponašanje sa mišem isti kao pre.
+
+U trećem koraku su lopte postale 3D i na telefonu, a skrol prstom radi i preko lopti, planete i računara. Prvobitna zamisao, da se lopte same vrte dok traje skrol, nije se pokazala dobrom na vlasnikovom telefonu i izbačena je. Umesto toga potez levo-desno okreće loptu, planetu ili računar, a potez gore-dole skroluje stranicu. Na zahtev vlasnika dodato je da brz potez zavrti loptu, koja se zatim zaustavi sa sličicom napred, dok posle sporog poteza ostaje kako je okrenuta. Uređaji sa mišem rade kao i ranije. Usput je popravljen i logo u meniju, koji sada pri povratku na vrh sklanja oznaku sekcije iz adrese, a jezik ostavlja. U četvrtom koraku su modeli kompresovani bez pojednostavljivanja oblika i bez smanjivanja slika: računar je sa 17,3 MB pao na 6,2 MB, a planeta sa 3,0 na 0,8 MB, pa se na istoj mreži računar pojavi oko sedam sekundi ranije. Pošto je svaki model sada jedan fajl, procenat u loader-u računara i planete prati preuzete megabajte i raste ravnomerno. Vlasnik je uporedio modele, potvrdio da je sve isto i odobrio brisanje starih fajlova, a licence su ostale. Dodati su testovi za prepoznavanje poteza, vrćenje lopte i veličine modela. Lint, testovi, build i provera formatiranja prolaze.
+
+### Friday, 01.01.2027. | 18:46 — Kontakt forma
+
+Kontakt forma je dobila zaštitu od spama i više ne gubi poruku kad slanje ne uspe. Forma se prazni samo posle uspešnog slanja, a posle svake greške unos ostaje u poljima i dugme se vraća u početno stanje. Dok traje slanje dugme ne može ponovo da se klikne, pa dvoklik šalje jednu poruku, a izgled mu je ostao isti. Polja imaju ograničenu dužinu, automatizovani browser-i se odbijaju, a između dve uspešne poruke mora da prođe 30 sekundi. Dodato je i skriveno polje koje popunjavaju samo botovi: tada se prikazuje poruka o uspehu, a ništa se ne šalje.
+
+Vlasnik je pre početka potvrdio još pet predloga, nastalih iz stvarnog spama i pregleda paketa za slanje. Slanje se zaustavlja u prve tri sekunde od učitavanja stranice, kao i kad su i naslov i poruka po jedna reč od nasumičnih slova; ta provera hvata svih osam spam mejlova koje je vlasnik poslao, a obične poruke na sva tri jezika propušta. Posle neuspelog slanja posetilac može odmah ponovo da pokuša, jer je paket razmak od 30 sekundi računao i kad poruka ne ode. Otkriveno je i da je sajt potpuno prazan posetiocima koji su u browser-u blokirali čuvanje podataka sajtova, i na produkciji, jer paket za slanje tada pada već pri učitavanju. Zato se sada učitava tek pri slanju, pa se takvim posetiocima stranica prikazuje, a ne radi im samo forma.
+
+Ponašanje forme izmereno je u Chrome-u bez slanja pravih mejlova, a raspored i boje su isti kao na uzilight.com na sve tri ciljne širine. Automatsko popunjavanje u Chrome-u ne upisuje ništa u skriveno polje. Sve provere rade samo na stranici, pa ne zaustavljaju bota koji šalje direktno servisu za mejlove; ako spam nastavi da stiže i posle puštanja na produkciju, rezerva je reCAPTCHA. Dodati su testovi za sve provere i za slanje. Lint, testovi, build i provera formatiranja prolaze.

@@ -1,9 +1,11 @@
-import { BallCanvas } from "./canvas";
+import { BallsCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../allText/technologies";
-import { useState, useEffect } from "react";
+import useIsTouchDevice from "../hooks/useIsTouchDevice";
+import { Suspense, useState, useEffect } from "react";
 
 function Tech() {
+  const isTouchDevice = useIsTouchDevice();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -11,22 +13,23 @@ function Tech() {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  });
+  }, []);
 
   return (
     <>
-      {windowWidth > 650 ? (
-        <div className="flex flex-row flex-wrap justify-center gap-10">
-          {technologies.map((technology) => (
-            <div
-              title={`Uzelac Light ${technology.name}`}
-              key={technology.name}
-              className="w-28 h-28"
-            >
-              <BallCanvas icon={technology.icon} />
+      {windowWidth > 650 || isTouchDevice ? (
+        <Suspense
+          fallback={
+            // Empty tiles keep the page height until the balls are loaded
+            <div className="flex flex-row flex-wrap justify-center gap-10">
+              {technologies.map((technology) => (
+                <div key={technology.name} className="w-28 h-28" />
+              ))}
             </div>
-          ))}
-        </div>
+          }
+        >
+          <BallsCanvas />
+        </Suspense>
       ) : (
         <div className="flex flex-row flex-wrap justify-center gap-10">
           {technologies.map((technology) => (
