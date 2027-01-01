@@ -137,6 +137,10 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 - `src/components/Contact.jsx`; polja (imena su deo EmailJS template-a i ne menjaju se): `user_name`, `user_email`, `subject`, `message`
 - Slanje: `emailjs.sendForm` (`@emailjs/browser` 5 od 01) sa `SERVICE_BASE`, `TEMPLATE_BASE`, `PUBLIC_BASE` iz `src/utils/constants.js`
 - Od feature-a 07: dugme `disabled` dok se šalje; forma se prazni samo posle uspeha; svaka greška (i kad fali env) prikazuje postojeću poruku o grešci; honeypot; `maxLength` ime 100, naslov 150, poruka 3000; `blockHeadless` i `limitRate` (30 s); bez `console.log` u produkciji
+- Provere pre slanja su u `src/utils/contactForm.js` (07): u prve 3 s od učitavanja stranice, ili kad su i naslov i poruka po jedna reč nasumičnih slova, prikazuje se poruka o grešci, a zahtev se ne šalje. Popunjen honeypot prikazuje poruku o uspehu, a ništa se ne šalje
+- Razmak od 30 s važi posle uspešnog slanja; posle neuspelog posetilac može odmah ponovo
+- EmailJS se učitava tek pri slanju: pri učitavanju čita `localStorage`, pa bi u browser-u sa blokiranim podacima sajtova cela stranica ostala prazna
+- Ove provere rade samo na stranici i ne zaustavljaju bota koji šalje direktno na EmailJS API
 - EmailJS free plan: 200 zahteva mesečno, 2 template-a
 - Template se ne menja (nema polja `language`)
 

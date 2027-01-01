@@ -65,5 +65,5 @@ Predlozi od 27.12.2026., na osnovu stvarnog spama:
 
 - @context/project-overview.md (poglavlja 10, 12)
 - @context/coding-standards.md (Validacija, Error Handling)
-- @context/features/01-upgrade-zavisnosti.md
+- @context/features/01-upgrade-zavisnosti-done.md
 - README `@emailjs/browser` (opcije `blockHeadless`, `limitRate`) · https://www.emailjs.com/docs/ · Vercel dokumentacija za Environment Variables (proveriti aktuelni UI)

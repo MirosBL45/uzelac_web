@@ -1,6 +1,5 @@
 import { Suspense, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { useTranslation } from "react-i18next";
 
 import ContactPopUp from "./parts_of_components/ContactPopUp";
@@ -9,33 +8,59 @@ import { styles } from "../styles";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
-
-import { SERVICE_BASE, TEMPLATE_BASE, PUBLIC_BASE } from "../utils/constants";
+import {
+  CONTACT_LIMITS,
+  isFilledTooFast,
+  isGibberish,
+  isHoneypotFilled,
+  sendContactForm,
+} from "../utils/contactForm";
 
 function Contact() {
   const { t } = useTranslation();
   const formRef = useRef();
+  const honeypotRef = useRef();
   const [loading, setLoading] = useState(false);
   const [showPopUp, setShowPopUp] = useState(false);
   const [textPopUp, setTextPopUp] = useState("Thank you");
 
-  function handleSubmit(e) {
+  function showSuccess() {
+    formRef.current.reset();
+    setTextPopUp(t("contact.success"));
+    setShowPopUp(true);
+  }
+
+  function showError() {
+    setTextPopUp(t("contact.error"));
+    setShowPopUp(true);
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
+
+    if (isHoneypotFilled(honeypotRef.current.value)) {
+      showSuccess();
+      return;
+    }
+
+    const formData = new FormData(formRef.current);
+    if (
+      isFilledTooFast(performance.now()) ||
+      isGibberish(formData.get("subject"), formData.get("message"))
+    ) {
+      showError();
+      return;
+    }
+
     setLoading(true);
-    emailjs.sendForm(SERVICE_BASE, TEMPLATE_BASE, formRef.current, { publicKey: PUBLIC_BASE }).then(
-      () => {
-        setTextPopUp(t("contact.success"));
-        setLoading(false);
-        setShowPopUp(true);
-      },
-      (error) => {
-        setTextPopUp(t("contact.error"));
-        setLoading(false);
-        console.log(error);
-        setShowPopUp(true);
-      }
-    );
-    e.target.reset();
+    try {
+      await sendContactForm(formRef.current);
+      showSuccess();
+    } catch (error) {
+      if (import.meta.env.DEV) console.error(error);
+      showError();
+    }
+    setLoading(false);
   }
 
   return (
@@ -58,6 +83,7 @@ function Contact() {
                 required
                 type="text"
                 name="user_name"
+                maxLength={CONTACT_LIMITS.name}
                 placeholder={t("contact.namePlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
@@ -78,6 +104,7 @@ function Contact() {
                 required
                 type="text"
                 name="subject"
+                maxLength={CONTACT_LIMITS.subject}
                 placeholder={t("contact.subjectPlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
@@ -88,14 +115,25 @@ function Contact() {
                 required
                 rows={3}
                 name="message"
+                maxLength={CONTACT_LIMITS.message}
                 placeholder={t("contact.messagePlaceholder")}
                 className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               />
             </label>
+            {/* honeypot for bots: no name, so EmailJS does not send it */}
+            <input
+              ref={honeypotRef}
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px]"
+            />
             <button
               title={t("contact.sendTitle")}
               type="submit"
-              className="bg-purpleBtn py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl hover:bg-readMore transition-colors duration-300"
+              disabled={loading}
+              className="bg-purpleBtn py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl hover:bg-readMore disabled:cursor-pointer transition-colors duration-300"
             >
               {loading ? t("contact.sending") : t("contact.send")}
             </button>

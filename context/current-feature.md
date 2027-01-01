@@ -1,4 +1,4 @@
-# Current Feature: 06 — 3D: učitavanje, lopte, dodir i kompresija
+# Current Feature: 07 — Kontakt forma
 
 ## Status
 
@@ -10,61 +10,55 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/3d` iz `develop`-a; `master` netaknut
-2. Četiri koraka, svaki u posebnom commit-u; posle svakog vlasnik poredi sa uzilight.com pre prelaska na sledeći
-3. **Korak 1 — učitavanje:**
-    1. `ComputersCanvas`, `EarthCanvas`, `StarsCanvas` i canvas lopti preko `React.lazy` + `Suspense`; three.js i R3F u posebnom chunk-u; tekst i meni se prikazuju pre 3D-a, bez pomeranja rasporeda kad se 3D učita
-    2. Računar: odbrojavanje do 100% vidljivo dok se model ne pojavi, bez praznog prostora
-    3. Spinner u `Loader.jsx` radi (`canvas-load` → `canvas-loader`); procenat i njegov stil ostaju
-    4. Loader bez drei `Html`, isti položaj, z-index i izgled; greške `Node.removeChild` i „synchronously unmount a root" više se ne javljaju
-    5. `preserveDrawingBuffer` uklonjen iz `Ball.jsx`, `Computers.jsx` i `Earth.jsx`, samo ako se ništa vidljivo ne menja
-    6. NaN upozorenje iz `Stars.jsx` rešeno bez promene izgleda
-    7. `Computers.jsx`: početna vrednost `isMobile` kroz `useState`, bez `setIsMobile` u effect-u i bez `eslint-disable` komentara
-    8. Prijavljene veličine glavnog i 3D chunk-a (pre: jedan chunk 1,22 MB, 362 KB gzip)
-4. **Korak 2 — lopte u jednom canvas-u (uređaji sa mišem):** svih pet uslova jednakosti važi: isti izgled; prevlačenje okreće samo tu loptu; lopte stoje dok se ništa ne dešava, a pri skrolu pređu u novu poziciju; isti tooltip i kursor; isti raspored iznad 650 px. Ako bilo koji uslov ne može da se ispuni, vraća se 13 canvas-a, na mobilnom ostaju sličice i to se javi vlasniku
-5. **Korak 3 — uređaji na dodir** (`(hover: none) and (pointer: coarse)`, hook `src/hooks/useIsTouchDevice.js`):
-    1. Skrol stranice radi preko lopti, planete i računara
-    2. Potez prstom levo-desno okreće samo loptu preko koje ide; potez gore-dole skroluje stranicu; pri skrolu lopte miruju
-    3. Odluka da li je potez za okretanje ili za skrol u `src/utils/swipe.js`, sa testovima
-    4. Do 650 px 3D lopte (`w-28 h-28`) umesto sličica, ako je korak 2 uspeo i ako rade na vlasnikovom telefonu; inače ostaju sličice
-    5. Planeta se sama okreće istom brzinom i u istom smeru kao danas, a potez levo-desno je okreće prstom
-    6. Računar na tabletima stoji u istom položaju kao danas, a potez levo-desno ga okreće; komentari u `ComputersCanvas` ostaju
-    7. `resize` listener u `Tech.jsx` se više ne skida i ne kači pri svakom render-u
-    8. Brz potez prstom levo-desno zavrti loptu, i ona se zaustavi u početnom položaju, sa sličicom napred; posle sporog poteza lopta ostaje kako je okrenuta. Računica je u `src/utils/flickSpin.js`, sa testovima
-    9. Klik na logo sklanja sidro sekcije iz adrese (`#work`), a `?lang=` ostaje
-6. **Korak 4 — kompresija modela:** Meshopt + WebP (kvalitet 90) preko `npx @gltf-transform/cli`, bez `simplify`, bez `resize`, bez Draco; `scene.glb` u oba foldera; ako vlasnik vidi razliku: WebP 95, pa samo Meshopt, pa originali. Stari fajlovi se brišu tek posle odobrenja, `license.txt` ostaje; prijavljene veličine pre i posle
-7. Tilt kartica, timeline i animacije sekcija se ne diraju
-8. Vlasnik proveri desktop (768 i 1440 px) i svoj telefon (`npm run dev -- --host`)
-9. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
+1. Grana `feature/kontakt-forma` iz `develop`-a; `master` netaknut
+2. **Slanje** (`handleSubmit` u `src/components/Contact.jsx`):
+    1. `sendForm` dobija `blockHeadless: true` i `limitRate: { id: "contact-form", throttle: 30000 }`, uz `publicKey` kao danas
+    2. Poziv je u `try`/`catch`; posle svake greške, i kad fali env varijabla, prikazuje se postojeća poruka o grešci, a dugme se vraća na „Send"
+    3. Uspeh: postojeća poruka o uspehu i prazna forma; greška: unos ostaje u poljima
+    4. `e.target.reset()` odmah posle slanja se uklanja; `console.log(error)` postaje `console.error` samo u development-u
+3. **Dugme:** `disabled` dok traje slanje, sa istim izgledom, hover-om i kursorom kao danas; brz dvoklik šalje jednu poruku
+4. **Ograničenja dužine:** `maxLength` ime 100, naslov 150, poruka 3000; `user_email` bez dodatnog limita; `required` ostaje na svim poljima
+5. **Honeypot:** skriveno polje bez `name`, van ekrana (ne `display: none`), `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden="true"`; ako je popunjeno, prikazuje se poruka o uspehu i forma se prazni, a ništa se ne šalje
+6. **Logika** u `src/utils/contactForm.js` (`isHoneypotFilled`, `CONTACT_LIMITS`, `CONTACT_THROTTLE_MS`), sa testovima; `Contact.jsx` je koristi
+7. **Potvrđeni predlozi** (Notes, stavka 2): provera besmislenog teksta, najkraće vreme popunjavanja od 3 s, ponovno slanje odmah posle neuspelog i učitavanje EmailJS-a tek pri slanju; provere su čiste funkcije u `src/utils/contactForm.js`, sa testovima
+8. Bez novih tekstova: koriste se postojeći `contact.success` i `contact.error`
+9. Vercel: vlasnik, vođen klik po klik, proveri da su sve tri `VITE_REACT_APP_PUBLIC_*` varijable postavljene za Production i Preview
+10. Izgled forme isti kao na uzilight.com; vlasnik poredi na 375, 768 i 1440 px
+11. Vlasnik proveri: mejl stiže sa svim poljima; drugo slanje odmah posle prvog daje grešku, a posle 30 s radi; bez env varijable daje grešku; popunjen honeypot ne šalje mejl
+12. `project-overview.md` (poglavlje 10) i `bitne-stvari.md` usklađeni sa potvrđenim predlozima
+13. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Odluke vlasnika (05.11.2026.): sav 3D i svi efekti ostaju; jedan canvas za lopte samo ako se ništa ne razlikuje; kompresija samo ako ništa ne pokvari; poređenje radi vlasnik svojim okom, bez alata za screenshot-ove
-2. Odluke vlasnika (28.12.2026.):
-    1. Dok se 3D chunk učitava, samo računar kao fallback ima isti spinner i „0.00%" na istom mestu; ostale scene imaju `null`
-    2. Umesto drei `View` pravi se mala sopstvena zamena po istom principu (jedan canvas preko sekcije, svaka lopta u svom isečku), jer `View` iz 10.7.9 ne radi sa takvim canvas-om (stavka 3)
-    3. Komentar „// Set the initial value of the `isMobile` state variable" u `Computers.jsx` premešta se uz `useState`
-3. drei `View` poredi položaj lopte na ekranu (`top`) sa visinom canvas-a, pa pretpostavlja canvas preko celog ekrana: kad je sekcija niže na ekranu, lopte se ne bi iscrtale. Položaj canvas-a R3F osvežava tek 50 ms posle skrola, pa bi lopte na dodir kasnile za stranicom
-4. U jednom canvas-u svaki kadar iscrtava sve lopte, a `Float` se pomera sa svakim kadrom: prevlačenje jedne lopte pomeralo bi i ostale. Zato se `Float` ostalih lopti zadržava dok se jedna prevlači
-5. Bez `OrbitControls` kamera mora ručno da se postavi: danas ih `minPolarAngle`/`maxPolarAngle` spuštaju na visinu 0, pa računar i planeta ne bi izgledali isto sa početnim položajima `[20, 3, 5]` i `[-4, 3, 6]`
-6. Planeta se okreće po kadru, ne po vremenu (`autoRotateSpeed` 2: krug za 30 s na 60 Hz, brže na ekranima sa više Hz); ovo ostaje kao danas. drei koristi `OrbitControls` iz `three-stdlib`, i on postavlja `touch-action: none`
-7. Procenat u loader-u je zajednički za sve 3D fajlove na stranici (drei `useProgress`), ne samo za računar
-8. NaN: `Stars.jsx` pravi niz od 5000 brojeva, a 5000 nije deljivo sa 3
-9. Kompresija: `useGLTF` sam postavlja Meshopt dekoder; loader podržava `EXT_meshopt_compression`, `EXT_texture_webp` i `KHR_mesh_quantization`, pa izlaz mora da koristi baš njih. Računar ima 53 fajla bez licence (feature fajl navodi 52), planeta 4
-10. `src/hooks/` već postoji od 01 (`useTilt.js`)
-11. `THREE.Clock` upozorenje dolazi iz `@react-three/fiber` i ne može da se ukloni iz koda projekta
-12. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 05 preimenovan u `05-ruski-prevod-done.md` i dopunjen `06-3d.md`; ulaze u commit ovog feature-a
-13. Korak 1, izmereno (28.12.2026.): JS pre 1.575 KB (463 KB gzip) u jednom fajlu; posle glavni 548 KB (188 KB gzip), a 3D odvojeno, najveći fajl 920 KB (243 KB gzip) i još oko 100 KB u manjim. Ako se 3D fajl ne preuzme, prazna ostaje samo ta scena, a ostatak stranice radi
-14. Korak 2, izmereno (28.12.2026.): 13 canvas-a i jedan canvas upoređeni po brojevima koje šalju WebGL-u; svih pet uslova jednakosti važi (raspored proveren na 680, 768, 1001, 1100 i 1440 px). Stranica sada ima 4 WebGL konteksta umesto 16
-15. Korak 3, promena posle prvog testa na vlasnikovom telefonu: vrćenje lopti pri skrolu nije dobro, a lopte i planeta treba da reaguju na prst. Zato je vrćenje izbačeno, a potez levo-desno okreće loptu, planetu i računar (odstupanje od odluka 4 i 6 iz feature fajla). `OrbitControls` ostaje i na dodir, pa kamera ne mora ručno da se postavlja (stavka 5)
-16. Korak 3, izmereno u Chrome-u sa simuliranim dodirom (29.12.2026.): potez levo-desno okreće samo tu loptu, planetu i računar, a stranica stoji; potez gore-dole skroluje stranicu, a lopte i računar miruju; brzina planete ista kao pre. Sličice ostaju samo za prozor do 650 px na uređaju sa mišem. Vlasnik je ovo proverio na svom telefonu i radi dobro
-17. Korak 3, dodato na zahtev vlasnika (29.12.2026.): brz potez koji zavrti loptu i logo koji sklanja sidro iz adrese. Brz je potez od 0,5 px/ms naviše u trenutku puštanja; lopta se okrene od pola do jednog i po kruga za oko 1,5 s, a prst na lopti je zaustavlja. Važi samo za prst, miš ostaje kao danas. Izmereno u Chrome-u sa simuliranim dodirom, a vlasnik je potvrdio da radi dobro. Sa ponašanjem na dodir usklađeni su `project-overview.md`, `coding-standards.md`, `bitne-stvari.md` i stavka o loptama u `09-pristupacnost-i-sitni-bagovi.md`
-18. Korak 4, izmereno (29.12.2026.): računar 17,3 MB u 53 fajla → 6,2 MB u jednom; planeta 3,0 MB u 4 fajla → 0,8 MB u jednom. Alat `@gltf-transform/cli` 4.5.1: `webp --quality 90`, pa `meshopt --level medium --quantize-position 16 --quantize-normal 12 --quantize-texcoord 16` (31 KB više od podrazumevane preciznosti, a normale odstupaju najviše 1° umesto 4°). Isti su broj delova i trouglova, položaji, materijali i rezolucija tekstura; razlika je samo u WebP slikama, najviše na površini planete i na nekoliko sitnih tekstura računara. Na 20 Mbit/s računar se pojavi za 8 s umesto za 15 s
-19. Korak 4, procenat u loader-u (odluka vlasnika, 29.12.2026.): za računar i planetu prati preuzete megabajte tog modela, jer bi po broju fajlova stajao na oko 89% dok se računar preuzima. drei `useGLTF` ne javlja koliko je preuzeto, pa se modeli učitavaju preko `useLoader` i `GLTFLoader` iz three. Veličine modela su u `src/utils/models.js`, jer ih server ne šalje kad kompresuje fajl; test ih poredi sa fajlovima u `public/`. Loader na loptama je ostao isti
-20. Korak 4: vlasnik je uporedio modele i sve je isto, pa je odobrio brisanje `scene.gltf`, `scene.bin` i `textures/` u oba foldera (57 fajlova, 20,3 MB). Ostali su `scene.glb` i `license.txt`; stari fajlovi su u git istoriji
-21. Reference: `context/features/06-3d.md`, `context/project-overview.md` (poglavlje 9), `context/coding-standards.md` (3D), `context/features/01-upgrade-zavisnosti-done.md`
+1. Odluke vlasnika (05.11.2026.): honeypot; `blockHeadless` i `limitRate` od 30 s uz postojeću poruku o grešci; ime do 100, naslov do 150, poruka do 3000 znakova; dugme `disabled` dok se šalje; forma se prazni samo posle uspeha; bez polja `language`; EmailJS template i imena env varijabli ostaju; mejlovi stižu vlasniku
+2. Odluke vlasnika (01.01.2027.), potvrđeno svih pet:
+    1. Provera besmislenog teksta: slanje se zaustavlja samo ako su i naslov i poruka po jedna reč od najmanje 10 slova, sa bar dva velika slova odmah iza malog
+    2. Najkraće vreme popunjavanja: slanje u prve 3 s od učitavanja stranice se zaustavlja
+    3. Za 2.1 i 2.2: postojeća poruka o grešci, unos ostaje, zahtev ka EmailJS-u se ne šalje
+    4. Posle neuspelog slanja posetilac može odmah ponovo da pokuša (stavka 4)
+    5. EmailJS se učitava tek pri slanju (stavka 5)
+3. `sendForm` u instaliranoj verziji 5.0.3 je `async`: kad fali env varijabla, vraća odbijen Promise, a ne baca grešku odmah kao u vreme audita. Zato dugme više ne ostaje zauvek na „Sending…"; `try`/`catch` sa `await` pokriva oba slučaja
+4. `limitRate` upisuje vreme u `localStorage` pre slanja, a ne posle uspeha: ako slanje padne zbog mreže, sledećih 30 s i ponovni pokušaj dobija grešku, iako poruka kaže da se proba ponovo. Zato se posle svake greške osim 429 briše ključ `contact-form`
+5. `@emailjs/browser` 5 čita `localStorage` već pri učitavanju. Ako je posetilac u browser-u blokirao čuvanje podataka sajtova, to čitanje baca grešku, a pošto je paket u glavnom fajlu, stranica se ne bi prikazala. Potvrđeno u Chrome-u sa uključenim blokiranjem podataka sajtova (01.01.2027.): uzilight.com je prazna stranica, a verzija iz ovog feature-a se prikazuje i ne radi joj samo forma
+6. Provera 2.1, izmereno (01.01.2027.): hvata svih 8 stvarnih spam mejlova koje je vlasnik poslao (stigli od 13. do 29.12.2026.), a na nasumičnim slovima 97,9% parova od po 16 slova, 99,7% od 20 i 100% od 24. Obične poruke na EN, SR i RU propušta, i kad su naslov i poruka po jedna reč („Сотрудничество" / „Здравствуйте"). Granica ostaje na dva velika slova iza malog, jer jedna stvarna poruka ima tačno dva. Po odluci vlasnika u testove idu slični, izmišljeni primeri (naslov / poruka), a ne stvarni mejlovi:
+    1. `NoZKPaNfxTtaYNFT` / `JPmtfJlkujpWsdZBpYjOBrWb`
+    2. `GTtOAihPwSyNAiLefx` / `UzSIkORdEcefhqrFrF`
+    3. `BZReiUksnncQFupqezO` / `FyCPVxBXmaJRqdzVaJZq`
+    4. `dNgUOAicMtnwhJkkkmsOiRJ` / `JwOUgFJtYrDPZovjvKixk`
+    5. `uFhZpXxpClAxQrozY` / `dAAbHWzmkkFnxSUWVDNzIgsW`
+7. Nije poznato da li bot popunjava formu ili šalje direktno na EmailJS API. Sve provere u browser-u zaustavljaju samo prvi slučaj
+8. Rezerva, samo ako spam nastavi i posle puštanja na produkciju: reCAPTCHA v2 iz EmailJS template-a; pre toga proveriti da li radi na besplatnom planu
+9. `blockHeadless` odbija svaki browser kojim upravlja alat (`navigator.webdriver`), pa uspešno slanje može da proveri samo vlasnik u svom browser-u. Svako probno slanje troši jedan od 200 zahteva mesečno
+10. Lokalni `.env` ima sve tri varijable popunjene
+11. Tailwind dugmetu u `disabled` stanju menja samo kursor, pa se on vraća klasom
+12. Ostaje za 09: zatvaranje popup-a na Escape i `h3` → `h2` u kontakt sekciji
+13. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 06 preimenovan u `06-3d-done.md` i ispravljena referenca u `07-kontakt-forma.md`; ulaze u commit ovog feature-a
+14. Izmereno u Chrome-u na production build-u, sa presretnutim zahtevima ka EmailJS-u (01.01.2027.): sve provere iz stavke 2, honeypot, `maxLength`, dvoklik (jedan zahtev), prekid mreže, razmak od 30 s, automatizovan browser i build bez env varijable rade po planu. Raspored i boje forme su isti kao na uzilight.com na 375, 768 i 1440 px, a dugme isto izgleda i dok je `disabled`. Stvarno slanje mejla nije provereno
+15. Vreme popunjavanja se meri preko `performance.now()`, dakle od početka učitavanja stranice
+16. Autofill u Chrome-u i honeypot, izmereno (01.01.2027.): Chrome skriveno polje prepoznaje kao „Full name", ali ga nije popunio ni u jednom završenom merenju na EN, SR i RU, ni kad posetilac sam otkuca ime, a mejl izabere iz predloga. `id`, placeholder i drugi `autocomplete` to prepoznavanje ne menjaju, pa polje ostaje kako jeste. Safari, Firefox i Chrome na telefonu nisu provereni
+17. Reference: `context/features/07-kontakt-forma.md`, `context/project-overview.md` (poglavlja 10 i 12), `context/coding-standards.md` (Validacija, Error Handling), README `@emailjs/browser`
 
 ## History
 
@@ -109,3 +103,11 @@ Sajt je dobio treći jezik, ruski. Svi tekstovi su prevedeni iz engleske verzije
 Sav 3D i svi efekti su ostali, a promenjeno je kako se učitavaju i kako rade na telefonu. Rad je išao u četiri koraka sa posebnim commit-om za svaki, a vlasnik je posle svakog uporedio lokalnu verziju sa uzilight.com. U prvom koraku 3D je odvojen od ostatka sajta, pa se tekst i meni prikazuju pre njega, a glavni deo koda je sa 463 KB pao na 188 KB. Loader je dobio spinner koji je i bio zamišljen, greške koje je pravio posle prelaska na React 19 su nestale, kao i upozorenje iz zvezda, a ako se neka scena ne preuzme, prazna ostaje samo ona. U drugom koraku je 13 lopti prešlo u jedan zajednički canvas, pa stranica koristi 4 umesto 16 WebGL konteksta. Gotovo rešenje iz biblioteke nije radilo sa takvim canvas-om, pa je uz odobrenje vlasnika napravljena mala sopstvena zamena, a merenje je pokazalo da su izgled i ponašanje sa mišem isti kao pre.
 
 U trećem koraku su lopte postale 3D i na telefonu, a skrol prstom radi i preko lopti, planete i računara. Prvobitna zamisao, da se lopte same vrte dok traje skrol, nije se pokazala dobrom na vlasnikovom telefonu i izbačena je. Umesto toga potez levo-desno okreće loptu, planetu ili računar, a potez gore-dole skroluje stranicu. Na zahtev vlasnika dodato je da brz potez zavrti loptu, koja se zatim zaustavi sa sličicom napred, dok posle sporog poteza ostaje kako je okrenuta. Uređaji sa mišem rade kao i ranije. Usput je popravljen i logo u meniju, koji sada pri povratku na vrh sklanja oznaku sekcije iz adrese, a jezik ostavlja. U četvrtom koraku su modeli kompresovani bez pojednostavljivanja oblika i bez smanjivanja slika: računar je sa 17,3 MB pao na 6,2 MB, a planeta sa 3,0 na 0,8 MB, pa se na istoj mreži računar pojavi oko sedam sekundi ranije. Pošto je svaki model sada jedan fajl, procenat u loader-u računara i planete prati preuzete megabajte i raste ravnomerno. Vlasnik je uporedio modele, potvrdio da je sve isto i odobrio brisanje starih fajlova, a licence su ostale. Dodati su testovi za prepoznavanje poteza, vrćenje lopte i veličine modela. Lint, testovi, build i provera formatiranja prolaze.
+
+### Friday, 01.01.2027. | 18:46 — Kontakt forma
+
+Kontakt forma je dobila zaštitu od spama i više ne gubi poruku kad slanje ne uspe. Forma se prazni samo posle uspešnog slanja, a posle svake greške unos ostaje u poljima i dugme se vraća u početno stanje. Dok traje slanje dugme ne može ponovo da se klikne, pa dvoklik šalje jednu poruku, a izgled mu je ostao isti. Polja imaju ograničenu dužinu, automatizovani browser-i se odbijaju, a između dve uspešne poruke mora da prođe 30 sekundi. Dodato je i skriveno polje koje popunjavaju samo botovi: tada se prikazuje poruka o uspehu, a ništa se ne šalje.
+
+Vlasnik je pre početka potvrdio još pet predloga, nastalih iz stvarnog spama i pregleda paketa za slanje. Slanje se zaustavlja u prve tri sekunde od učitavanja stranice, kao i kad su i naslov i poruka po jedna reč od nasumičnih slova; ta provera hvata svih osam spam mejlova koje je vlasnik poslao, a obične poruke na sva tri jezika propušta. Posle neuspelog slanja posetilac može odmah ponovo da pokuša, jer je paket razmak od 30 sekundi računao i kad poruka ne ode. Otkriveno je i da je sajt potpuno prazan posetiocima koji su u browser-u blokirali čuvanje podataka sajtova, i na produkciji, jer paket za slanje tada pada već pri učitavanju. Zato se sada učitava tek pri slanju, pa se takvim posetiocima stranica prikazuje, a ne radi im samo forma.
+
+Ponašanje forme izmereno je u Chrome-u bez slanja pravih mejlova, a raspored i boje su isti kao na uzilight.com na sve tri ciljne širine. Automatsko popunjavanje u Chrome-u ne upisuje ništa u skriveno polje. Sve provere rade samo na stranici, pa ne zaustavljaju bota koji šalje direktno servisu za mejlove; ako spam nastavi da stiže i posle puštanja na produkciju, rezerva je reCAPTCHA. Dodati su testovi za sve provere i za slanje. Lint, testovi, build i provera formatiranja prolaze.

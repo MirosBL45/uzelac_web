@@ -56,6 +56,10 @@ Ovde idu samo ultrakratke teze — jedna odluka ili savet po redu, bez objašnja
 - Honeypot
 - `blockHeadless` + `limitRate` 30 s, postojeća poruka o grešci
 - Ime do 100, naslov do 150, poruka do 3000 znakova
+- Bez slanja u prve 3 s i kad su naslov i poruka po jedna reč nasumičnih slova; postojeća poruka o grešci
+- Posle neuspelog slanja može odmah ponovo; 30 s važi samo posle uspešnog
+- EmailJS se učitava tek pri slanju
+- reCAPTCHA v2 samo ako spam nastavi i posle 07
 - Dugme `disabled` dok se šalje; forma se prazni samo posle uspeha
 - Greška nikad ne ostavlja „Sending…"
 
