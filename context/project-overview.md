@@ -62,8 +62,9 @@ index.html                  # ulaz; sav <head> (title, meta, OG, ikonice)
 public/
   desktop_pc/               # 3D model računara (scene.glb, 6,2 MB) + license.txt
   planet/                   # 3D model planete (scene.glb, 0,8 MB) + license.txt
-  uzelac light 96 small logo.ico / .png   # sadašnji favicon (zamenjuje se u 08)
-  uziLogo.png, uziLogo-small.svg          # neiskorišćene kopije (brišu se u 08)
+  favicon.ico, favicon.svg, apple-touch-icon.png   # ikonice (od 08)
+  og-image.jpg              # slika za deljenje linka, 1200×630 (od 08)
+  robots.txt, sitemap.xml   # od 08
 src/
   main.jsx, App.jsx         # ulaz i raspored sekcija
   index.css                 # Tailwind direktive, font, gradijenti, loader, .onMobile
@@ -77,8 +78,6 @@ src/
   hooks/                    # od feature-a 06
 context/                    # ova dokumentacija
 ```
-
-Imena fajlova sa razmacima u `public/` postoje samo kod starog favicon-a, koji se u feature-u 08 menja.
 
 ## 6. Sekcije stranice
 
@@ -148,6 +147,8 @@ Pristup `?lang=en|sr|ru` otvara stranicu na tom jeziku (od 02).
 
 - `keywords` meta ostaje (odluka vlasnika)
 - Od feature-a 08: OG slika 1200×630 (pozadina `herobg.webp`, vektorski znak „Uzi" iz `uziLogo-small.svg`, bez teksta) sa apsolutnim URL-om; `twitter:card` = `summary_large_image`; favicon `.ico` + `.svg` i apple-touch-icon 180×180 (pozadina `#27305e`) iz `src/assets/company/uziLogo-small.svg`; `robots.txt` i `sitemap.xml`; brišu se nevažeći `property="name|description|keywords|url"` i dupli favicon linkovi
+- `favicon.svg` i `favicon.ico` su znak „Uzi" u kvadratnom okviru (08); Google u pretrazi prikazuje samo kvadratne ikonice
+- `og:site_name` je samo ime sajta, `Uzelac Light` (08)
 - Naslov taba prati jezik (od 02); meta description i OG ostaju na engleskom
 - `canonical` (`https://uzilight.com/`) i Search Console verifikacija ostaju
 - Novi i ispravljeni EN/SR tekstovi (title, description) idu kroz pregled iz 03, uz odobrenje vlasnika

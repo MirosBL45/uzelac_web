@@ -1,4 +1,4 @@
-# Current Feature: 07 — Kontakt forma
+# Current Feature: 08 — SEO, metadata, OG slika i ikonice
 
 ## Status
 
@@ -10,55 +10,49 @@ Completed
 
 <!-- Goals & requirements -->
 
-1. Grana `feature/kontakt-forma` iz `develop`-a; `master` netaknut
-2. **Slanje** (`handleSubmit` u `src/components/Contact.jsx`):
-    1. `sendForm` dobija `blockHeadless: true` i `limitRate: { id: "contact-form", throttle: 30000 }`, uz `publicKey` kao danas
-    2. Poziv je u `try`/`catch`; posle svake greške, i kad fali env varijabla, prikazuje se postojeća poruka o grešci, a dugme se vraća na „Send"
-    3. Uspeh: postojeća poruka o uspehu i prazna forma; greška: unos ostaje u poljima
-    4. `e.target.reset()` odmah posle slanja se uklanja; `console.log(error)` postaje `console.error` samo u development-u
-3. **Dugme:** `disabled` dok traje slanje, sa istim izgledom, hover-om i kursorom kao danas; brz dvoklik šalje jednu poruku
-4. **Ograničenja dužine:** `maxLength` ime 100, naslov 150, poruka 3000; `user_email` bez dodatnog limita; `required` ostaje na svim poljima
-5. **Honeypot:** skriveno polje bez `name`, van ekrana (ne `display: none`), `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden="true"`; ako je popunjeno, prikazuje se poruka o uspehu i forma se prazni, a ništa se ne šalje
-6. **Logika** u `src/utils/contactForm.js` (`isHoneypotFilled`, `CONTACT_LIMITS`, `CONTACT_THROTTLE_MS`), sa testovima; `Contact.jsx` je koristi
-7. **Potvrđeni predlozi** (Notes, stavka 2): provera besmislenog teksta, najkraće vreme popunjavanja od 3 s, ponovno slanje odmah posle neuspelog i učitavanje EmailJS-a tek pri slanju; provere su čiste funkcije u `src/utils/contactForm.js`, sa testovima
-8. Bez novih tekstova: koriste se postojeći `contact.success` i `contact.error`
-9. Vercel: vlasnik, vođen klik po klik, proveri da su sve tri `VITE_REACT_APP_PUBLIC_*` varijable postavljene za Production i Preview
-10. Izgled forme isti kao na uzilight.com; vlasnik poredi na 375, 768 i 1440 px
-11. Vlasnik proveri: mejl stiže sa svim poljima; drugo slanje odmah posle prvog daje grešku, a posle 30 s radi; bez env varijable daje grešku; popunjen honeypot ne šalje mejl
-12. `project-overview.md` (poglavlje 10) i `bitne-stvari.md` usklađeni sa potvrđenim predlozima
-13. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
+1. Grana `feature/seo-i-metadata` iz `develop`-a; `master` netaknut
+2. **OG slika** `public/og-image.jpg`, 1200×630: pozadina `src/assets/herobg.webp` (`cover`, centar), u sredini znak „Uzi" iz `src/assets/company/uziLogo-small.svg`, oko trećine širine slike, bez teksta; vlasnik je odobri pre commit-a
+3. **Ikonice** iz istog SVG znaka:
+    1. `public/favicon.svg`
+    2. `public/favicon.ico` sa 16, 32 i 48 px
+    3. `public/apple-touch-icon.png`, 180×180, pozadina `#27305e`, znak centriran sa malo prostora oko
+4. **`<head>` u `index.html`:**
+    1. Tri stare favicon linije zamenjuju linkovi ka `/favicon.ico` (`sizes="32x32"`), `/favicon.svg` (`type="image/svg+xml"`) i `/apple-touch-icon.png`
+    2. `og:image` i `twitter:image` postaju `https://uzilight.com/og-image.jpg`; dodaju se `og:image:width` 1200, `og:image:height` 630 i `og:image:type` `image/jpeg`
+    3. Dodaje se `twitter:card` = `summary_large_image`
+    4. `og:site_name` postaje `Uzelac Light`
+    5. Brišu se `property="name"`, `property="description"`, `property="keywords"` i `property="url"`
+    6. Svi ostali tagovi i njihovi tekstovi ostaju isti, uključujući `name="keywords"` i `google-site-verification`
+5. **`public/robots.txt`** (sve dozvoljeno, uz link ka sitemap-u) i **`public/sitemap.xml`** (jedan URL, `https://uzilight.com/`, sa `<lastmod>` datumom ovog feature-a)
+6. **CC-BY kredit** za oba 3D modela u `index.html`, posle `<div id="root"></div>`, u elementu sa klasom `sr-only`; tekst doslovno iz `license.txt` fajlova, URL-ovi kao običan tekst; `./index.html` se dodaje u `content` u `tailwind.config.js`
+7. **Brisanje** iz `public/`: `uzelac light 96 small logo.ico`, `uzelac light 96 small logo.png`, `uziLogo.png` i `uziLogo-small.svg`
+8. Alati za slike su jednokratni: ništa novo u `package.json`, a skripta se ne commit-uje
+9. Izgled sajta ostaje isti; kredit se ne vidi i nije u Tab redosledu
+10. Provera na `npm run build` + `npm run preview`: `<head>` po stavci 4, nova ikonica u tabu, `/robots.txt`, `/sitemap.xml` i `/og-image.jpg` se otvaraju
+11. `project-overview.md` usklađen sa novim stanjem (struktura foldera u poglavlju 5 i napomena o starom favicon-u)
+12. `npm run lint`, `npm run test`, `npm run build`, `npm run format:check` prolaze
+13. Posle vlasnikovog merge-a u `master`: vlasnik, vođen klik po klik, proveri link u Facebook Sharing Debugger-u ili LinkedIn Post Inspector-u i prijavi sitemap u Google Search Console
 
 ## Notes
 
 <!-- Any extra notes -->
 
-1. Odluke vlasnika (05.11.2026.): honeypot; `blockHeadless` i `limitRate` od 30 s uz postojeću poruku o grešci; ime do 100, naslov do 150, poruka do 3000 znakova; dugme `disabled` dok se šalje; forma se prazni samo posle uspeha; bez polja `language`; EmailJS template i imena env varijabli ostaju; mejlovi stižu vlasniku
-2. Odluke vlasnika (01.01.2027.), potvrđeno svih pet:
-    1. Provera besmislenog teksta: slanje se zaustavlja samo ako su i naslov i poruka po jedna reč od najmanje 10 slova, sa bar dva velika slova odmah iza malog
-    2. Najkraće vreme popunjavanja: slanje u prve 3 s od učitavanja stranice se zaustavlja
-    3. Za 2.1 i 2.2: postojeća poruka o grešci, unos ostaje, zahtev ka EmailJS-u se ne šalje
-    4. Posle neuspelog slanja posetilac može odmah ponovo da pokuša (stavka 4)
-    5. EmailJS se učitava tek pri slanju (stavka 5)
-3. `sendForm` u instaliranoj verziji 5.0.3 je `async`: kad fali env varijabla, vraća odbijen Promise, a ne baca grešku odmah kao u vreme audita. Zato dugme više ne ostaje zauvek na „Sending…"; `try`/`catch` sa `await` pokriva oba slučaja
-4. `limitRate` upisuje vreme u `localStorage` pre slanja, a ne posle uspeha: ako slanje padne zbog mreže, sledećih 30 s i ponovni pokušaj dobija grešku, iako poruka kaže da se proba ponovo. Zato se posle svake greške osim 429 briše ključ `contact-form`
-5. `@emailjs/browser` 5 čita `localStorage` već pri učitavanju. Ako je posetilac u browser-u blokirao čuvanje podataka sajtova, to čitanje baca grešku, a pošto je paket u glavnom fajlu, stranica se ne bi prikazala. Potvrđeno u Chrome-u sa uključenim blokiranjem podataka sajtova (01.01.2027.): uzilight.com je prazna stranica, a verzija iz ovog feature-a se prikazuje i ne radi joj samo forma
-6. Provera 2.1, izmereno (01.01.2027.): hvata svih 8 stvarnih spam mejlova koje je vlasnik poslao (stigli od 13. do 29.12.2026.), a na nasumičnim slovima 97,9% parova od po 16 slova, 99,7% od 20 i 100% od 24. Obične poruke na EN, SR i RU propušta, i kad su naslov i poruka po jedna reč („Сотрудничество" / „Здравствуйте"). Granica ostaje na dva velika slova iza malog, jer jedna stvarna poruka ima tačno dva. Po odluci vlasnika u testove idu slični, izmišljeni primeri (naslov / poruka), a ne stvarni mejlovi:
-    1. `NoZKPaNfxTtaYNFT` / `JPmtfJlkujpWsdZBpYjOBrWb`
-    2. `GTtOAihPwSyNAiLefx` / `UzSIkORdEcefhqrFrF`
-    3. `BZReiUksnncQFupqezO` / `FyCPVxBXmaJRqdzVaJZq`
-    4. `dNgUOAicMtnwhJkkkmsOiRJ` / `JwOUgFJtYrDPZovjvKixk`
-    5. `uFhZpXxpClAxQrozY` / `dAAbHWzmkkFnxSUWVDNzIgsW`
-7. Nije poznato da li bot popunjava formu ili šalje direktno na EmailJS API. Sve provere u browser-u zaustavljaju samo prvi slučaj
-8. Rezerva, samo ako spam nastavi i posle puštanja na produkciju: reCAPTCHA v2 iz EmailJS template-a; pre toga proveriti da li radi na besplatnom planu
-9. `blockHeadless` odbija svaki browser kojim upravlja alat (`navigator.webdriver`), pa uspešno slanje može da proveri samo vlasnik u svom browser-u. Svako probno slanje troši jedan od 200 zahteva mesečno
-10. Lokalni `.env` ima sve tri varijable popunjene
-11. Tailwind dugmetu u `disabled` stanju menja samo kursor, pa se on vraća klasom
-12. Ostaje za 09: zatvaranje popup-a na Escape i `h3` → `h2` u kontakt sekciji
-13. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 06 preimenovan u `06-3d-done.md` i ispravljena referenca u `07-kontakt-forma.md`; ulaze u commit ovog feature-a
-14. Izmereno u Chrome-u na production build-u, sa presretnutim zahtevima ka EmailJS-u (01.01.2027.): sve provere iz stavke 2, honeypot, `maxLength`, dvoklik (jedan zahtev), prekid mreže, razmak od 30 s, automatizovan browser i build bez env varijable rade po planu. Raspored i boje forme su isti kao na uzilight.com na 375, 768 i 1440 px, a dugme isto izgleda i dok je `disabled`. Stvarno slanje mejla nije provereno
-15. Vreme popunjavanja se meri preko `performance.now()`, dakle od početka učitavanja stranice
-16. Autofill u Chrome-u i honeypot, izmereno (01.01.2027.): Chrome skriveno polje prepoznaje kao „Full name", ali ga nije popunio ni u jednom završenom merenju na EN, SR i RU, ni kad posetilac sam otkuca ime, a mejl izabere iz predloga. `id`, placeholder i drugi `autocomplete` to prepoznavanje ne menjaju, pa polje ostaje kako jeste. Safari, Firefox i Chrome na telefonu nisu provereni
-17. Reference: `context/features/07-kontakt-forma.md`, `context/project-overview.md` (poglavlja 10 i 12), `context/coding-standards.md` (Validacija, Error Handling), README `@emailjs/browser`
+1. Odluke vlasnika (05.11.2026.): OG slika sa pozadinom iz hero-a i znakom „Uzi", bez teksta; apple-touch-icon sa pozadinom `#27305e`; `keywords` ostaje; dodaju se `robots.txt` i `sitemap.xml`; CC-BY kredit u HTML-u, vizuelno sakriven; stari favicon fajlovi i dve neiskorišćene kopije iz `public/` se brišu
+2. Odluka vlasnika (18.12.2026.): `og:site_name` je samo ime sajta, `Uzelac Light`
+3. Odluka vlasnika (02.01.2027.), odstupanje od spec-a: `favicon.svg` nije doslovna kopija znaka (63×38), nego isti znak u kvadratnom okviru, sa praznim prostorom iznad i ispod, kao u sadašnjoj ikonici, da prikaz u tabu ne zavisi od toga kako browser uklapa sliku koja nije kvadratna
+4. Google u pretrazi prikazuje samo kvadratnu ikonicu i ne navodi SVG među podržanim formatima (provereno u dokumentaciji, 02.01.2027.), pa za pretragu služi `favicon.ico`; zato je znak u njemu centriran u kvadratu
+5. Provereno (02.01.2027.): kredit iz spec-a je isti kao u oba `license.txt` fajla; `uziLogo.png` i `uziLogo-small.svg` u `public/` su identični fajlovima u `src/assets/`, a kod koristi samo one iz `src/assets/`
+6. Kad Tailwind počne da čita `index.html`, može da napravi i klase od reči iz meta tagova; zato se CSS iz build-a poredi pre i posle, a očekuje se samo nova klasa `sr-only`
+7. `og:image` je apsolutna adresa na produkciji, pa se slika pri deljenju linka vidi tek posle merge-a u `master` i deploy-a
+8. Sajt ima jedan URL, pa nema `hreflang`; meta i OG tekstovi ostaju na engleskom
+9. U radnom folderu već stoje vlasnikove izmene bez commit-a: feature fajl 07 preimenovan u `07-kontakt-forma-done.md` i ispravljene reference u `08-seo-i-metadata.md`; ulaze u commit ovog feature-a
+10. Izvorni SVG znaka je visok 38, a slovo „U" ide do 38,34, pa mu je dno malo odsečeno; na slici od 1200 px to se vidi. U novim slikama i ikonicama znak ima pun oblik, a `src/assets/company/uziLogo-small.svg`, koji koristi sajt, nije menjan
+11. Izmereno na production build-u (02.01.2027.), u poređenju sa build-om pre izmena: u CSS-u je nova samo klasa `sr-only`; 18 tagova u `<head>`-u ostalo je isto; visina i širina stranice u Chrome-u su iste na 375, 768 i 1440 px; kredit zauzima 1×1 px, nema elemenata za fokus i isti je kao u `license.txt` fajlovima; svih šest novih fajlova se otvara
+12. Alati za slike (`sharp`, `png-to-ico`) bili su instalirani van projekta
+13. Vlasnik je odobrio OG sliku i potvrdio novu ikonicu u tabu (02.01.2027.)
+14. Odluka vlasnika (02.01.2027.), dodatak uz spec: kredit ima `lang="en"`, jer `<html lang>` prati izabrani jezik, pa bi screen reader engleski tekst čitao srpskim ili ruskim izgovorom
+15. U `npm run dev` se kredit nakratko vidi pri učitavanju, jer Vite tada ubacuje CSS preko JavaScript-a; na production build-u se ne pojavljuje (izmereno 02.01.2027.)
+16. Reference: `context/features/08-seo-i-metadata.md`, `context/project-overview.md` (poglavlje 11), https://ogp.me, https://developers.google.com/search/docs/appearance/favicon-in-search, https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
 
 ## History
 
@@ -111,3 +105,11 @@ Kontakt forma je dobila zaštitu od spama i više ne gubi poruku kad slanje ne u
 Vlasnik je pre početka potvrdio još pet predloga, nastalih iz stvarnog spama i pregleda paketa za slanje. Slanje se zaustavlja u prve tri sekunde od učitavanja stranice, kao i kad su i naslov i poruka po jedna reč od nasumičnih slova; ta provera hvata svih osam spam mejlova koje je vlasnik poslao, a obične poruke na sva tri jezika propušta. Posle neuspelog slanja posetilac može odmah ponovo da pokuša, jer je paket razmak od 30 sekundi računao i kad poruka ne ode. Otkriveno je i da je sajt potpuno prazan posetiocima koji su u browser-u blokirali čuvanje podataka sajtova, i na produkciji, jer paket za slanje tada pada već pri učitavanju. Zato se sada učitava tek pri slanju, pa se takvim posetiocima stranica prikazuje, a ne radi im samo forma.
 
 Ponašanje forme izmereno je u Chrome-u bez slanja pravih mejlova, a raspored i boje su isti kao na uzilight.com na sve tri ciljne širine. Automatsko popunjavanje u Chrome-u ne upisuje ništa u skriveno polje. Sve provere rade samo na stranici, pa ne zaustavljaju bota koji šalje direktno servisu za mejlove; ako spam nastavi da stiže i posle puštanja na produkciju, rezerva je reCAPTCHA. Dodati su testovi za sve provere i za slanje. Lint, testovi, build i provera formatiranja prolaze.
+
+### Saturday, 02.01.2027. | 16:39 — SEO, metadata, slika za deljenje i ikonice
+
+Link ka sajtu sada ima pravu sliku za deljenje u porukama i na mrežama: hero pozadinu sa znakom „Uzi" u sredini, bez teksta. Ranije je na tom mestu bila relativna putanja do ikonice, pa se slika nije prikazivala. Dodate su nove ikonice za tab, pretragu i početni ekran telefona, napravljene iz istog znaka. Po odluci vlasnika znak je u ikonici za tab u kvadratnom okviru, a ne doslovna kopija izduženog znaka, jer Google u pretrazi prikazuje samo kvadratne ikonice, a prikaz u tabu tako ne zavisi od browser-a. Usput je otkriveno da je slovu „U" u izvornom znaku dno malo odsečeno, pa je u novim slikama iscrtano celo, a znak na samom sajtu nije menjan.
+
+Iz zaglavlja stranice uklonjeni su nevažeći i dupli tagovi, ime sajta u podacima za deljenje više nije ceo naslov, a ključne reči i svi ostali tekstovi su ostali isti. Dodati su robots i sitemap. Kredit za oba 3D modela sada postoji na stranici, doslovno kako ga licence traže, ali se ne vidi i ne može da dobije fokus tastaturom; uz odobrenje vlasnika označen je kao engleski tekst, da ga screen reader ispravno čita i kad je izabran drugi jezik. Stare ikonice i dve neiskorišćene kopije logoa su obrisane.
+
+Merenje u Chrome-u je pokazalo da su visina i širina stranice iste kao pre izmena na sve tri ciljne širine i da se kredit ne pojavljuje ni na trenutak pri učitavanju. Vlasnik je odobrio sliku i potvrdio novu ikonicu u tabu. Posle puštanja na produkciju ostaje da se proveri kako link izgleda kad se podeli i da se sitemap prijavi u Google Search Console. Lint, testovi, build i provera formatiranja prolaze.

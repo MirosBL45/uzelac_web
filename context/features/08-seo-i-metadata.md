@@ -68,6 +68,6 @@ Faza 2, fajl 3/4. Sređuje `<head>` u `index.html`: prava slika za deljenje link
 ## Reference
 
 - @context/project-overview.md (poglavlje 11)
-- @context/features/03-pregled-en-i-sr-tekstova.md
-- @context/features/06-3d.md
+- @context/features/03-pregled-en-i-sr-tekstova-done.md
+- @context/features/06-3d-done.md
 - https://ogp.me · https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
